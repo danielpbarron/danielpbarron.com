@@ -1,0 +1,113 @@
+---
+layout: "legacy"
+title: "The Unreasonable Update"
+permalink: "/2017/the-unreasonable-update/"
+archived_from: "https://web.archive.org/web/20170630155533/http://danielpbarron.com/2017/the-unreasonable-update/"
+---
+{% raw %}
+<div><h1>Daniel P. Barron</h1>
+Category: <a href="/category/eulora/">Eulora</a>
+Published: <a href="http://btcbase.org/log/2017-03-09#1623992" title="#trilema">March 9</a>
+
+<hr>
+
+<h2 id="top">The Unreasonable Update</h2>
+
+<p>Eulora had a <a href="http://logs.minigame.bz/2017-02-17.log.html#t09:00:37" title="February 17, #eulora">major update</a> a few weeks ago. Here's what's changed:</p>
+
+<ul>
+<li>Items of the same name no longer have to be in the same pile
+in a craft container before you click combine.<sup id="click-combine"><a href="#mostly-to-allow" title="Mostly to allow using multiple Doubtful Tomes. But what blueprint asks for multiple tomes?? Ohhohohoho.">i</a></sup></li>
+<li>Sometimes it is possible to <a href="http://logs.minigame.bz/2017-02-01.log.html#t14:40:58" title="February 1, #eulora danielpbarron: oh shit, containers of any quality stack">stack containers.</a></li>
+<li>Output quality from exploration markers now varies.</li>
+<li>BLUEPRINTS SAY DIFFERENT THINGS TO DIFFERENT PLAYERS WTF.</li>
+</ul>
+
+<p id="that-last-one">That last one is <a href="http://logs.minigame.bz/2017-02-19.log.html#t14:34:17" title="February 19, #eulora mircea_popescu: epic fucking update, what can i tell ye.">the big deal.</a>
+I can drop a blueprint on the ground, have us both look at it, and we will see different instructions.
+Same blueprint. Same quality. Different instructions.
+The result of our characters having different ranks in whatever skill(s) used in the craft.
+So what's the difference?</p>
+
+<h3 id="input">Input</h3>
+
+<p id="different-characters">Different characters will need more or less of each ingredient depending on their rank.
+Higher rank: more ingredients.
+The resulting bundle's quality still reflects the value going into it based on previously known base values.
+This means higher skilled characters can more easily create high quality bundles,
+and low skilled players can more easily create low quality bundles.</p>
+
+<p id="this-opens-up">This opens up a market for bundle-making,
+as the ideal bundle quality on any given click is more dependant on the quality of the blueprint being used,
+and less on the rank of the charcter making the click.
+Consequently, your ideal quality might be cost-prohibitive to create on your own.
+Also, almost all ingredients are now specified as a range;
+that is, you can use X to Y many of each in the list.
+As a result, it's much easier to combine a bundle to some desired quality.
+You can vary both the quality and quantity of ingredients in your quest to finding the crafting sweet spot.</p>
+
+<h3 id="output">Output</h3>
+
+<p id="your-rank-also">Your rank also determines how many things you get as output from the craft.
+When I do a tinkering click, <a href="http://logs.minigame.bz/2017-02-22.log.html#t21:41:20" title="February 22, #eulora danielpbarron: and i get 4 items in a tinkering output">I get 4 items.</a> I should say I get <em>at least</em> 4 items; that is, in an undercraft.
+If you do the same click, you'll probably get 1 item.
+And if Foxy or Mircea do it, they'll get more.
+That's why inputs vary! I get 4 times more than you because I had to put in about 4 times as much.</p>
+
+<p id="it-used-to">It used to be the case that greater input meant higher quality on the ouput,
+and this is still true to a degree.
+But rather than my super high quality bundle turning into a similarly high quality item,
+it turns into 4 so-so quality items.
+Since I get 4, the value of the bundle is divided into 4.</p>
+
+<p id="well-not-really">Well... not really.
+There's this this thing called undercrafting, where you use high quality blueprints to turn low quality ingredients into higher quality products.
+High and low are relative terms here: generally the blueprint quality being greater than the bundle quality consitutes an undercraft.
+Since the output from high skilled characters is multiplied now,
+it's quite easy to find a combination in craft runs where the output total value exceeds the input total value,
+in terms of what the server will pay to get the item back.</p>
+
+<h3 id="a-new-era-for-noobs">A New Era For Noobs</h3>
+
+<p id="heres-a-job-idea">Here's a job idea: get a craft-table, a used bandar toolkit, and one of each of the most commonly crafted blueprints.
+With them you will turn raw resources into craft bundles.
+You then sell the bundles in public auction.
+The way you get the resources doesn't matter.
+You can gather them yourself, or you can buy them from other players.
+Just make sure that the bundles sell for more than the cost to make them,
+which they should, because elders cannot make such low quality bundles.
+Not only that, there is a <a href="http://logs.minigame.bz/2017-03-07.log.html#t22:59:26" title="March 7, #eulora">built-in profit</a> when you turn quality 1 stuffs into quality 1 bundles.<sup id="quality-1-bundles"><a href="#this-is-because" title="This is because ever since the update, not only can elders use many more times the ingredients, noobs can use less than what is considered by the server to be the true number of ingredients. True meaning, the number of ingredients at quality 100 to produce a quality 100 bundle. That means a noob can use quality 1 ingredients worth less than the coresponding bundle's value at quality 1. Since no item can have 0 quality, and since quality must be an integer, it gets rounded up!">ii</a></sup>
+Even if quality 1 bundles aren't the ideal for whoever buys them,
+he can simply mix in a few high quality bundles to hit whatever target.</p>
+
+<p id="when-you-arent">When you aren't running your own show,
+you can also make money doing odd jobs as they pop up.
+This is worth doing even if you don't consider the profits disscussed to be substantial.
+You can think of it like a public service to the republic,
+which as of late has become <a href="http://btcbase.org/log/2017-03-09#1623576" title="March 9, #trilema mircea_popescu: anyway, much more in the general -- the republic of intelligent people will only succeed in rendering the idiots back to their chains if it somehow actually gets the intelligent people involved.">a pressing concern.</a>
+Eulora is a very easy way to get involved:
+it forces a crash course on somewhat more sane computing environments;
+it forces onlookers to actually <a href="http://logs.minigame.bz/search?q=account%3F">say something;</a>
+it's a great way to start programming.
+There is no excuse.
+If you want to get involved: go, get involved.</p>
+
+<br><hr width="50%" id="footnotes">
+
+<p id="mostly-to-allow"><sup><a href="#click-combine">i.</a></sup> Mostly to allow using multiple Doubtful Tomes.
+But what blueprint asks for multiple tomes?? Ohhohohoho.</p>
+
+<p id="this-is-because"><sup><a href="#quality-1-bundles">ii.</a></sup>
+This is because ever since the update, not only can elders use many more times the ingredients,
+noobs can use less than what is considered by the server to be the true number of ingredients.
+True meaning, the number of ingredients at quality 100 to produce a quality 100 bundle.
+That means a noob can use quality 1 ingredients worth less than the coresponding bundle's value at quality 1.
+Since no item can have 0 quality, and since quality must be an integer, it gets rounded up!</p>
+
+<br><hr id="comments">
+
+<p id="broadly-speaking"><a href="http://logs.minigame.bz/2017-03-09.log.html#t21:48:55" title="#eulora">Mircea Popescu:</a> actually the "can't store container in container" is broadly speaking going away ; and dt will be stackable.
+<br>&nbsp;<strong>Daniel P. Barron:</strong> cool</p>
+
+<br><p><em><a href="/comment/">Comment</a> on this page.</em></p></div>
+{% endraw %}

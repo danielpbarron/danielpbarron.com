@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="post legacy">
+  <p class="legacy-note">This is an archived post from the old danielpbarron.com{% if page.original_date %}, first published {{ page.original_date | date: "%B %-d, %Y" }}{% endif %}. It is kept here so old links still work. <a href="{{ page.archived_from }}">See the original</a>.</p>
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

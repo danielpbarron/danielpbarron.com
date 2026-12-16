@@ -1,0 +1,61 @@
+---
+layout: "legacy"
+title: "Modifying Eulora Icons"
+permalink: "/2017/modifying-eulora-icons/"
+archived_from: "https://web.archive.org/web/20170826192752/http://danielpbarron.com/2017/modifying-eulora-icons/"
+---
+{% raw %}
+<div><h1>Daniel P. Barron</h1>
+Category: <a href="/category/eulora/">Eulora</a>
+Published: <a href="http://btcbase.org/log/2017-05-01#1650333" title="#trilema">April 30</a>
+
+<hr>
+
+<h2 id="top">Modifying Eulora Icons</h2>
+
+<p id="ive-been-doing">I've been doing the chore that's more tedious than making making <a href="http://www.eulorum.org/Coarse_Cordage_Outline">cordage</a>, and that's
+adding content to Eulorum. <a href="http://dianacoman.com/Eulora/index.html">Diana's index</a> is helpful, but there really should exist a more
+detailed account of the things in Eulora. The thing that really got me going was the thought that item details might change over time, and we'd have
+no record of what they used to be -- <a href="http://www.eulorum.org/Particularily_Promising_Branch_Criterion">particularily</a> the cute item descriptions.</p>
+
+<p id="in-the-process">In the process, I had to learn where the item images are located so that I could upload them. It turns out, they are all in
+<code>Eulora/art/materials.zip</code> -- well, all except <code><a href="http://www.eulorum.org/File:Indescript_gemstone_dust.png">indescript_gemstone_dust.png</a></code>. As you can see by following the preceding link, I made a few attempts<sup id="few-attempts"><a href="#the-first" title="The first one wasn't sparkly enough. The second one looks like candy. I'm pleased with the third attempt. And any of the three beat the blank space that I've become so familiar with seeing when working the turning wheel.">i</a></sup>
+at creating my own placeholder image. But how to get it to show up in
+the game? Should be easy enough. Add the new image to <code>materials.zip</code> and restart the client. And while this is indeed how to update
+a preexisting image, it doesn't work for images that didn't exist in the first place.</p>
+
+<p id="dust"><img src="dust.jpg">
+<br><em>Collected Library Dusts and Indescript Gemstone Dust</em></p>
+
+<p id="heres-how">Here's how to do it. Let's say you want to add my sparkly new gemstone dust icon to your own client. First you need to let the game know
+to look for the file. This information is hiding in a file named <code>imagelist.xml</code> which is itself tucked away in
+<code>Eulora/art/skins/base/client_base.zip</code>. One command later and you're ready to make the addition.</p>
+
+<p id="unzip"><code><strong>$ unzip ~/development/EuloraV0.1.2/art/skins/base/client_base.zip imagelist.xml</strong></code>
+
+</p><p id="open-up">Open up that xml file in your favorite text editor, and find a place where other icons are listed. Copy any of them onto another line, and change it to the following.</p>
+
+<p id="image-file"><strong><code>&lt;image file="/planeshift/materials/indescript_gemstone_dust.png" resource="indescript_gemstone_dust.png" /&gt;</code></strong></p>
+
+<p>Save it. And zip it back into the archive.</p>
+
+<p id="zip"><strong><code>$ zip ~/development/EuloraV0.1.2/art/skins/base/client_base.zip imagelist.xml</code></strong></p>
+
+<p id="ok-now">Ok now the game client will know where to find the icon. We just need to put the icon there. I assume you got your hands on a copy of one, either
+from my link above, or perhaps your own creation. The steps from this point forward will work to modify any existing icon in the game, and you are
+encouraged to do just that! Make sure the image has the correct file name, and add it to the materials zip archive.</p>
+
+<p id="materials-zip"><strong><code>$ zip ~/development/EuloraV0.1.2/art/materials.zip indescript_gemstone_dust.png</code></strong></p>
+
+<p>If you haven't already, close your client. When you open it again, the updated image should now be visible wherever your dust may be! And there are no more steps. It's really that simple.</p>
+
+<br><hr id="footnotes">
+
+<p id="the-first"><sup><a href="#few-attempts">i.</a></sup> The first one <a href="http://logs.minigame.bz/2017-04-29.log.html#t17:53:31" title="April 29, #eulora">wasn't sparkly</a>. The second one looks like candy. I'm pleased with the third attempt. And any of the three beat the blank space that I've become so familiar with seeing when working the turning wheel.</p>
+
+<br><hr id="comments">
+
+<p id="you-can-actually"><a href="http://btcbase.org/log/2017-05-01#1650334">Mircea Popescu:</a> you can actually also change the dialogs skin the same way, the character models, the skybox / ground, pretty much everything whatsoever.</p>
+
+<br><p><em><a href="/comment/">Comment</a> on this page.</em></p></div>
+{% endraw %}

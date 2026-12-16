@@ -1,0 +1,71 @@
+---
+layout: "legacy"
+title: "irssi on pizarro shared hosting"
+permalink: "/2018/irssi-on-pizarro-shared-hosting/"
+archived_from: "https://web.archive.org/web/20180609051252/http://danielpbarron.com/2018/irssi-on-pizarro-shared-hosting/"
+original_date: "2018-05-16"
+---
+{% raw %}
+<p>Suppose you’ve got a <a href="http://pizarroisp.net/index.php/2018/03/23/pizarro-shared-hosting-a-screaming-deal-for-0003-btcmo/?from=danielpbarron">Pizarro shared host</a>, and you want to run <code>irssi</code>. The company policy is such that anything you can install locally, must be installed locally. Luckily <code>screen</code> is already on there, so all you need to do is compile the irc client.</p>
+<p>First, get <a href="/images/irssi-1.1.1.tar.gz"><code>irssi-1.1.1.tar.gz</code></a><sup><a href="#footnote_0_51" id="identifier_0_51" class="footnote-link footnote-identifier-link" title="a8322872881e9cf372faf73326943750804efbf02ca24c0db05f8996a07801d7ac1bae127637fa67a0a923f31de26ccee817bc36b30ee1dafa816d19862e4925  irssi-1.1.1.tar.gz">i</a></sup> or whatever version.</p>
+<pre>~ $ mkdir src
+~ $ cd src
+~/src $ curl http://danielpbarron.com/images/irssi-1.1.1.tar.gz &gt; irssi-1.1.1.tar.gz</pre>
+<p>Next, untar it and do the whole configure make make install thing. The only difference is you need two flags on the <code>configure</code>; these tell it where to install rather than the usual global spot.</p>
+<pre>~/src $ tar -xzf irssi-1.1.1.tar.gz
+~/src $ cd irssi-1.1.1
+~/src/irssi-1.1.1 $
+   ./configure --prefix=~/ --with-perl-lib=~/lib/perl5/x86_64-linux
+~/src/irssi-1.1.1 $ make
+~/src/irssi-1.1.1 $ make install</pre>
+<p>The binary will end up as <code>~/bin/irssi</code> which is what you type to run the program.</p>
+<p>This recipe allows you to use those very handy <code>perl</code> scripts for which <code>irssi</code> is known. My favorites are as follows:</p>
+<ul>
+<li><a href="/images/go.pl">go.pl</a><sup><a href="#footnote_1_51" id="identifier_1_51" class="footnote-link footnote-identifier-link" title="b001b79d09b28c6625bb52b62956e1b372cf7e04721d499bacc598bac538a9c05e9f0dbdfa089cc7aa30831276a2ba5457b8595495d5ffc5f8ee83fd394b72bc  go.pl
+Lets you type /go channelname to jump to that channel.">ii</a></sup></li>
+<li><a href="/images/nickcolor.pl">nickcolor.pl</a><sup><a href="#footnote_2_51" id="identifier_2_51" class="footnote-link footnote-identifier-link" title="3abbb700d6d80e0fc98b8182bfa9297b3a2e5a1c6d0e04757f4020fb9772041765f01a4e250aef83d40773e7770a5ae38432db1d7eb0e565a892c319179ddeba  nickcolor.pl
+Lets you set colors to nicknames with /color set nick [2-14] and /color save — I like to color based on my WoT ratings.
+This file has been modified to set all new nicknames to the color number 14 which is grey. The default behavior was to assign random colors to new nicknames.
+Old line:
+    $color = simple_hash $nick;
+New line:
+    $color = 14;
+">iii</a></sup></li>
+<li><a href="/images/screen_away.pl">screen_away.pl</a><sup><a href="#footnote_3_51" id="identifier_3_51" class="footnote-link footnote-identifier-link" title="6169b31a53493ea35c0825bdd1ca139d09ca58f71cb71b80df1e08d4f6fa54c8766de5f1bfc178e6ca9f7b9f2c8257900fb45b82ab15156e614a69d517c88397  screen_away.pl
+This script will automatically set you as /away when you detach the screen in which irssi is running.
+You’ll want to change the settings to customize your away message by typing /set screen which will list a few other options as well.
+This is a modified version. I had to change the line starting with $socket_path — the \n.+ needed to be replaced with .* due to some difference in screen versions.
+Old line:
+$socket_path =~ s/^.+\d+ Sockets? in ([^\n]+)\.\n.+$/$1/s;
+New line:
+$socket_path =~ s/^.+\d+ Sockets? in ([^\n]+)\..*$/$1/s;
+">iv</a></sup></li>
+<li><a href="/images/trackbar.pl">trackbar.pl</a><sup><a href="#footnote_4_51" id="identifier_4_51" class="footnote-link footnote-identifier-link" title="1483f96829333c8425a552d9a7458c75e8d494ff30edff94ee5e020d6e2975c4f874ff69fb55880a93aa19ff45d4e76325243117cd1fe25883cf5ab4a72e6ca9  trackbar.pl
+This script will insert a marker line separating chat lines you have already read from new lines. You’ll want to do /set trackbar — I recommend the following:
+ trackbar_string = _
+ trackbar_style = %B
+">v</a></sup></li>
+</ul>
+<p>You can put these in <code>~/.irssi/scripts/</code> and <code>ln -s</code> them in <code>~/.irssi/scripts/autorun/</code> to have them loaded at startup.</p>
+<ol class="footnotes"><li id="footnote_0_51" class="footnote" style="list-style-type:lower-roman;"><code>a8322872881e9cf372faf73326943750804efbf02ca24c0db05f8996a07801d7ac1bae127637fa67a0a923f31de26ccee817bc36b30ee1dafa816d19862e4925  irssi-1.1.1.tar.gz</code> <a class="footnote" href="#identifier_0_51">↩</a></li><li id="footnote_1_51" class="footnote" style="list-style-type:lower-roman;"><code>b001b79d09b28c6625bb52b62956e1b372cf7e04721d499bacc598bac538a9c05e9f0dbdfa089cc7aa30831276a2ba5457b8595495d5ffc5f8ee83fd394b72bc  go.pl</code><p></p>
+<p>Lets you type <code>/go channelname</code> to jump to that channel. <a class="footnote" href="#identifier_1_51">↩</a></p></li><li id="footnote_2_51" class="footnote" style="list-style-type:lower-roman;"><code>3abbb700d6d80e0fc98b8182bfa9297b3a2e5a1c6d0e04757f4020fb9772041765f01a4e250aef83d40773e7770a5ae38432db1d7eb0e565a892c319179ddeba  nickcolor.pl</code>
+<p>Lets you set colors to nicknames with <code>/color set nick [2-14]</code> and <code>/color save</code> — I like to color based on <a href="http://wot.deedbot.org/155934BDD16E8EAF4493CB9CB36AE9849D961AC9.html">my WoT ratings</a>.</p>
+<p>This file has been modified to set all new nicknames to the color number 14 which is grey. The default behavior was to assign random colors to new nicknames.</p>
+<p>Old line:</p>
+<pre>    $color = simple_hash $nick;</pre>
+<p>New line:</p>
+<pre>    $color = 14;</pre>
+<p> <a class="footnote" href="#identifier_2_51">↩</a></p></li><li id="footnote_3_51" class="footnote" style="list-style-type:lower-roman;"><code>6169b31a53493ea35c0825bdd1ca139d09ca58f71cb71b80df1e08d4f6fa54c8766de5f1bfc178e6ca9f7b9f2c8257900fb45b82ab15156e614a69d517c88397  screen_away.pl</code>
+<p>This script will automatically set you as <code>/away</code> when you detach the <code>screen</code> in which <code>irssi</code> is running.</p>
+<p>You’ll want to change the settings to customize your away message by typing <code>/set screen</code> which will list a few other options as well.</p>
+<p>This is a modified version. I had to change the line starting with <code>$socket_path</code> — the <code>\n.+</code> needed to be replaced with <code>.*</code> due to some difference in <code>screen</code> versions.</p>
+<p>Old line:</p>
+<pre>$socket_path =~ s/^.+\d+ Sockets? in ([^\n]+)\.<strong>\n.+</strong>$/$1/s;</pre>
+<p>New line:</p>
+<pre>$socket_path =~ s/^.+\d+ Sockets? in ([^\n]+)\.<strong>.*</strong>$/$1/s;</pre>
+<p> <a class="footnote" href="#identifier_3_51">↩</a></p></li><li id="footnote_4_51" class="footnote" style="list-style-type:lower-roman;"><code>1483f96829333c8425a552d9a7458c75e8d494ff30edff94ee5e020d6e2975c4f874ff69fb55880a93aa19ff45d4e76325243117cd1fe25883cf5ab4a72e6ca9  trackbar.pl</code>
+<p>This script will insert a marker line separating chat lines you have already read from new lines. You’ll want to do <code>/set trackbar</code> — I recommend the following:</p>
+<pre> trackbar_string = _
+ trackbar_style = %B</pre>
+<p> <a class="footnote" href="#identifier_4_51">↩</a></p></li></ol>
+{% endraw %}

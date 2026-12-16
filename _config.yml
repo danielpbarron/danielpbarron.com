@@ -15,6 +15,17 @@ nav:
   - title: About
     url: /about/
 
+collections:
+  legacy:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: legacy
+    values:
+      sitemap: false
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

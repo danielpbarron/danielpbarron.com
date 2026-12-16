@@ -1,0 +1,192 @@
+---
+layout: "legacy"
+title: "The Circle Explore Method"
+permalink: "/2017/the-circle-explore-method/"
+archived_from: "https://web.archive.org/web/20170630152505/http://danielpbarron.com/2017/the-circle-explore-method/"
+---
+{% raw %}
+<div><h1>Daniel P. Barron</h1>
+Category: <a href="/category/eulora/">Eulora</a>
+Published: <a href="http://btcbase.org/log/2017-02-09#1612526" title="#trilema">February 8</a>
+
+<hr>
+
+<h2 id="top">The Circle Explore Method</h2>
+
+<p id="i-had-previously">I had previously described how to make your Eulora character <a href="http://archive.is/BYTAJ" title="an archived copy for now...">explore like a drunk</a>.
+This is a very useful method when the area you are trying to target is closer to a point.
+The drunk explorer has a strong preferance for <a href="http://btcbase.org/log/2016-12-17#1585216" title="#trilema mircea_popescu: now question for the mathematicians in attendance...">gathering closer to the starting location</a>;
+even at large <code>size</code> settings,
+the distribution will still put most of the attempts near the center.
+I have created a graph of 10`000 explore attempts using the drunk method in order to demonstrate this property.
+It looks like a fuzzy paintbrush tool from an image manupulation program.</p>
+
+<p id="figure-1">Figure 1<br><img src="figure-1.gif" alt="figure 1" title="10`000 explore attempts using the drunk method size 25"></p>
+
+<p id="at-size-value">At <code>size</code> value <code>25</code>,
+this method remarkably covers an area similar to that of a circle bearing a radius of the same number.
+You will notice that most of the points are located within a circle with radius 10,
+although a few outliers<sup><a id="a-few-outliers" href="#this-is-part-of-the-fun" title="This is part of the fun with drunken exploring...">i</a></sup> cause the graph to stretch vertically.
+I find this useful for gathering higher-end uncommon<sup><a id="higher-end-uncommon" href="#here-is-the-way" title="Here is the way I sort harvestable resources into catetories of rarity...">ii</a></sup> resources like <a href="http://www.dianacoman.com/Eulora/Wooly-Mushroom.html" title="Euloran Cookbook">wooly mushroom</a>,
+which are usually found in areas of about this size.
+Here is a graph, same number of attempts, using the <code>circle</code> explore method.</p>
+
+<p id="figure-2">Figure 2<br><img src="figure-2.gif" alt="figure 2" title="10`000 explore attempts using the circle method size 25"></p>
+
+<p id="those-fuzzy-diamonds">Those fuzzy diamonds are ordinary claims.
+<a href="#figure-1">Figure 1</a> is a sample of attempts over the same area,
+yet it did not find any ordinaries.
+Thus is demonstrated the usefulness of the circle explore method.
+If you don't know an area so well,
+except that it generally has some of the things you like,
+the circle method will give you an accurate survey.
+Since it's not biased towards any one point,
+the frequency of smalls and ordinaries in a given sub-region in this area relates to something inherent in the land itself.
+We can see from the survey in <a href="#figure-2">Figure 2</a> that it might be profitable to focus on coordinates <code>415, 10</code>,
+where three ordinaries were found.</p>
+
+<h3 id="how-to">How to add this method to your Foxy Bot</h3>
+
+<p id="just-like-the-drunk-method">It's just like the drunk method,
+but with a different set of rules concerning how the character turns after each attempt.
+Edit <code>Eulora/src/client/foxybot/botactivity.cpp</code>
+and add the following to the switch contained within
+<code>MovementStrategy::Move</code>.</p>
+
+<pre id="case-explore-circle">        case EXPLORE_CIRCLE:
+        {
+                if ((double)(pow(currPos.x - startPos.x, 2) + pow(currPos.z - startPos.z, 2)) &gt; (double)pow(size, 2))
+                {
+                        worldHandler::TurnToPoint(startPos.x, startPos.z);
+                        worldHandler::Turn((3 * M_PI) / 2);
+                        worldHandler::Turn(((double)rand() / (double)RAND_MAX) * M_PI);
+                }
+
+                worldHandler::StepForward();
+
+                break;
+        }
+</pre>
+
+<p id="you-may-also">You may also need to add this bit to the start of the same function.</p>
+
+<pre id="movement-strategy-move">void MovementStrategy::Move(int movesDone)
+{
+        currPos = worldHandler::GetCurrentPos();
+
+        if (movesDone &lt; 1) startPos = currPos;
+</pre>
+
+<p id="as-you-contiue">As you continue to make changes to your bot,
+it'll come in handy that these variables get set outside of the scope of any one particular exlore method.
+There's one more thing you need to add to this file,
+and that's the part where the method gets passed into the bot by the user.</p>
+
+<pre id="if-words-get-count">                if (words.GetCount()&gt;0)
+                {
+                        csString s;
+                        words.GetString(0, s);
+                        if (s.CompareNoCase(csString("line")))
+                                strat = EXPLORE_LINE;
+                        else if (s.CompareNoCase(csString("grid")))
+                                strat = EXPLORE_GRID;
+                        else if (s.CompareNoCase(csString("drunk")))
+                                strat = EXPLORE_DRUNK;
+                        else if (s.CompareNoCase(csString("circle")))
+                                strat = EXPLORE_CIRCLE;
+                        else if (s.CompareNoCase(csString("snake")))
+                                strat = EXPLORE_SNAKE;
+                        else if (s.CompareNoCase(csString("point")))
+                                strat = EXPLORE_DRUNK;
+                        else if (s.CompareNoCase(csString("test")))
+                                strat = EXPLORE_TEST;
+                        else
+                        {
+                                strat = EXPLORE_LINE;
+                                OutputMsg(csString("UNKNOWN MOVEMENT STRATEGY specified, so will use default (line)."));
+                        }
+                }
+</pre>
+
+<p id="as-you-can-see">As you can see, I've got a few others in there;
+I'll leave the design of these other methods as an excersize for you.<sup><a title="Mostly because I consider them to be experimental..." href="#mostly-because" id="an-excersize-for-you">iii</a></sup>
+One more thing you need to change before recompilation.
+Go into <code>Eulora/src/client/foxybot/botactivity.h</code>
+and add a line to the <code>EXPLORE_STRATEGIES</code> enum.</p>
+
+<pre id="enum-explore-strategies">enum EXPLORE_STRATEGIES
+{
+        EXPLORE_RADIAL = 1,
+        EXPLORE_GRID = 2,
+        EXPLORE_LINE = 3,
+        EXPLORE_DRUNK = 4,
+        EXPLORE_CIRCLE = 5,
+        EXPLORE_SNAKE = 6,
+        EXPLORE_POINT = 7,
+        EXPLORE_TEST = 9
+};
+</pre>
+
+<p>Once you've got those files saved,
+run <code>jam -q client</code> in <code>~/development/Eulora/</code>
+and restart your game.</p>
+
+<br><hr id="footnotes">
+
+<p id="this-is-part-of-the-fun"><sup><a href="#a-few-outliers" title="...a few outliers">i.</a></sup>This is part of <a href="http://logs.minigame.bz/2016-12-17.log.html#t23:26:44" title="#eulora mircea_popescu: part of the excitement is you know...">the fun with drunken exploring</a>.
+Sometimes your character will get quite far from the origin.
+When this happens it's not unlike witnessing the roulette wheel come up red ten times in a row.</p>
+
+<p id="here-is-the-way"><sup><a href="#higher-end-uncommon" title="...higher-end uncommon">ii.</a></sup>Here is the way I sort harvestable resources into catetories of rarity:
+if it is always profitable to build as an ordinary claim, it is rare;
+if it is always profitable to build as a small claim, it is uncommon;
+everything else is common.</p>
+
+<p id="mostly-because"><sup><a href="#an-excersize-for-you" title="...an excersize for you">iii.</a></sup>Mostly because I consider them to be experimental;
+they are not nearly as reliable as <code>drunk</code> and <code>circle</code> have proven to be.
+But you took the time to click down to the footnote,
+so here's a quick description.
+With <code>snake</code> it's supposed to go all over the place,
+snaking to and fro based on the slope of its movement -- that is,
+whether the character has moved up or down on the Y-axis since the last try.</p>
+
+<pre id="case-explore-snake">        case EXPLORE_SNAKE:
+        {
+                if (slope &gt; 0)
+                {
+                        slope = lastPos.y - currPos.y;
+
+                        if (slope &gt; 0)
+                                worldHandler::Turn(((double)rand() / (double)RAND_MAX) * (M_PI/size));
+                        else
+                                worldHandler::Turn((M_PI*2) - ((double)rand() / (double)RAND_MAX) * (M_PI/size));
+                }
+                else
+                {
+                        slope = lastPos.y - currPos.y;
+
+                        if (slope &gt; 0)
+                                worldHandler::Turn((M_PI*2) - ((double)rand() / (double)RAND_MAX) * (M_PI/size));
+                        else
+                                worldHandler::Turn(((double)rand() / (double)RAND_MAX) * (M_PI/size));
+                }
+
+                worldHandler::StepForward();
+
+                break;
+        }
+</pre>
+
+<br><hr id="comments">
+
+<p id="lol-dedication"><a href="http://btcbase.org/log/2017-02-09#1612528" title="February 8, #trilema">Ben Vulpes</a>: lol, dedication</p>
+
+<p id="neat-article"><a href="http://logs.minigame.bz/2017-02-09.log.html#t00:27:12" title="February 8, #eulora">shinohai</a>: neat article</p>
+
+<p id="nice"><a href="http://logs.minigame.bz/2017-02-09.log.html#t02:09:20" title="February 8, #eulora">Mircea Popescu</a>: nice!</p>
+
+<p id="spiral-torpedo"><a href="http://btcbase.org/log/2017-02-09#1612569" title="February 8, #trilema">Stanislav Datskovskiy</a>: i saw this and immediately expected it to be about the spiral 'torpedo' search strategy, but nope
+( pretty spiffy hot-cold search algo used in torpedo and some types of ir-guided rocket. possibly generalizable to n-dimensions )</p>
+
+<br><p><em><a href="/comment/">Comment</a> on this page.</em></p></div>
+{% endraw %}

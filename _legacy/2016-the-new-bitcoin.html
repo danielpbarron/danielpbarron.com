@@ -1,0 +1,96 @@
+---
+layout: "legacy"
+title: "The New Bitcoin"
+permalink: "/2016/the-new-bitcoin/"
+archived_from: "https://web.archive.org/web/20160527152829/http://danielpbarron.com/2016/the-new-bitcoin/"
+original_date: "2016-03-17"
+---
+{% raw %}
+<p>As per <a href="http://btcbase.org/log/2016-03-17#1434765">Shane’s request</a> to put this information somewhere other than the log, I present to you a somewhat more organized summary of the changes proposed in order for The Most Serene Republic to have an implementation of bitcoin ready for the <a href="http://btcbase.org/log/2016-03-10#1428461">summer of forks</a>.<span id="more-245"></span></p>
+<p><a href="http://btcbase.org/log/2016-03-16#1434734">Mircea reminds us</a>:</p>
+<blockquote><p>ok. so currently, for every block being mined : a header is calculated ; to this a nonce is added, the combine hashed. the resultant hash has to be smaller than a number to qualify as a found block.</p></blockquote>
+<p><a href="http://btcbase.org/log/2016-03-16#1434738">He makes a new proposal</a>:</p>
+<blockquote><p>in the proposed model : a header is calculated, same way. to this, a nonce is added, the combine hashed. this is hash 1. a digest is calculated, on the basis of past blocks. to this, the SAME nonce is added. the combine hashed. this is hash 2</p>
+<p>BOTH hash 1 and hash 2 have to be under a number to qualify as a found block.</p></blockquote>
+<p><a href="http://btcbase.org/log/2016-03-17#1434740">Shane asks</a>:</p>
+<blockquote><p>ok and this goes back to <a href="http://btcbase.org/log/2016-03-16#1433916">the discussion this am</a> right? re: sha(header+nonce) AND sha(digest+nonce) ? or did i read that wrong?</p></blockquote>
+<p>Mircea responds:</p>
+<blockquote><p>it does. i specifically left the “hashing” undefined. it can be defined so both use sha3. or first stays as is and 2nd sha3. etc.</p>
+<p>this is a twistable knob.</p></blockquote>
+<p><a href="http://btcbase.org/log/2016-03-17#1434741">Juraj asks</a>:</p>
+<blockquote><p>how is the digest from past blocks done?</p></blockquote>
+<p>Mircea responds:</p>
+<blockquote><p>out of every Nth preceding block, the nonce-th byte is put in a string ; the combine hashed.</p>
+<p>N is another twistable knob. can be 1, can be whatever.</p>
+<p>see footnote 2, <a href="http://trilema.com/2016/the-necessary-prerequisite-for-any-change-to-the-bitcoin-protocol/#footnote_1_64828">example</a></p>
+<blockquote><p>Exempli gratia : if the fourth block is added to a blockchain consisting of</p>
+<ol>
+<li>60 bd e7 67 77 70 20 b2 e6 7c 46 c3 (12 bytes)</li>
+<li>75 80 d2 b0 6e 6c 6d a9 5d 12 98 fe bf (13 bytes)</li>
+<li>df fc 22 5f 2a 4d 50 d6 f3 fc c3 (11 bytes)</li>
+</ol>
+<p>Then should that block use a nonce of 17, it must include a field equal to sha3-512(70 6e 50), whereas should that block use a nonce of 11, it must include a field equal to sha3-512(c3 fe df).</p></blockquote>
+<p>and yet another twistable knob exists : the nonce may be shifted before taking the nonceth element.</p>
+<p>knob 1 above decides whether to obsolete current miners entirely or just partially, and is a [true] soft vs hard fork ; knob 2 decides how much i/o pressure to put on relay nodes ; knob 3 decides how much relay work to require in the mix.</p>
+<p>it’s not entirely impossible to make the shifting a function of difficulty differential (note that there isn’t a rule BOTH hashes have to be under THE SAME number. if there’s two numbers, you could have an equalizer algo that does the shift moving)</p>
+<p>but, obviously – the more moving parts, the more problems.</p></blockquote>
+<p><a href="http://btcbase.org/log/2016-03-17#1434757">Juraj challenges</a>:</p>
+<blockquote><p>well then my comment still applies – miner can keep the nonce constant and churn hash1 by changing one transaction in a cycle</p></blockquote>
+<p>Mircea responds:</p>
+<blockquote><p>how ? his hash2 won’t change.</p>
+<p>my modeling shows it’d be way the fuck cheaper to calculate nonce blocks than to try and churn merkel trees</p>
+<p>now, your observation is correct in that this possibility puts a hard limit on how much miners can be raped.</p>
+<p>but i don’t think SUCH hard rape is contemplated at all.</p>
+<p>just… a little breather for nodes.</p>
+<p>the thing is, currently nodes only need disk ; cpu is wasted. ideally a node should use both, so that it makes sense to keep boxes as relay nodes.</p></blockquote>
+<p><a href="http://btcbase.org/log/2016-03-17#1435136">I ask</a>:</p>
+<blockquote><p>how does this<sup id="rf1-245"><a href="#fn1-245" title="the “third knob”" rel="footnote">1</a></sup> relate to more or less “relay work” ?</p></blockquote>
+<p>Mircea responds:</p>
+<blockquote><p>if the nonce is not shifted at all, each digest is good for exactly one nonce. if the nonce is shifted one bit, each digest is good for 2 nonces. if it is shifted 10 bits, 1024 nonces. etc.</p>
+<p>an important point to consider is the data &amp; i/o meaning of “1 petahash”. if each single hash requires 256 bits of data to proceed, you are looking at 32 petabytes of data that has to move. in a second ? ouch.</p>
+<p>let’s work an example. say the nonce is 7. this means hash1=f(header+7) and hash2 = g(digest(7)+7)</p>
+<p>if in fact a shift by 2 was in effect, it’d be the case that hash1=f(header+7) and hash2 = g(digest(1)+1)</p>
+<p>hash2 would have been the same for all nonces over 3, ie, 4, 5, 6 and 7. it’d have also been the same for all nonces under 4, ie, 0, 1, 2 and 3.</p>
+<p>this means you get to do 4 old style hashings for each new style digest you calculate.</p>
+<p>this because 2 bits = 2<sup>2</sup> = 4. had the shift been 17 bits, then you’d get to do 2<sup>17</sup> = 131072 old style hashings for each new style digest you calculate.</p>
+<p>7 is 111 in binary.&nbsp;0111 shifted 2 is 0001</p></blockquote>
+<p>Allow me to summarize, to the best of my understanding.</p>
+<h1>Knob 1</h1>
+<p>There are two hash functions. One is on the block header as is currently used, and the other is on the digest as per the new proposal.</p>
+<h2>Minimum setting</h2>
+<p>The existing function can be left the same as it is today, causing minimal harm to miners. The second function could also be the same, giving maximum benefit to said miners.</p>
+<h2>Middle setting</h2>
+<p>The digest hash could be derived instead from sha3, forcing miners to either invest in some new equipment, or rely in part on the work of other nodes. Or the digest could come from sha2 leaving something for existing miners to do.</p>
+<h2>Maximum setting</h2>
+<p>Both hashes could be set to sha3, trashing existing miners completely.</p>
+<h1>Knob 2</h1>
+<p>The digest hash is made from&nbsp;a string containing parts of preceding blocks. This second knob sets just how many of those blocks a node will have to dig up in order to create a valid string.</p>
+<h2>Minimum setting</h2>
+<p>There isn’t an exact minimum here, but it would be a very large number, close to the block height at the time.</p>
+<h2>Middle setting</h2>
+<p>There is a very wide range of clicks on this knob. Any integer from 1 to the block height. For example, setting this knob to 10 would require digest creators to dig up at least 40 thousand past blocks. Setting it to 100 would require 4 thousand. A setting of 1`000 would require 400 and so on..</p>
+<h2>Maximum setting</h2>
+<p>A setting of 1 would require a piece of every single past block. This would put a great deal on strain on digest creators.</p>
+<h1>Knob 3</h1>
+<p>This knob concerns the difference in difficulty between the two required hashes. It can be tuned to require more or less “old” style hashes for each “new” digest style.</p>
+<h2>Minimum setting</h2>
+<p>Although there is no strict lowest setting in this case, any large number would make it easier for existing miners to operate. The larger the shift, the more digest hashes will be a correct fit per old-style hash.</p>
+<h2>Middle setting</h2>
+<p>There exists the possibility of determining the shift value&nbsp;algorithmically based on the difference between hash difficulties, so as to balance the work between the two. If, for example, it becomes too difficult to calculate the digest hash, a larger shift may be used. Or if traditional mining is the more difficult, the shift may be reduced so that mining is hindered by the ability to produce digests. The value of the shift works exponentially so that a shift of 2 results in a 4-to-1 balance, and a shift of 17 results in a&nbsp;131`072-to-1 balance.</p>
+<h2>Maximum setting</h2>
+<p>Like the previous knob, the maximum setting is simply 1. That means one digest hash is required for each header hash. Turning the knob to this end means an enormous amount of data has to move per second in order for a miner to mine.</p>
+<hr class="footnotes"><ol class="footnotes"><li id="fn1-245"><p>the “third knob”&nbsp;<a href="#rf1-245" class="backlink" title="Jump back to footnote 1 in the text.">↩</a></p></li></ol>
+<div class="author-info">
+	<div class="author-avatar">
+		<img alt="" src="http://0.gravatar.com/avatar/914808c73d199b2c26729f1b6448992f?s=42&amp;d=blank&amp;r=x" srcset="http://0.gravatar.com/avatar/914808c73d199b2c26729f1b6448992f?s=84&amp;d=blank&amp;r=x 2x" class="avatar avatar-42 photo" height="42" width="42">	</div><!-- .author-avatar -->
+
+	<div class="author-description">
+		<h2 class="author-title"><span class="author-heading">Author:</span> Daniel</h2>
+
+		<p class="author-bio">
+			Logician in charge of logistics. Player of actual 'sokoban' in meatspace.			<a class="author-link" href="http://danielpbarron.com/author/dpb/" rel="author">
+				View all posts by Daniel			</a>
+		</p><!-- .author-bio -->
+	</div><!-- .author-description -->
+</div><!-- .author-info -->
+{% endraw %}

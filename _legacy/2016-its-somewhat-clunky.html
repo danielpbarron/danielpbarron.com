@@ -1,0 +1,37 @@
+---
+layout: "legacy"
+title: "It’s somewhat clunky"
+permalink: "/2016/its-somewhat-clunky/"
+archived_from: "https://web.archive.org/web/20191021070520/http://danielpbarron.com/2016/its-somewhat-clunky/"
+original_date: "2016-07-22"
+---
+{% raw %}
+<p>From the flaming pit that is reddit:</p>
+<blockquote><p>submitted 2 days ago by subkeyquestion</p>
+<blockquote><p>I just created my first PGP key but I was told it’s unsafe to sign and encrypt with the same key. How do I make a subkey for encryption and where should I store my master signing key?</p></blockquote>
+<p>danielpbarron -1 points 2 days ago</p>
+<blockquote><p>You don’t encrypt with your key. You decrypt and sign with it. And sub-keys are crap. Just make a <del datetime="2018-11-30T04:27:48+00:00">4k</del> 2k<sup><a href="#footnote_0_127" id="identifier_0_127" class="footnote-link footnote-identifier-link" title="Correction: 4k keys are not more secure than 2k due to bad code in gnupg.">i</a></sup> RSA key using an old version of gnupg (1.4.whatever) and then register it with deedbot in #trilema on freenode.</p>
+<p>As for where to create and store the key: on a machine that has not ever been connected to any networks.</p></blockquote>
+<p>djhaskin987 3 points 1 day ago</p>
+<blockquote><p>I tried to read about why subkeys are bad in your link. Can you tell me more about why subkeys aren’t good? Is it easy to fake them or something?</p></blockquote>
+<p>danielpbarron -1 points 1 day ago</p>
+<blockquote><p>It’s because it’s an unnecessary layer of complexity. Being unnecessary, they add no security. Being complex, they add an attack vector. All you need for secure messaging and the ability to sign statements is a single RSA key, and GnuPG version 1.4.x is currently the most suitable method for achieving this.</p>
+<p>No matter the pheature you think sub-keys provides, you are better off obtaining it through means separate from the PGP protocol. For example, creating a 2nd key and signing a statement to the effect that it is your backup key in case the original one is compromised. Or similarly, creating a temporary key, signing it with the main one, use it for a bit, and then destroy it, for “perfect forward secrecy” or whatever. These use cases never come up in the real world, but they are possible, and do not require a mess of unnecessary and potentially exploitable code.</p></blockquote>
+<p>shroom_throwaway9722 0 points 1 day ago</p>
+<blockquote><blockquote>It’s because it’s an unnecessary layer of complexity. Being unnecessary, they add no security.<p></p></blockquote>
+<p>You failed to explain why they are unnecessary. Try again.</p>
+<blockquote><p>All you need for secure messaging and the ability to sign statements is a single RSA key</p></blockquote>
+<p>This is dangerous. You have to store that single key on a machine you use daily. Using an airgapped machine for everything carries its own problems.</p>
+<p>For actual daily use, subkeys work well. That’s why they exist.</p>
+<blockquote><p>and do not require a mess of unnecessary and potentially exploitable code.</p></blockquote>
+<p>This is the dumbest fucking thing I’ve ever read.</p>
+<p>Do you think that GnuPG is somehow compromised specifically with regard to subkeys? Do you think that you’re somehow safe if you don’t use subkeys? If you think GnuPG magically becomes “a mess of unnecessary and potentially exploitable code” when used with subkeys, then it’s not trustworthy in any scenario.</p></blockquote>
+</blockquote>
+<p>So what is Mr. Shroom Throwaway 9722’s suggestion for our crypto n00b?</p>
+<blockquote><p>It’s somewhat clunky, but the most secure option is to have an offline main/master key that is stored on some sort of protected media<sup><a href="#footnote_1_127" id="identifier_1_127" class="footnote-link footnote-identifier-link" title="Protected with what? Anonymity?">ii</a></sup> and only used temporarily on a secure airgapped machine<sup><a href="#footnote_2_127" id="identifier_2_127" class="footnote-link footnote-identifier-link" title="Is the airgapped machine not “protected” ?? ...">iii</a></sup> to create subkeys, revoke subkeys, revoke itself,<sup><a href="#footnote_3_127" id="identifier_3_127" class="footnote-link footnote-identifier-link" title="Bzzzz!! Never revoke. No such thing.">iv</a></sup> sign other people’s keys, or extend trust to a new key. For everything else (signing &amp; encryption) you use the subkeys only. This way, your main key is well-protected from attack. If your daily-use computer gets compromised, you boot up your secure airgapped machine (preferably running some sort of live USB distro), get your master key out of your safe, revoke the subkeys, and create new ones. Then you take the subkeys and install them on your computer and update the keyservers.</p>
+<p>Check out this guide on how to do it: https://alexcabal.com/creating-the-perfect-gpg-keypair/<sup><a href="#footnote_4_127" id="identifier_4_127" class="footnote-link footnote-identifier-link" title="Actually a lot of the advice on this page isn’t bad.">v</a></sup></p>
+<p>If you want to go a step further and get a GPG smartcard such as a Yubikey<sup><a href="#footnote_5_127" id="identifier_5_127" class="footnote-link footnote-identifier-link" title="Nope.">vi</a></sup> for storing your subkeys, combine the previous guide with this one: https://www.esev.com/blog/post/2015-01-pgp-ssh-key-on-yubikey-neo/<sup><a href="#footnote_6_127" id="identifier_6_127" class="footnote-link footnote-identifier-link" title="Full of bad advice.">vii</a></sup></p>
+<p>Good luck!</p></blockquote>
+<p>Yeah. You’ll need it going to the USG’s den of misinformation for help on how to create RSA key-pairs.</p>
+<ol class="footnotes"><li id="footnote_0_127" class="footnote">Correction: 4k keys are not more secure than 2k due to bad code in gnupg. <a class="footnote" href="#identifier_0_127">↩</a></li><li id="footnote_1_127" class="footnote">Protected with what? Anonymity? <a class="footnote" href="#identifier_1_127">↩</a></li><li id="footnote_2_127" class="footnote">Is the airgapped machine <strong>not</strong> “protected” ?? ... <a class="footnote" href="#identifier_2_127">↩</a></li><li id="footnote_3_127" class="footnote">Bzzzz!! Never revoke. No such thing. <a class="footnote" href="#identifier_3_127">↩</a></li><li id="footnote_4_127" class="footnote">Actually a lot of the advice on this page isn’t bad. <a class="footnote" href="#identifier_4_127">↩</a></li><li id="footnote_5_127" class="footnote"><a href="http://btcbase.org/log-search?q=yubikey">Nope</a>. <a class="footnote" href="#identifier_5_127">↩</a></li><li id="footnote_6_127" class="footnote">Full of bad advice. <a class="footnote" href="#identifier_6_127">↩</a></li></ol>
+{% endraw %}

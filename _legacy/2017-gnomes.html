@@ -1,0 +1,45 @@
+---
+layout: "legacy"
+title: "****gnomes"
+permalink: "/2017/gnomes/"
+archived_from: "https://web.archive.org/web/20190127233352/http://danielpbarron.com/2017/gnomes/"
+original_date: "2017-08-29"
+---
+{% raw %}
+<p><strong>This recipe doesn't work anymore but serves as a historical record. See <a href="http://trinque.org/2017/12/30/wip-cuntoo-installer/">trinque's work</a> on the subject.</strong></p>
+<p>In my <a href="/2017/gentoo-eulora-quest/">Gentoo Eulora Quest</a> I mentioned how the ****gnomes like to break the recipe on a monthly basis, and right on cue they have done it again; this time in an apparent response to my own publication. I had gone to the trouble of figuring out which is the latest linux kernel that supports the official NVIDIA drivers. At the time, it was version <code>4.1.35</code>, and that's why my recipe specifically used it. But if you try to <code>emerge sys-kernel/gentoo-sources:4.1.35</code> today, you'll get an error about how it does't exist. It's even been removed from the <a href="https://packages.gentoo.org/packages/sys-kernel/gentoo-sources">official gentoo wiki</a>. It's not that all older kernels have been removed; specifically the one I named has been removed. Needless to say, if you build gentoo with my instructions, it won't work. A simple fix is to change the world file so that it doesn't require an exact version of <code>gentoo-sources</code>, and since I masked the later incomaptible ones, it'll end up pulling version <code>3.10.107</code>. I tried using this, and although it barfs on my pre-made kernel config, it does seem to result in a working Eulora -- except that when the game closes, the screen goes black and you can only continue using the machine over a network connection. That's alright though, we can still use the proper kernel, and in the proccess learn how to have more control over our <a href="http://btcbase.org/log-search?q=cuntoo">cuntoo</a>.</p>
+<p>I've put together a file<del datetime="2018-04-30T18:51:50+00:00"> you can download here</del>,<sup><a href="#footnote_0_46" id="identifier_0_46" class="footnote-link footnote-identifier-link" title="I lost the file. I can probably make it again, but you probably want to try trinque’s thing anyway.">i</a></sup> containing the necessary components to this fix. It's an RSA clearsigned, base64 encoded, gziped tape archive of the kernel source code and the coresponding gentoo ebuild files.</p>
+<p>First, download the files.</p>
+<pre>naomi ~ # curl "http://danielpbarron.com/2017/****gnomes/4.1.35.asc" &gt; 4.1.35.asc</pre>
+<p>Verify my signature.</p>
+<pre>naomi ~ # gpg --verify 4.1.35.asc
+gpg: Signature made Tue 29 Aug 2017 11:54:01 AM EDT using RSA key ID 9D961AC9
+gpg: Good signature from "Daniel P. Barron (danielpbarron)"
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 1559 34BD D16E 8EAF 4493  CB9C B36A E984 9D96 1AC9</pre>
+<p>If <code>gpg</code> isn't installed yet, get it. Make sure the crapolade mask file is already in place. Or else, check the signature on your designated RSA-tron and copy it over afterwards.</p>
+<pre>naomi ~ # grep gnupg /etc/portage/package.mask/crapolade
+&gt;=app-crypt/gnupg-2.0.22
+naomi ~ # emerge --ask app-crypt/gnupg</pre>
+<p>Install <code>sharutils</code> which contains <code>uudecode</code> needed to decode the tarball. Or you can do this step on another machine and copy it over. Not that this is a bad package to have.</p>
+<pre>naomi ~ # emerge --ask app-arch/sharutils</pre>
+<p>Decode it. This line will chop the encoded file out of the RSA sig stuff. Apparently it's smart enough to find the encoded file and ignore the trailing and leading RSA sig stuff.</p>
+<pre><del datetime="2018-04-30T18:51:50+00:00">naomi ~ # head -n 1846122 4.1.35.asc | tail -n 1846113 | uudecode</del>
+naomi ~ # uudecode 4.1.35.asc</pre>
+<p>Check that the <code>sha512sum</code> is correct.</p>
+<pre>naomi ~ # grep $(sha512sum 4.1.35.tar.gz) 4.1.35.asc
+4.1.35.asc:3f3960c978beddb49cc4cef69678395765485103f0db2ea547c86abab35c1b6029d7e78fb7c8ce397f08b3c6dc40bf180df500607d9c49479a6bd31b55beb45f  4.1.35.tar.gz</pre>
+<p>Untar it.</p>
+<pre>naomi ~ # tar -xzf 4.1.35.tar.gz </pre>
+<p>Copy the files into place.</p>
+<pre>naomi ~ # mkdir /usr/portage/distfiles # include this line if installing from scratch
+naomi ~ # cp 4.1.35/linux-4.1.tar.xz /usr/portage/distfiles/linux-4.1.tar.xz
+naomi ~ # cp 4.1.35/gentoo-sources/* /usr/portage/sys-kernel/gentoo-sources/</pre>
+<p>Create the manifest so that portage will see it as valid or whatever.</p>
+<pre>naomi ~ # ebuild /usr/portage/sys-kernel/gentoo-sources/gentoo-sources-4.1.35.ebuild digest</pre>
+<p>Now you can emerge it like usual and it'll install from your local files rather than from the internet.</p>
+<pre>naomi ~ # emerge --ask sys-kernel/gentoo-sources:4.1.35</pre>
+<p>I tested this on a machine that first installed the older kernel, but I don't see why it wouldn't work from scratch. That is, you should be able to do all this right before the <code>emerge --ask --update --deep --newuse @world</code> part of the instructions. And in that case, leave out the last step of this article's instructions.</p>
+<ol class="footnotes"><li id="footnote_0_46" class="footnote" style="list-style-type:lower-roman;">I lost the file. I can probably make it again, but you probably want to try <a href="http://trinque.org/2017/12/30/wip-cuntoo-installer/">trinque’s thing</a> anyway. <a class="footnote" href="#identifier_0_46">↩</a></li></ol>
+{% endraw %}

@@ -1,0 +1,66 @@
+---
+layout: "legacy"
+title: "The drunken explorer."
+permalink: "/2016/the-drunken-explorer/"
+archived_from: "https://web.archive.org/web/20190422082146/http://danielpbarron.com/2016/the-drunken-explorer/"
+original_date: "2016-12-17"
+---
+{% raw %}
+<p>The charge was made that <a href="http://logs.minigame.biz/2016-12-12.log.html%23t17:01:38">a new mining style</a> should be introduced to <a href="http://www.dianacoman.com/2016/09/18/happy-1st-anniversary-foxybot/">foxybot</a>. Just so happens I had already resolved to come up with one for my own purposes. The default ‘line’ method causes characters to drift up hills,<sup><a href="#footnote_0_52" id="identifier_0_52" class="footnote-link footnote-identifier-link" title="This is because characters move faster up-hill than they move down-hill, and the difference causes high points to act as bot attractors.">i</a></sup> and requires somewhat frequent supervision to keep it in the right spot. Not only this, but the “right spot” is often a small point, or at least a round sort of area; that is, not a thin line. To make the line explore method cover a more reasonable area, I used it in combination with an <a href="http://trilema.com/2015/mouse-keyboard-automation-for-linux/">xmacro</a> script that turned my character periodically, and then sent a pilot command to aim him back at the optimal gathering spot. This was the functionality I intended to add to foxybot, but Mircea’s request for a drunken walk<sup><a href="#footnote_1_52" id="identifier_1_52" class="footnote-link footnote-identifier-link" title="It’s very simple. In each iteration of the bot activity, the character turns to a random angle and walks forward one step.">ii</a></sup> method inspired me to finally do it.</p>
+<p>Here’s how to add the ‘drunk’ explore method to foxybot.</p>
+<p>in <code>botactivity.h</code> , add a new constant<sup><a href="#footnote_2_52" id="identifier_2_52" class="footnote-link footnote-identifier-link" title="Each constant just replaces a number so that instead of saying “mining style #4” we can say “the drunken mining style.”">iii</a></sup> for this style</p>
+<pre><code>//explore strategies for the explore activity
+enum EXPLORE_STRATEGIES
+{
+	EXPLORE_RADIAL = 1,
+	EXPLORE_GRID = 2,
+	EXPLORE_LINE = 3,
+	EXPLORE_DRUNK = 4
+};</code></pre>
+<p>in <code>botactivity.cpp</code> :</p>
+<p>in <code>ExploreActivity::DoInit()</code>, add this if statement where it checks 'words'<sup><a href="#footnote_3_52" id="identifier_3_52" class="footnote-link footnote-identifier-link" title="This coresponds to when the user types /bot explore 999 drunk ...">iv</a></sup> :</p>
+<pre><code>			else if (s.CompareNoCase(csString("drunk") ) )
+				strat = EXPLORE_DRUNK;</code></pre>
+<p>in <code>MovementStrategy::Move()</code>, add this case to the switch<sup><a href="#footnote_4_52" id="identifier_4_52" class="footnote-link footnote-identifier-link" title="This switch is where we can define how drunken mining is to work.">v</a></sup> :</p>
+<pre><code>	case EXPLORE_DRUNK:
+	{
+		if (movesDone == 0)<sup><a href="#footnote_5_52" id="identifier_5_52" class="footnote-link footnote-identifier-link" title="First we check if this is the first explore attempt">vi</a></sup>
+			startPos = worldHandler::GetCurrentPos();<sup><a href="#footnote_6_52" id="identifier_6_52" class="footnote-link footnote-identifier-link" title="store the character’s starting position. This is used to keep the bot focused on one spot; we don’t want our characters to fall down any cliffs!">vii</a></sup>
+		else if ( ( (double)rand() / (double)RAND_MAX) &lt; ( (double)size / ( (double)size + (double)pow(size, 0.5) ) ) )<sup><a href="#footnote_7_52" id="identifier_7_52" class="footnote-link footnote-identifier-link" title="decide if the bot will move randomly in this itteration or if it will move towards the starting point. It takes the `size` from the user command-- that is, the 24 in /bot explore 999 drunk 24 1 7 ... --and uses it to make a fraction which is compared to a random number. We want the bot to move towards the center square-root-of-size many times per size-plus-square-root-of-size explore attempts, which is the same thing (assuming infinite tries) as moving randomly for 'size' many tries, and then towards the center for square-root-of-size many tries.
+
+example of a literal-to-Mircea's-spec version of the drunken logic:
+		if ( ( (double)rand() / (double)RAND_MAX) &lt; (pow(size, 0.5) - floor(pow(size, 0.5) ) ) )
+		{
+			if ( (movesDone % (int)(size + ceil(pow(size, 0.5) ) ) ) &lt; size)
+				worldHandler::Turn( ( (double)rand() / (double)RAND_MAX) * M_PI * 2);
+			else worldHandler::TurnToPoint(startPos.x, startPos.z);
+		}
+		else
+		{
+			if ( (movesDone % (int)(size + floor(pow(size, 0.5) ) ) ) &lt; size)
+				worldHandler::Turn( ( (double)rand() / (double)RAND_MAX) * M_PI * 2);
+			else worldHandler::TurnToPoint(startPos.x, startPos.z);
+		}
+This version is more precise if the supplied 'size' is a perfect square; otherwise the non-integer remainder of the square root is compared against rand() to preserve the substance of non-perfect-square values of 'size' in determining how far to go before re-centering. I leave it up to you to decide which method is the correct. I prefer the simpler, more random way; it more accurately models the movement we desire, which is that the character will move around a particular point in a random manner. The 'size' input lets you define how far the character will stray from the start point.">viii</a></sup><br>
+			worldHandler::Turn(((double)rand() / (double)RAND_MAX) * M_PI * 2);<sup><a href="#footnote_8_52" id="identifier_8_52" class="footnote-link footnote-identifier-link" title="tells the character to turn to a random angle. It simply multiplies 2*pi and a random fraction and feeds it to a function that turns the character.">ix</a></sup><br>
+		else worldHandler::TurnToPoint(startPos.x, startPos.z);<sup><a href="#footnote_9_52" id="identifier_9_52" class="footnote-link footnote-identifier-link" title="this is where we aim back at the start position.">x</a></sup><p></p>
+</code><p><code>		worldHandler::StepForward();<sup><a href="#footnote_10_52" id="identifier_10_52" class="footnote-link footnote-identifier-link" title="make the character move foward.">xi</a></sup><br>
+	}</code></p></pre>
+<p>That's all there is to it!</p>
+<ol class="footnotes"><li id="footnote_0_52" class="footnote" style="list-style-type:lower-roman;">This is because characters move faster up-hill than they move down-hill, and the difference causes high points to act as bot attractors. <a class="footnote" href="#identifier_0_52">↩</a></li><li id="footnote_1_52" class="footnote" style="list-style-type:lower-roman;">It’s very simple. In each iteration of the bot activity, the character turns to a random angle and walks forward one step. <a class="footnote" href="#identifier_1_52">↩</a></li><li id="footnote_2_52" class="footnote" style="list-style-type:lower-roman;">Each constant just replaces a number so that instead of saying “mining style #4” we can say “the drunken mining style.” <a class="footnote" href="#identifier_2_52">↩</a></li><li id="footnote_3_52" class="footnote" style="list-style-type:lower-roman;">This coresponds to when the user types <code>/bot explore 999 drunk ...</code> <a class="footnote" href="#identifier_3_52">↩</a></li><li id="footnote_4_52" class="footnote" style="list-style-type:lower-roman;">This switch is where we can define how drunken mining is to work. <a class="footnote" href="#identifier_4_52">↩</a></li><li id="footnote_5_52" class="footnote" style="list-style-type:lower-roman;">First we check if this is the first explore attempt <a class="footnote" href="#identifier_5_52">↩</a></li><li id="footnote_6_52" class="footnote" style="list-style-type:lower-roman;">store the character’s starting position. This is used to keep the bot focused on one spot; we don’t want our characters to fall down any cliffs! <a class="footnote" href="#identifier_6_52">↩</a></li><li id="footnote_7_52" class="footnote" style="list-style-type:lower-roman;">decide if the bot will move randomly in this itteration or if it will move towards the starting point. It takes the "size" from the user command-- that is, the 24 in <code>/bot explore 999 drunk 24 1 7 ...</code> --and uses it to make a fraction which is compared to a random number. We want the bot to move towards the center square-root-of-size many times per size-plus-square-root-of-size explore attempts, which is the same thing (assuming infinite tries) as moving randomly for 'size' many tries, and then towards the center for square-root-of-size many tries.
+
+example of a literal-to-Mircea's-spec version of the drunken logic:
+<pre><code>		if ( ( (double)rand() / (double)RAND_MAX) &lt; (pow(size, 0.5) - floor(pow(size, 0.5) ) ) )
+		{
+			if ( (movesDone % (int)(size + ceil(pow(size, 0.5) ) ) ) &lt; size)
+				worldHandler::Turn( ( (double)rand() / (double)RAND_MAX) * M_PI * 2);
+			else worldHandler::TurnToPoint(startPos.x, startPos.z);
+		}
+		else
+		{
+			if ( (movesDone % (int)(size + floor(pow(size, 0.5) ) ) ) &lt; size)
+				worldHandler::Turn( ( (double)rand() / (double)RAND_MAX) * M_PI * 2);
+			else worldHandler::TurnToPoint(startPos.x, startPos.z);
+		}</code></pre>
+<p>This version is more precise if the supplied 'size' is a perfect square; otherwise the non-integer remainder of the square root is compared against <code>rand()</code> to preserve the substance of non-perfect-square values of 'size' in determining how far to go before re-centering. I leave it up to you to decide which method is the correct. I prefer the simpler, more random way; it more accurately models the movement we desire, which is that the character will move around a particular point in a random manner. The 'size' input lets you define how far the character will stray from the start point. <a class="footnote" href="#identifier_7_52">↩</a></p></li><li id="footnote_8_52" class="footnote" style="list-style-type:lower-roman;">tells the character to turn to a random angle. It simply multiplies 2*pi and a random fraction and feeds it to a function that turns the character. <a class="footnote" href="#identifier_8_52">↩</a></li><li id="footnote_9_52" class="footnote" style="list-style-type:lower-roman;">this is where we aim back at the start position. <a class="footnote" href="#identifier_9_52">↩</a></li><li id="footnote_10_52" class="footnote" style="list-style-type:lower-roman;">make the character move foward. <a class="footnote" href="#identifier_10_52">↩</a></li></ol>
+{% endraw %}

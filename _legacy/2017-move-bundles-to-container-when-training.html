@@ -1,0 +1,72 @@
+---
+layout: "legacy"
+title: "Move Bundles to Container When Training"
+permalink: "/2017/move-bundles-to-container-when-training/"
+archived_from: "https://web.archive.org/web/20170826192757/http://danielpbarron.com/2017/move-bundles-to-container-when-training/"
+---
+{% raw %}
+<div><h1>Daniel P. Barron</h1>
+Category: <a href="/category/eulora/">Eulora</a>
+Published: <a href="http://btcbase.org/log/2017-05-03#1651222" title="#trilema">May 3</a>
+
+<hr>
+
+<h2 id="top">Move Bundles to Container When Training</h2>
+
+<p id="in-the-world">In the world of Eulora, it's become in vogue to pre-bundle ingredients before starting a craft run.
+That's because a <a href="/2017/the-unreasonable-update/">somewhat recent update</a> changed the way blueprints work.
+The number of ingredients your charcter needs might, and often do, change throughout the course of a craft run.
+This can cause the craft bot to jam up, and a jammed bot is time wasted.</p>
+
+<p id="theres-a-problem">There's a problem with pre-bundling though: FoxyBot doesn't know to move the bundles to the craft container when it needs to train.
+Depending on your motivation for crafting, this can be worse than a jam! It'll keep on going, but without training; you'll be wasting experience.</p>
+
+<p id="the-fix">The fix is easy. Open up <code>~/development/EuloraV0.1.2/src/client/foxybot/botactivity.cpp</code> and skip down to the
+<code>CraftActivity::MoveToContainer()</code> function. I have copied the relevant section below, and the part you want to add is in bold.
+
+</p><pre><code>void CraftActivity::MoveToContainer()
+{
+
+...
+
+        while (iterIngredients.HasNext())
+        {
+                csString itemName;
+                iterIngredients.Next(itemName);
+
+                psInventoryCache::CachedItemDescription* from = worldHandler::FindItemSlot(itemName, false);
+                if (from)
+                {
+                        worldHandler::MoveItems(from-&gt;containerID, from-&gt;slot, toContainer, nextEmptySlot, from-&gt;stackCount);
+                }
+                nextEmptySlot = nextEmptySlot + 1;
+        }
+
+<strong>        //move bundles too
+        psInventoryCache::CachedItemDescription * from_bundle = worldHandler::FindItemSlot(rcp.GetBundleName(), false);
+        if (from_bundle)
+        {
+                worldHandler::MoveItems(from_bundle-&gt;containerID, from_bundle-&gt;slot, toContainer, nextEmptySlot, from_bundle-&gt;stackCount);
+                nextEmptySlot = nextEmptySlot + 1;
+        }
+</strong>
+        //move recipes too
+        psInventoryCache::CachedItemDescription * from = worldHandler::FindItemSlot(rcp.GetRecipeName(), false);
+        if (from)
+                worldHandler::MoveItems(from-&gt;containerID, from-&gt;slot, toContainer, nextEmptySlot, from-&gt;stackCount);
+
+        OutputMsg(csString("Done moving items to container."));
+}</code></pre><p></p>
+
+<br>
+
+<p id="write-the-file">Write the file, and <code>cd ~/development/EuloraV0.1.2 ; jam -aq client</code><sup id="jam-aq-client"><a href="#you-can-get" title="You can get away with jam -q client since this change doesn't touch botactivity.h">i</a></sup> to recompile the client with the changes.</p>
+
+<br><hr id="footnotes">
+
+<p id="you-can-get"><sup><a href="#jam-aq-client">i.</a></sup> You can get away with <code>jam -q client</code> since this change doesn't touch <code>botactivity.h</code> -- but it doesn't hurt to do a full recompile. This <a href="http://logs.minigame.bz/2017-03-13.log.html#t23:07:10" title="March 13, #eulora">single letter</a> has lead to days of confusion on my part.</p>
+
+<br><hr id="comments">
+
+<br><p><em><a href="/comment/">Comment</a> on this page.</em></p></div>
+{% endraw %}

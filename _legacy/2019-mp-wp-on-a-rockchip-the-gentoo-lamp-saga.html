@@ -1,0 +1,22 @@
+---
+layout: "legacy"
+title: "mp-wp on a rockchip, the gentoo LAMP saga."
+permalink: "/2019/mp-wp-on-a-rockchip-the-gentoo-lamp-saga/"
+archived_from: "https://web.archive.org/web/20191218105759/http://danielpbarron.com/2019/mp-wp-on-a-rockchip-the-gentoo-lamp-saga/"
+original_date: "2019-12-11"
+---
+{% raw %}
+<p>I <a href="http://logs.ossasepia.com/log/asciilifeform/2019-12-11#1003641">was asked</a> to share my "recipe" for getting my blog hosted on Stanislav's <a href="http://www.loper-os.org/?p=3604">new thing</a>:<br>
+</p><blockquote><strong class="daniel">danielpbarron:</strong> alright, got it<br>
+<strong>asciilifeform:</strong> congrats on new www, danielpbarron! loads in &lt;0.5s (from my chair) .<br>
+<strong>asciilifeform:</strong> danielpbarron: plz consider posting your wp recipe .<p></p></blockquote>
+<p>I didn't take notes and even if I did, they wouldn't help you very much. Step one is this: have a decade worth of linux experience, particularly gentoo. Step two is this: don't emerge --sync !! And step three is this: emerge --ask the things you need one by one. Say "no" if you see any dependencies with version "9999" and manually emerge those deps specifying some older version.</p>
+<p>The following links are useful resources towards this end:
+</p><ul>
+<li><a href="http://billymg.com/2018/10/the-complete-noobs-guide-to-setting-up-mp-wp-on-a-pizarro-rock-chip-server/">The complete noob's guide to setting up mp-wp on a pizarro rock chip server</a> by billymg.</li>
+<li><a href="http://blog.esthlos.com/mp-wp-setup/">Setting up mp-wp</a> by esthlos.</li>
+<li><a href="http://www.krankendenken.com/2018/06/getting-php56-and-mysql-to-play-nice-on-arm64-rockchip-gentoo/">Getting PHP5.6 and MySql to Play Nice On Arm64 RockChip Gentoo</a> by lobbes.</li>
+<li><a href="http://www.krankendenken.com/2018/06/mein-kompendium-mp-wp/">Mein Kompendium: mp-wp</a> by lobbes.</li>
+</ul>
+<p>I have my own backed up heavily modified mp-wp from pizarro, so the mp-wp from scratch stuff was of no use to me. My troubles ended once apache2, mysql, and PHP worked. The rest was simply copying my files into place and importing the database dump. It worked after that.</p>
+{% endraw %}

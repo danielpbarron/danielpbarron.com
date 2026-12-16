@@ -1,0 +1,19 @@
+---
+layout: "legacy"
+title: "HTML tags in mp-wp comments, fixed."
+permalink: "/2019/html-tags-in-mp-wp-comments-fixed/"
+archived_from: "https://web.archive.org/web/20190822154555/http://danielpbarron.com/2019/html-tags-in-mp-wp-comments-fixed/"
+original_date: "2019-03-21"
+---
+{% raw %}
+<p>The default functionality of <a href="http://thewhet.net/2018/04/mp-wp-genesis/">mp-wp</a>, as it comes out of the box, is <a href="http://btcbase.org/log/2019-03-20#1903782">a bit broken</a> when it comes to HTML tags in non-admin comments. Here's how to fix it.</p>
+<p>In <code>wp-includes/kses.php</code>, there is a function named <code>wp_kses_split</code>. It calls a function named <code>wp_kses_split2</code> from inside an "anonymous" function defined inside of a <code>preg_replace_callback</code>. It looks as though whenever this code was originally written, anonymous functions could see variables defined outside of themselves; in this case: <code>$allowed_html</code> and <code>$allowed_protocols</code>. The behavior of PHP (on <a href="http://pizarroisp.net/">Pizarro</a>'s shared host, anyway) is now such that anonymous functions must be explicitly told what variables they may use from outside of themselves. The change is simple, and the result looks like the following.</p>
+<pre><code>function wp_kses_split($string, $allowed_html, $allowed_protocols) {
+        return preg_replace_callback('%(<span>(<!--.*?(-->|$))|(&lt;[^&gt;]*(&gt;|$)|&gt;)</span>)%',
+                function($match) <strong>use ($allowed_html, $allowed_protocols)</strong> {
+                        return wp_kses_split2($match[1], $allowed_html, $allowed_protocols);
+                }, $string);
+}</code></pre>
+<p>I have received a <a href="http://btcbase.org/log/2019-03-21#1903829">confirmation</a> of this fix from <a href="http://ossasepia.com/">Diana Coman</a>.</p>
+<p>Perhaps an even better fix is to not use PHP version greater than 4.x, as this change is not required in such a case.</p>
+{% endraw %}

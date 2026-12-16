@@ -100,3 +100,11 @@ a:hover { text-decoration-thickness: 2px; }
   html { font-size: 106%; }
   .post-title, .page-title { font-size: 1.75rem; }
 }
+
+/* Archived posts from the old site */
+.legacy-note { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); background: var(--quote-bg); padding: 0.75rem 1rem; border-radius: 4px; margin: 0 0 2rem; }
+.legacy-note a { color: var(--muted); }
+.legacy .prose pre { white-space: pre-wrap; }
+.legacy .prose table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; }
+.legacy .prose td, .legacy .prose th { border: 1px solid var(--rule); padding: 0.3rem 0.5rem; }
+.legacy .footnotes { font-size: 0.85rem; color: var(--muted); }
