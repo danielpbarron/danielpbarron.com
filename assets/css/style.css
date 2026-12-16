@@ -66,6 +66,10 @@ a:hover { text-decoration-thickness: 2px; }
 .post-meta { margin: 0 0 0.5rem; }
 .post-title, .page-title { font-size: 2.1rem; line-height: 1.15; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
 .post-header .post-title { margin: 0; }
+.byline { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0; }
+.how-written { margin-top: 2.5rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: 4px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+.how-written p { margin: 0; }
+.how-written a { color: var(--muted); }
 .prose h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
 .prose h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.25rem; }
