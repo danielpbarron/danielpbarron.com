@@ -1,0 +1,40 @@
+# danielpbarron.com
+
+Source for the danielpbarron.com blog. It is a plain [Jekyll](https://jekyllrb.com) site that GitHub Pages builds by itself: no build step or Actions workflow is needed.
+
+## Writing a post
+
+Add a Markdown file to `_posts/` named `YYYY-MM-DD-short-title.md`:
+
+```markdown
+---
+layout: post
+title: My post title
+tags: [optional, tags]
+---
+Post text in Markdown.
+```
+
+Commit it (the GitHub web editor works fine) and the site rebuilds within a minute or two.
+
+## Turning on GitHub Pages
+
+Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+GitHub Pages on a private repository needs a paid GitHub plan; on a free plan, make the repository public first.
+
+## Pointing danielpbarron.com here (ZoneEdit)
+
+1. In Settings → Pages → Custom domain, enter `danielpbarron.com` and save (this adds a `CNAME` file).
+2. In ZoneEdit, add these records for `danielpbarron.com`:
+   - `A` records for the bare domain: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www` → `danielpbarron.github.io`
+3. Once the certificate is issued, tick "Enforce HTTPS".
+
+## Previewing locally
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000.

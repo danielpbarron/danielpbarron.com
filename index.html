@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="tagline">{{ site.tagline }}</p>
+</section>
+
+<ol class="post-list">
+  {% for post in site.posts limit: 10 %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+  </li>
+  {% endfor %}
+</ol>
+
+{% if site.posts.size > 10 %}<p class="more"><a href="{{ '/archive/' | relative_url }}">All posts &rarr;</a></p>{% endif %}

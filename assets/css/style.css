@@ -1,0 +1,102 @@
+/* danielpbarron.com — a quiet, readable layout. Colors live in the variables below. */
+:root {
+  --bg: #ffffff;
+  --text: #1b1b1f;
+  --muted: #64646e;
+  --rule: #e6e6ea;
+  --accent: #1f4e8c;
+  --quote-bg: #f2f5fa;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --measure: 38rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121418;
+    --text: #e8e9ec;
+    --muted: #9a9ca5;
+    --rule: #2a2d33;
+    --accent: #8fb4ec;
+    --quote-bg: #1b1e24;
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.5rem 1.5rem; padding-bottom: 1.25rem; margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-title { font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+.site-nav { display: flex; gap: 1.25rem; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+
+/* Front page */
+.tagline { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { padding: 0 0 2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--rule); }
+.post-list li:last-child { border-bottom: 0; }
+.post-list time, .post-meta, .archive-year time {
+  font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+}
+.post-list h2 { font-size: 1.5rem; line-height: 1.25; margin: 0.3rem 0 0.5rem; letter-spacing: -0.01em; }
+.post-list h2 a { color: var(--text); text-decoration: none; }
+.post-list h2 a:hover { color: var(--accent); }
+.post-list p { margin: 0; color: var(--muted); }
+.more { font-family: var(--sans); font-size: 0.9rem; }
+
+/* Posts and pages */
+.post-header { margin-bottom: 2rem; }
+.post-meta { margin: 0 0 0.5rem; }
+.post-title, .page-title { font-size: 2.1rem; line-height: 1.15; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+.post-header .post-title { margin: 0; }
+.prose h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+.prose h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.25rem; }
+.prose img { max-width: 100%; height: auto; display: block; margin: 2rem auto; border-radius: 4px; }
+.prose blockquote {
+  margin: 1.75rem 0; padding: 1rem 1.25rem; background: var(--quote-bg);
+  border-left: 3px solid var(--accent); font-style: italic;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose hr { border: 0; text-align: center; margin: 2.5rem 0; }
+.prose hr::after { content: "\2022 \2022 \2022"; color: var(--muted); letter-spacing: 0.5em; }
+.prose code { font-size: 0.85em; background: var(--quote-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose pre { background: var(--quote-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.85rem; }
+.prose pre code { background: none; padding: 0; }
+
+.post-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.post-pager a { text-decoration: none; color: var(--text); max-width: 48%; }
+.post-pager .next { margin-left: auto; text-align: right; }
+.post-pager span { display: block; font-family: var(--sans); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+/* Archive */
+.archive-year h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; color: var(--muted); }
+.archive-year ul { list-style: none; padding: 0; margin: 0; }
+.archive-year li { display: flex; gap: 1rem; align-items: baseline; padding: 0.35rem 0; }
+.archive-year time { flex: 0 0 4rem; }
+
+/* Footer */
+.site-footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+.site-footer a { color: var(--muted); }
+
+@media (max-width: 30rem) {
+  html { font-size: 106%; }
+  .post-title, .page-title { font-size: 1.75rem; }
+}

@@ -1,0 +1,27 @@
+title: Daniel P. Barron
+tagline: Notes, essays and updates
+description: The personal blog of Daniel P. Barron.
+author: Daniel P. Barron
+url: "https://danielpbarron.com"
+baseurl: ""
+permalink: /:year/:month/:title/
+timezone: America/New_York
+
+nav:
+  - title: Writing
+    url: /
+  - title: Archive
+    url: /archive/
+  - title: About
+    url: /about/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
