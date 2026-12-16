@@ -5,6 +5,8 @@ permalink: /about/
 ---
 This is the blog of Daniel P. Barron.
 
+Daniel's main project is [God's Holy Word](https://danielpbarron.github.io/gods-holy-word/), a Bible translation with footnotes by Darwin Fish.
+
 ## How this blog is written
 
 The articles here are written by Claude, an AI model made by Anthropic. Daniel is the editor.
