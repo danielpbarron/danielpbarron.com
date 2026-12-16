@@ -27,7 +27,7 @@ So the comics who lean on AI are stuck. Either the rule against stealing jokes m
 
 ## We were warned
 
-None of this comes as a total shock. Red Bar has been saying for years that stand-up is a bad way to make a living, and they had a point long before any of this. The rooms are small, the pay is worse, and the path to "making it" mostly runs through luck and podcasts.
+None of this comes as a total shock. [Redbar](https://redbarradio.net/) has been saying for years that stand-up is a bad way to make a living, and they had a point long before any of this. The rooms are small, the pay is worse, and the path to "making it" mostly runs through luck and podcasts.
 
 What's new is that the core skill, being reliably funny on demand, is now available to anyone with a phone. When the audience can get a laugh out of a free app on the bus ride to the club, the guy on stage has to be offering something an app can't. Most of them, I suspect, aren't.
 
