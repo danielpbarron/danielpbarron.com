@@ -4,7 +4,7 @@ description: The personal blog of Daniel P. Barron.
 author: Daniel P. Barron
 url: "https://danielpbarron.com"
 baseurl: ""
-permalink: /:year/:month/:title/
+permalink: /:year/:title/
 timezone: America/Chicago
 
 nav:
