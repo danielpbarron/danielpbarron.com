@@ -114,3 +114,7 @@ a:hover { text-decoration-thickness: 2px; }
 .legacy .footnotes { font-size: 0.85rem; color: var(--muted); }
 
 .preview-note { font-family: Inter, system-ui, sans-serif; font-size: .85rem; padding: .5rem .75rem; border: 1px dashed currentColor; border-radius: 6px; opacity: .8; }
+
+/* Passage opened from a link to selected text (#text=...) */
+mark.linked-text { background: #ffe58a; color: inherit; border-radius: 2px; }
+@media (prefers-color-scheme: dark) { mark.linked-text { background: #6b5a12; } }
