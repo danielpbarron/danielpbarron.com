@@ -14,8 +14,6 @@ nav:
     url: /archive/
   - title: About
     url: /about/
-  - title: God's Holy Word
-    url: https://danielpbarron.github.io/gods-holy-word/
 
 collections:
   legacy:
