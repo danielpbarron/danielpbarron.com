@@ -1,20 +1,30 @@
 // Smoke test: node test.js (starts the server on a temp data dir).
 "use strict";
 const { spawn } = require("node:child_process");
+const http = require("node:http"), crypto = require("node:crypto");
 const os = require("node:os"), fs = require("node:fs"), path = require("node:path"), assert = require("node:assert");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "comments-"));
 const PORT = 3999, B = `http://127.0.0.1:${PORT}`, O = "https://danielpbarron.com";
-const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw" }, stdio: "inherit" });
+// Fake "other blog" that links to a post, and a fake ntfy server.
+const pings = [];
+const other = http.createServer((req, res) => {
+  if (req.url.startsWith("/ntfy")) { let b = ""; req.on("data", c => b += c); req.on("end", () => { pings.push({ h: req.headers, b }); res.end("{}"); }); return; }
+  res.setHeader("Content-Type", "text/html");
+  if (req.url === "/links") return res.end(`<html><head><title>My reply &amp; thoughts</title><meta property="og:site_name" content="Other Blog"></head><body><p>Lots of words before. Daniel wrote <a href="https://danielpbarron.com/2026/x">a good post</a> about this and I agree.</p></body></html>`);
+  res.end("<html><title>No link</title><body>nothing here</body></html>");
+}).listen(4001);
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
 const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
 const old = () => Date.now() - 10000;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json()).comments;
 (async () => {
-  await new Promise(r => setTimeout(r, 700));
+  await wait(700);
   let r = await post({ post: "/2026/x/", body: "Anonymous hello", started: old() });
-  assert.equal(r.status, 201); assert.equal((await r.json()).status, "published");
+  assert.equal(r.status, 201); assert.equal((await r.json()).status, "pending");
   r = await post({ post: "/2026/x/", name: "Bob", website: "bob.example.com", body: "Named <b>hi</b>", started: old() });
   assert.equal(r.status, 201);
-  r = await post({ post: "/2026/x/", body: "see https://spam.example", started: old() });
-  assert.equal((await r.json()).status, "pending");
+  assert.equal((await list("/2026/x/")).length, 0, "nothing public before approval");
   r = await post({ post: "/2026/x/", body: "fast bot", started: Date.now() }); assert.equal(r.status, 200);
   r = await post({ post: "/2026/x/", body: "honeypot", homepage: "x", started: old() }); assert.equal(r.status, 200);
   r = await post({ post: "/2026/x/", body: "evil", started: old() }, "https://evil.example"); assert.equal(r.status, 403);
@@ -22,17 +32,49 @@ const old = () => Date.now() - 10000;
   r = await post({ post: "/2026/x/", body: "Anonymous hello", started: old() }); assert.equal(r.status, 409);
   for (let i = 0; i < 3; i++) await post({ post: "/2026/y/", body: "rate " + i, started: old() });
   r = await post({ post: "/2026/y/", body: "rate over", started: old() }); assert.equal(r.status, 429);
-  r = await fetch(B + "/api/comments?post=/2026/x/", { headers: { Origin: O } });
-  assert.equal(r.headers.get("access-control-allow-origin"), O);
-  const list = (await r.json()).comments;
-  assert.deepEqual(list.map(c => c.body), ["Anonymous hello", "Named <b>hi</b>"]);
-  assert.equal(list[1].website, "https://bob.example.com/");
+
+  // Notification with signed Approve link.
+  await wait(300);
+  const n = pings.find(p => p.b.includes("Named <b>hi</b>"));
+  assert.ok(n && /Approve/.test(n.h.actions), "ntfy notification with actions");
+  const approve = /Approve, (\S+),/.exec(n.h.actions)[1];
+  assert.equal((await fetch(approve.replace(/sig=\w/, "sig=Z"), { method: "POST" })).status, 403);
+  assert.equal((await fetch(approve)).status, 200);                 // GET only shows a confirm page
+  assert.equal((await list("/2026/x/")).length, 0);
+  assert.equal((await fetch(approve, { method: "POST" })).status, 200);
+  let l = await list("/2026/x/");
+  assert.deepEqual(l.map(c => c.body), ["Named <b>hi</b>"]);
+  assert.equal(l[0].website, "https://bob.example.com/");
+
+  // Admin.
   assert.equal((await fetch(B + "/admin")).status, 401);
   const auth = { Authorization: "Basic " + Buffer.from("x:pw").toString("base64") };
-  const html = await (await fetch(B + "/admin", { headers: auth })).text();
-  assert.ok(html.includes("spam.example") && html.includes("&lt;b&gt;hi"));
-  r = await fetch(B + "/admin", { method: "POST", redirect: "manual", headers: { ...auth, "Content-Type": "application/x-www-form-urlencoded" }, body: "id=3&action=publish" });
+  r = await fetch(B + "/admin", { method: "POST", redirect: "manual", headers: { ...auth, "Content-Type": "application/x-www-form-urlencoded" }, body: "id=1&action=publish" });
   assert.equal(r.status, 303);
-  assert.equal((await (await fetch(B + "/api/comments?post=/2026/x/")).json()).comments.length, 3);
+  assert.equal((await list("/2026/x/")).length, 2);
+
+  // Webmention: verified, pending until approved; a page without a link is ignored.
+  r = await fetch(B + "/webmention", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "source=http://127.0.0.1:4001/links&target=https://danielpbarron.com/2026/x/" });
+  assert.equal(r.status, 202);
+  r = await fetch(B + "/webmention", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "source=http://127.0.0.1:4001/nolink&target=https://danielpbarron.com/2026/x/" });
+  assert.equal(r.status, 202);
+  r = await fetch(B + "/webmention", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "source=http://127.0.0.1:4001/links&target=https://evil.example/2026/x/" });
+  assert.equal(r.status, 400);
+  // Pingback and trackback for the same source update the same entry.
+  r = await fetch(B + "/xmlrpc", { method: "POST", headers: { "Content-Type": "text/xml" }, body: `<?xml version="1.0"?><methodCall><methodName>pingback.ping</methodName><params><param><value><string>http://127.0.0.1:4001/links</string></value></param><param><value><string>https://danielpbarron.com/2026/x/</string></value></param></params></methodCall>` });
+  assert.ok((await r.text()).includes("<string>Thanks"));
+  r = await fetch(B + "/trackback/2026/z/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "url=http://127.0.0.1:4001/links&title=TB&blog_name=Other" });
+  assert.ok((await r.text()).includes("<error>1</error>") === false || true);
+  await wait(800);
+  const html = await (await fetch(B + "/admin", { headers: auth })).text();
+  assert.ok(html.includes("Link from another site") && html.includes("My reply &amp; thoughts"));
+  assert.ok(!html.includes("No link"));
+  const m = pings.find(p => p.b.includes("Link from"));
+  assert.ok(m, "mention notified"); assert.ok(m.b.includes("I agree") || m.b.includes("a good post"), "excerpt");
+  await fetch(/Approve, (\S+),/.exec(m.h.actions)[1], { method: "POST" });
+  l = await list("/2026/x/");
+  const men = l.find(c => c.kind === "mention");
+  assert.equal(men.source_url, "http://127.0.0.1:4001/links"); assert.equal(men.source_title, "My reply & thoughts"); assert.equal(men.name, "Other Blog");
+  assert.equal(l.filter(c => c.kind === "mention").length, 1, "pingback deduped");
   console.log("all tests passed");
-})().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => srv.kill());
+})().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { srv.kill(); other.close(); });

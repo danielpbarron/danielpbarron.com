@@ -1,3 +1,8 @@
+<!--
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+<rdf:Description rdf:about="{{ page.url | absolute_url }}" dc:identifier="{{ page.url | absolute_url }}" dc:title="{{ page.title | xml_escape }}" trackback:ping="{{ site.comments_api }}/trackback{{ page.url }}" />
+</rdf:RDF>
+-->
 <section id="comments" class="comments" data-api="{{ site.comments_api }}" data-post="{{ page.url }}">
   <h2 class="comments-title">Comments <span class="comments-count"></span></h2>
   <ol class="comment-list" aria-live="polite"><li class="comment-empty">Loading comments…</li></ol>
@@ -14,7 +19,7 @@
       <button type="submit">Post comment</button>
       <p class="comment-status" role="status"></p>
     </div>
-    <p class="comment-note">Be civil. Comments with links in them are held until Daniel approves them.</p>
+    <p class="comment-note">Comments appear once Daniel approves them. Linked to this post from your own site? Send a <a href="https://www.w3.org/TR/webmention/">webmention</a>, pingback or trackback and it shows up here too.</p>
   </form>
 </section>
 <script src="{{ '/assets/js/comments.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

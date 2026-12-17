@@ -173,3 +173,6 @@ a.comment-author { color: var(--accent); }
 .comment-status.err { color: #b3261e; }
 @media (prefers-color-scheme: dark) { .comment-status.err { color: #f2b8b5; } }
 @media (max-width: 30rem) { .comment-fields { grid-template-columns: 1fr; } }
+.comment.mention .comment-author { font-weight: 400; color: var(--muted); }
+.comment.mention .comment-author a { font-weight: 500; }
+.comment.mention .comment-body { font-size: 0.95rem; color: var(--muted); font-style: italic; }

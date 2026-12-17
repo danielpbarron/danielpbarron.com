@@ -34,11 +34,20 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS comments_post ON comments(post, status, created_at);
 `);
+// Added later: links from other sites (webmention / pingback / trackback).
+for (const [col, type] of [["kind", "TEXT NOT NULL DEFAULT 'comment'"], ["source_url", "TEXT"], ["source_title", "TEXT"]]) {
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('comments') WHERE name = ?").get(col)) db.exec(`ALTER TABLE comments ADD COLUMN ${col} ${type}`);
+}
+db.exec("CREATE INDEX IF NOT EXISTS comments_source ON comments(post, source_url)");
 const q = {
-  list: db.prepare("SELECT id, name, website, body, created_at FROM comments WHERE post = ? AND status = 'published' ORDER BY created_at, id"),
+  list: db.prepare("SELECT id, kind, name, website, body, source_url, source_title, created_at FROM comments WHERE post = ? AND status = 'published' ORDER BY created_at, id"),
   insert: db.prepare("INSERT INTO comments (post, name, website, body, status, ip_hash) VALUES (?, ?, ?, ?, ?, ?)"),
   recentByIp: db.prepare("SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ? AND created_at > ?"),
   dupe: db.prepare("SELECT id FROM comments WHERE post = ? AND body = ? AND created_at > ?"),
+  insertMention: db.prepare("INSERT INTO comments (post, kind, name, website, body, source_url, source_title, status, ip_hash) VALUES (?, 'mention', ?, ?, ?, ?, ?, 'pending', ?)"),
+  findMention: db.prepare("SELECT id, status FROM comments WHERE post = ? AND source_url = ?"),
+  updateMention: db.prepare("UPDATE comments SET name = ?, website = ?, body = ?, source_title = ? WHERE id = ?"),
+  byId: db.prepare("SELECT * FROM comments WHERE id = ?"),
   all: db.prepare("SELECT * FROM comments ORDER BY (status = 'pending') DESC, created_at DESC, id DESC LIMIT 500"),
   setStatus: db.prepare("UPDATE comments SET status = ? WHERE id = ?"),
   del: db.prepare("DELETE FROM comments WHERE id = ?"),
@@ -49,7 +58,6 @@ const ipOf = req => String(req.headers["x-forwarded-for"] || req.socket.remoteAd
 const hashIp = ip => crypto.createHash("sha256").update(SALT + "|" + ip).digest("hex").slice(0, 32);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clean = (s, max) => String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/\r\n?/g, "\n").trim().slice(0, max);
-const LINK_RE = /(https?:\/\/|www\.|\[url|<a\s)/i;
 
 function normalizeWebsite(raw) {
   let s = clean(raw, LIMITS.website);
@@ -107,11 +115,10 @@ async function createComment(req, res, cors) {
   if (q.dupe.get(post, body, iso(Date.now() - 24 * 3600e3)))
     return send(res, 409, { error: "That comment is already posted." }, cors);
 
-  // Links inside the comment text wait for Daniel's approval.
-  const status = LINK_RE.test(body) || LINK_RE.test(name) ? "pending" : "published";
-  const r = q.insert.run(post, name || null, website || null, body, status, ipHash);
-  const comment = { id: Number(r.lastInsertRowid), name: name || null, website: website || null, body, created_at: iso(Date.now()) };
-  return send(res, 201, { ok: true, status, comment: status === "published" ? comment : undefined }, cors);
+  // Every comment waits for Daniel's approval.
+  const r = q.insert.run(post, name || null, website || null, body, "pending", ipHash);
+  notify(Number(r.lastInsertRowid));
+  return send(res, 201, { ok: true, status: "pending" }, cors);
 }
 
 // ---- Moderation page (password protected, HTTP Basic auth) ----
@@ -126,13 +133,13 @@ function authed(req) {
 function adminPage(flash) {
   const rows = q.all.all().map(c => `
     <tr class="${c.status}">
-      <td><b>${esc(c.name || "Anonymous")}</b>${c.website ? `<br><a href="${esc(c.website)}" rel="nofollow ugc noopener" target="_blank">${esc(c.website)}</a>` : ""}
+      <td>${c.kind === "mention" ? `<b>Link from another site</b><br><a href="${esc(c.source_url)}" rel="nofollow ugc noopener" target="_blank">${esc(c.source_title || c.source_url)}</a>${c.name ? `<br>${esc(c.name)}` : ""}` : `<b>${esc(c.name || "Anonymous")}</b>${c.website ? `<br><a href="${esc(c.website)}" rel="nofollow ugc noopener" target="_blank">${esc(c.website)}</a>` : ""}`}
         <div class="meta">${esc(c.created_at.replace("T", " ").replace("Z", " UTC"))}<br><a href="https://danielpbarron.com${esc(c.post)}#comments" target="_blank">${esc(c.post)}</a></div></td>
       <td><div class="body">${esc(c.body)}</div></td>
       <td><span class="st">${c.status}</span>
         <form method="post">
           <input type="hidden" name="id" value="${c.id}">
-          ${c.status !== "published" ? `<button name="action" value="publish">Publish</button>` : ""}
+          ${c.status !== "published" ? `<button name="action" value="publish">Approve</button>` : ""}
           ${c.status !== "hidden" ? `<button name="action" value="hide">Hide</button>` : ""}
           <button name="action" value="delete" class="danger">Delete</button>
         </form></td>
@@ -150,7 +157,7 @@ button{font:inherit;font-size:.8rem;margin:.25rem .25rem 0 0;padding:.3rem .6rem
 button.danger{border-color:#c0392b;color:#c0392b}.flash{background:var(--soft);padding:.5rem .75rem;border-radius:4px}
 @media (max-width:40rem){td{display:block;width:auto!important;border:0}tr{display:block;border-top:1px solid var(--rule)}}
 </style></head><body><main><h1>Comments on danielpbarron.com</h1>
-<p>Comments that contain links wait here as <b>pending</b> until you publish them. Everything else appears on the blog right away; hide or delete anything you don't want.</p>
+<p>New comments, and links to your posts from other sites, wait here as <b>pending</b> until you approve them. Hidden ones stay off the blog.</p>
 ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
 <table>${rows || "<tr><td colspan=3>No comments yet.</td></tr>"}</table></main></body></html>`;
 }
@@ -171,6 +178,173 @@ async function admin(req, res) {
   return send(res, 200, adminPage(), sec);
 }
 
+// ---- Notifications (ntfy push) and one-tap moderation links ----
+const PUBLIC_URL = (process.env.PUBLIC_URL || (process.env.RAILWAY_PUBLIC_DOMAIN ? "https://" + process.env.RAILWAY_PUBLIC_DOMAIN : `http://localhost:${PORT}`)).replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://danielpbarron.com").replace(/\/$/, "");
+const NTFY_SERVER = (process.env.NTFY_SERVER || "https://ntfy.sh").replace(/\/$/, "");
+const NTFY_TOPIC = process.env.NTFY_TOPIC || "";
+const SIGN_KEY = crypto.createHash("sha256").update("moderate|" + (ADMIN_PASSWORD || "dev")).digest();
+const sign = (id, action) => crypto.createHmac("sha256", SIGN_KEY).update(`${id}:${action}`).digest("base64url").slice(0, 32);
+const modUrl = (id, action) => `${PUBLIC_URL}/moderate?id=${id}&action=${action}&sig=${sign(id, action)}`;
+const ascii = s => String(s).replace(/[^\x20-\x7e]/g, "?");
+
+async function notify(id) {
+  const c = q.byId.get(id);
+  if (!c || !NTFY_TOPIC) return;
+  const who = c.kind === "mention" ? `Link from ${c.source_title || c.source_url}` : (c.name || "Anonymous");
+  const text = c.kind === "mention" ? `${c.source_url}\n\n${c.body}` : c.body + (c.website ? `\n\n(${c.website})` : "");
+  try {
+    const r = await fetch(`${NTFY_SERVER}/${encodeURIComponent(NTFY_TOPIC)}`, {
+      method: "POST",
+      headers: {
+        "Title": ascii(`New ${c.kind === "mention" ? "link" : "comment"} on ${c.post}`).slice(0, 200),
+        "Tags": c.kind === "mention" ? "link" : "speech_balloon",
+        "Click": `${PUBLIC_URL}/admin`,
+        "Actions": `http, Approve, ${modUrl(id, "publish")}, method=POST, clear=true; http, Reject, ${modUrl(id, "hide")}, method=POST, clear=true; view, Open post, ${SITE_URL}${c.post}`,
+      },
+      body: `${who}:\n${text}`.slice(0, 3500),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) console.error("ntfy failed", r.status, await r.text());
+  } catch (e) { console.error("ntfy error", e.message); }
+}
+
+async function moderate(req, res, url) {
+  const id = Number(url.searchParams.get("id")), action = url.searchParams.get("action"), sig = url.searchParams.get("sig") || "";
+  const good = ["publish", "hide"].includes(action) && Number.isInteger(id) && sig.length === 32 &&
+    crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(sign(id, action)));
+  if (!good) return send(res, 403, "This link isn't valid.");
+  const c = q.byId.get(id);
+  if (!c) return send(res, 404, "That comment was deleted.");
+  const label = action === "publish" ? "Approve" : "Reject";
+  const page = msg => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${label} comment</title>
+<style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem;background:#f4f2fc;color:#1b1b1f;border-top:5px solid #5a4fcf}@media (prefers-color-scheme:dark){body{background:#17162a;color:#e8e8f0}}
+blockquote{white-space:pre-wrap;margin:1rem 0;padding:.75rem 1rem;background:rgba(90,79,207,.1);border-left:3px solid #5a4fcf}button{font:inherit;padding:.6rem 1.2rem;border:0;border-radius:6px;background:#5a4fcf;color:#fff}a{color:#7a70e0}</style></head><body>
+${msg}<blockquote>${esc(c.kind === "mention" ? `Link from ${c.source_title || c.source_url}\n${c.source_url}` : (c.name || "Anonymous") + ":\n" + c.body)}</blockquote>
+<p><a href="${esc(SITE_URL + c.post)}">Open the post</a> · <a href="/admin">All comments</a></p></body></html>`;
+  if (req.method === "POST") {
+    q.setStatus.run(action === "publish" ? "published" : "hidden", id);
+    return send(res, 200, page(`<p><b>${action === "publish" ? "Approved. It's on the blog now." : "Rejected. It won't appear on the blog."}</b></p>`), { "Cache-Control": "no-store" });
+  }
+  return send(res, 200, page(`<form method="post"><p>${label} this ${c.kind === "mention" ? "link" : "comment"}? It's currently <b>${c.status}</b>.</p><button>${label}</button></form>`), { "Cache-Control": "no-store" });
+}
+
+// ---- Links from other sites: Webmention, Pingback and Trackback ----
+const dns = require("node:dns").promises;
+const net = require("node:net");
+const SITE_HOSTS = ALLOWED_ORIGINS.map(o => { try { return new URL(o).host; } catch { return ""; } }).filter(Boolean);
+
+function privateIp(ip) {
+  if (net.isIPv4(ip)) {
+    const [a, b] = ip.split(".").map(Number);
+    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
+  }
+  const v = ip.toLowerCase();
+  if (v.startsWith("::ffff:")) return privateIp(v.slice(7));
+  return v === "::1" || v === "::" || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || v.startsWith("ff");
+}
+async function safeFetch(raw) {
+  let u = new URL(raw);
+  for (let hop = 0; hop < 4; hop++) {
+    if (!/^https?:$/.test(u.protocol)) throw new Error("bad protocol");
+    const addrs = await dns.lookup(u.hostname, { all: true });
+    if (!addrs.length || (!process.env.ALLOW_PRIVATE_FETCH && addrs.some(a => privateIp(a.address)))) throw new Error("private address");
+    const r = await fetch(u, { redirect: "manual", headers: { "User-Agent": "danielpbarron.com link checker", "Accept": "text/html,*/*;q=0.5" }, signal: AbortSignal.timeout(10000) });
+    if (r.status >= 300 && r.status < 400 && r.headers.get("location")) { u = new URL(r.headers.get("location"), u); continue; }
+    if (!r.ok) throw new Error("source returned " + r.status);
+    const reader = r.body.getReader(); let size = 0; const chunks = [];
+    for (;;) { const { done, value } = await reader.read(); if (done) break; size += value.length; chunks.push(value); if (size > 1_500_000) { reader.cancel(); break; } }
+    return { url: u.href, html: Buffer.concat(chunks).toString("utf8") };
+  }
+  throw new Error("too many redirects");
+}
+const decode = s => String(s).replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos|#39|nbsp);/gi, (m, e) => {
+  const k = e.toLowerCase();
+  if (k[0] === "#") { const n = k[1] === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10); return Number.isFinite(n) && n < 0x110000 ? String.fromCodePoint(n) : m; }
+  return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " }[k] || m;
+});
+const textOf = html => decode(html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const meta = (html, re) => { const m = re.exec(html); return m ? decode(m[1]).replace(/\s+/g, " ").trim() : ""; };
+
+// Returns the blog path a target URL points at, or "" if it isn't one of our posts.
+function targetPath(target) {
+  try {
+    const u = new URL(target);
+    if (!SITE_HOSTS.includes(u.host) || !/^\/[\w\-./%]*$/.test(u.pathname) || u.pathname === "/") return "";
+    return u.pathname.endsWith("/") || /\.\w+$/.test(u.pathname) ? u.pathname : u.pathname + "/";
+  } catch { return ""; }
+}
+
+const pendingChecks = new Set();
+async function receiveMention({ source, target, title, excerpt, blogName, ip }) {
+  const post = targetPath(target);
+  if (!post) return { ok: false, error: "Target is not a post on this site." };
+  let src;
+  try { src = new URL(source); } catch { return { ok: false, error: "Source is not a valid URL." }; }
+  if (!/^https?:$/.test(src.protocol) || SITE_HOSTS.includes(src.host)) return { ok: false, error: "Source is not allowed." };
+  const ipHash = hashIp(ip);
+  if (q.recentByIp.get(ipHash, iso(Date.now() - RATE_WINDOW_MS)).n >= RATE_MAX * 2) return { ok: false, error: "Too many requests." };
+  const key = post + " " + src.href;
+  if (pendingChecks.has(key)) return { ok: true };
+  pendingChecks.add(key);
+  // Verify in the background: the source page must really link to the post.
+  (async () => {
+    try {
+      const { html } = await safeFetch(src.href);
+      const hrefs = [...html.matchAll(/href\s*=\s*["']?([^"'\s>]+)/gi)].map(m => decode(m[1]));
+      const linked = hrefs.some(h => { try { return targetPath(new URL(h, src.href).href) === post; } catch { return false; } });
+      const existing = q.findMention.get(post, src.href);
+      if (!linked) { if (existing) q.setStatus.run("hidden", existing.id); return; }
+      const pageTitle = clean(title || meta(html, /<meta[^>]+property=["']og:title["'][^>]*content=["']([^"']*)/i) || meta(html, /<title[^>]*>([\s\S]*?)<\/title>/i) || src.hostname, 200);
+      const siteName = clean(blogName || meta(html, /<meta[^>]+property=["']og:site_name["'][^>]*content=["']([^"']*)/i) || src.hostname.replace(/^www\./, ""), 100);
+      let snippet = clean(excerpt, 500);
+      if (!snippet) {
+        // Text around the link to the post.
+        const esc2 = post.replace(/\/$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const i = html.search(new RegExp(`href\\s*=\\s*["']?[^"'\\s>]*${esc2}/?["'\\s>#?]`, "i"));
+        if (i >= 0) {
+          let before = html.slice(Math.max(0, i - 2000), i).replace(/[\s\S]*<body[^>]*>/i, "").replace(/^[^<]*>/, "").replace(/<[^>]*$/, "");
+          const b = textOf(before), a = textOf("<a " + html.slice(i, i + 2000));
+          const bs = b.length > 160 ? "…" + b.slice(-160).replace(/^\S*\s/, "") : b;
+          const as = a.length > 160 ? a.slice(0, 160).replace(/\s\S*$/, "") + "…" : a;
+          snippet = (bs + " " + as).trim();
+        }
+      }
+      const site = src.origin + "/";
+      if (existing) { q.updateMention.run(siteName, site, snippet || "", pageTitle, existing.id); return; }
+      const r = q.insertMention.run(post, siteName, site, snippet || "", src.href, pageTitle, ipHash);
+      notify(Number(r.lastInsertRowid));
+    } catch (e) { console.error("mention check failed", src.href, e.message); }
+    finally { pendingChecks.delete(key); }
+  })();
+  return { ok: true };
+}
+
+async function webmention(req, res) {
+  const p = new URLSearchParams(await readBody(req));
+  const r = await receiveMention({ source: p.get("source"), target: p.get("target"), ip: ipOf(req) });
+  if (!r.ok) return send(res, 400, r.error, { "Content-Type": "text/plain; charset=utf-8" });
+  return send(res, 202, "Accepted. The link will be checked and shown after approval.", { "Content-Type": "text/plain; charset=utf-8" });
+}
+
+async function pingback(req, res) {
+  const xml = await readBody(req);
+  const vals = [...xml.matchAll(/<value>\s*(?:<string>)?([\s\S]*?)(?:<\/string>)?\s*<\/value>/gi)].map(m => decode(m[1].trim()));
+  const fault = (code, msg) => send(res, 200, `<?xml version="1.0"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>${code}</int></value></member><member><name>faultString</name><value><string>${esc(msg)}</string></value></member></struct></value></fault></methodResponse>`, { "Content-Type": "text/xml; charset=utf-8" });
+  if (!/<methodName>\s*pingback\.ping\s*<\/methodName>/.test(xml) || vals.length < 2) return fault(0, "Unsupported method.");
+  const r = await receiveMention({ source: vals[0], target: vals[1], ip: ipOf(req) });
+  if (!r.ok) return fault(33, r.error);
+  return send(res, 200, `<?xml version="1.0"?><methodResponse><params><param><value><string>Thanks, the link will be checked.</string></value></param></params></methodResponse>`, { "Content-Type": "text/xml; charset=utf-8" });
+}
+
+async function trackback(req, res, url) {
+  const p = new URLSearchParams(await readBody(req));
+  const post = "/" + url.pathname.replace(/^\/trackback\/?/, "").replace(/^\/+/, "");
+  const reply = (err, msg) => send(res, 200, `<?xml version="1.0" encoding="utf-8"?>\n<response><error>${err}</error>${msg ? `<message>${esc(msg)}</message>` : ""}</response>`, { "Content-Type": "text/xml; charset=utf-8" });
+  const r = await receiveMention({ source: p.get("url"), target: SITE_URL + post, title: p.get("title"), excerpt: p.get("excerpt"), blogName: p.get("blog_name"), ip: ipOf(req) });
+  return r.ok ? reply(0) : reply(1, r.error);
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
@@ -185,6 +359,10 @@ const server = http.createServer(async (req, res) => {
       if (req.method === "POST") return await createComment(req, res, cors);
     }
     if (url.pathname === "/admin") return await admin(req, res);
+    if (url.pathname === "/moderate") return await moderate(req, res, url);
+    if (url.pathname === "/webmention" && req.method === "POST") return await webmention(req, res);
+    if (url.pathname === "/xmlrpc" && req.method === "POST") return await pingback(req, res);
+    if (url.pathname.startsWith("/trackback/") && req.method === "POST") return await trackback(req, res, url);
     if (url.pathname === "/") return send(res, 200, "Comment service for <a href=\"https://danielpbarron.com\">danielpbarron.com</a>.");
     return send(res, 404, { error: "Not found" });
   } catch (e) {

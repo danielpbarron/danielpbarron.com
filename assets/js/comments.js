@@ -15,7 +15,14 @@
   function render(c) {
     var li = el("li", "comment"); li.id = "comment-" + c.id;
     var head = el("p", "comment-meta"), who;
-    if (c.name && c.website) {
+    if (c.kind === "mention") {
+      li.className = "comment mention";
+      who = el("span", "comment-author");
+      var src = el("a", null, c.source_title || c.source_url); src.href = c.source_url; src.rel = "nofollow ugc noopener"; src.target = "_blank";
+      who.appendChild(document.createTextNode("Linked from "));
+      who.appendChild(src);
+      if (c.name) who.appendChild(document.createTextNode(" (" + c.name + ")"));
+    } else if (c.name && c.website) {
       who = el("a", "comment-author", c.name); who.href = c.website; who.rel = "nofollow ugc noopener"; who.target = "_blank";
     } else who = el("span", "comment-author" + (c.name ? "" : " anon"), c.name || "Anonymous");
     var t = el("a", "comment-date"); t.href = "#comment-" + c.id;
@@ -23,7 +30,7 @@
     head.appendChild(who); head.appendChild(document.createTextNode(" · ")); head.appendChild(t);
     li.appendChild(head);
     var body = el("div", "comment-body");
-    c.body.split(/\n{2,}/).forEach(function (para) {
+    (c.body || "").split(/\n{2,}/).forEach(function (para) {
       var p = el("p"); para.split("\n").forEach(function (line, i) { if (i) p.appendChild(el("br")); p.appendChild(document.createTextNode(line)); });
       body.appendChild(p);
     });
@@ -57,12 +64,7 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.error || "Something went wrong.");
         f.body.value = "";
-        if (res.d.status === "published" && res.d.comment) {
-          if (list.querySelector(".comment-empty")) list.innerHTML = "";
-          var li = render(res.d.comment); list.appendChild(li);
-          setCount(list.querySelectorAll(".comment").length);
-          status.textContent = "Thanks, your comment is posted.";
-        } else status.textContent = "Thanks. Your comment will appear once Daniel approves it.";
+        status.textContent = "Thanks. Your comment will appear once Daniel approves it.";
         status.className = "comment-status ok";
       })
       .catch(function (err) { status.textContent = err.message || "Couldn't post your comment. Please try again."; status.className = "comment-status err"; })
