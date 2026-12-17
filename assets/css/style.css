@@ -1,25 +1,25 @@
 /* danielpbarron.com — a quiet, readable layout. Colors live in the variables below. */
 :root {
-  --bg: #ffffff;
+  --bg: #f4f2fc;
   --text: #1b1b1f;
   --muted: #64646e;
-  --rule: #e6e4f2;
+  --rule: #dfdbf1;
   --accent: #5a4fcf;       /* lavender / periwinkle: Daniel's color */
   --accent-soft: #c9c4f6;  /* light lavender for bars and highlights */
-  --quote-bg: #f4f3fd;
+  --quote-bg: #e9e6f8;
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --measure: 38rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131420;
+    --bg: #17162a;
     --text: #e8e8f0;
     --muted: #9a9ca5;
-    --rule: #2b2a40;
+    --rule: #2f2c4a;
     --accent: #b3aef5;
     --accent-soft: #4a4590;
-    --quote-bg: #1d1c2e;
+    --quote-bg: #232140;
   }
 }
 
