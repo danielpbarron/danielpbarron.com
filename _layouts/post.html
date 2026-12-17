@@ -3,6 +3,7 @@ layout: default
 ---
 <article class="post">
   <header class="post-header">
+    {% if page.collection == "previews" %}<p class="preview-note">Unlisted preview: this post is not linked anywhere on the site yet.</p>{% endif %}
     <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.writer %}<p class="byline">Written by {{ page.writer }} · Edited by {{ page.editor }}</p>{% endif %}
@@ -11,8 +12,8 @@ layout: default
   {% if page.writer %}<aside class="how-written">
     <p>How this was written: Daniel talks through an idea out loud, and Claude writes the article from that recording. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published. <a href="{{ '/about/' | relative_url }}">More about how this blog works</a>.</p>
   </aside>{% endif %}
-  <nav class="post-pager">
+  {% if page.collection == "posts" %}<nav class="post-pager">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
-  </nav>
+  </nav>{% endif %}
 </article>

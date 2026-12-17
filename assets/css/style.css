@@ -112,3 +112,5 @@ a:hover { text-decoration-thickness: 2px; }
 .legacy .prose table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; }
 .legacy .prose td, .legacy .prose th { border: 1px solid var(--rule); padding: 0.3rem 0.5rem; }
 .legacy .footnotes { font-size: 0.85rem; color: var(--muted); }
+
+.preview-note { font-family: Inter, system-ui, sans-serif; font-size: .85rem; padding: .5rem .75rem; border: 1px dashed currentColor; border-radius: 6px; opacity: .8; }

@@ -17,6 +17,10 @@ Post text in Markdown.
 
 Commit it (the GitHub web editor works fine) and the site rebuilds within a minute or two.
 
+## Unlisted previews
+
+A post in `_previews/` (same front matter, plus `permalink: /preview/short-title/`) is published at that address but left off the home page, archive, feed and sitemap, and asks search engines not to index it. Once it's approved, move it to `_posts/` and delete the `permalink` line.
+
 ## Turning on GitHub Pages
 
 Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.

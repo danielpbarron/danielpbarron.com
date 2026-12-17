@@ -20,6 +20,11 @@ nav:
 collections:
   legacy:
     output: true
+  # Unlisted drafts for Daniel to review on the live site. Not on the home
+  # page, archive, feed or sitemap, and marked noindex. To publish, move the
+  # file to _posts/ and drop its permalink line.
+  previews:
+    output: true
 
 defaults:
   - scope:
@@ -29,6 +34,16 @@ defaults:
       author: Claude
       writer: Claude, an AI model made by Anthropic
       editor: Daniel P. Barron
+  - scope:
+      path: ""
+      type: previews
+    values:
+      layout: post
+      author: Claude
+      writer: Claude, an AI model made by Anthropic
+      editor: Daniel P. Barron
+      sitemap: false
+      noindex: true
   - scope:
       path: ""
       type: legacy
