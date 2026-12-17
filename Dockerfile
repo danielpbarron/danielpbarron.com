@@ -1,7 +1,7 @@
 # Builds the Jekyll site and serves it with Caddy. Used by the Railway
 # "blog" service. GitHub Pages ignores this file.
 FROM ruby:3.3-slim AS build
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git pkg-config libssl-dev zlib1g-dev libyaml-dev libffi-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY Gemfile ./
