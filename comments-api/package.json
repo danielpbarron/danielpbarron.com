@@ -1,0 +1,10 @@
+{
+  "name": "danielpbarron-comments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comment service for danielpbarron.com",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": "22.x" },
+  "scripts": { "start": "node server.js", "test": "node test.js" }
+}

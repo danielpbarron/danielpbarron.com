@@ -1,0 +1,38 @@
+// Smoke test: node test.js (starts the server on a temp data dir).
+"use strict";
+const { spawn } = require("node:child_process");
+const os = require("node:os"), fs = require("node:fs"), path = require("node:path"), assert = require("node:assert");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "comments-"));
+const PORT = 3999, B = `http://127.0.0.1:${PORT}`, O = "https://danielpbarron.com";
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw" }, stdio: "inherit" });
+const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
+const old = () => Date.now() - 10000;
+(async () => {
+  await new Promise(r => setTimeout(r, 700));
+  let r = await post({ post: "/2026/x/", body: "Anonymous hello", started: old() });
+  assert.equal(r.status, 201); assert.equal((await r.json()).status, "published");
+  r = await post({ post: "/2026/x/", name: "Bob", website: "bob.example.com", body: "Named <b>hi</b>", started: old() });
+  assert.equal(r.status, 201);
+  r = await post({ post: "/2026/x/", body: "see https://spam.example", started: old() });
+  assert.equal((await r.json()).status, "pending");
+  r = await post({ post: "/2026/x/", body: "fast bot", started: Date.now() }); assert.equal(r.status, 200);
+  r = await post({ post: "/2026/x/", body: "honeypot", homepage: "x", started: old() }); assert.equal(r.status, 200);
+  r = await post({ post: "/2026/x/", body: "evil", started: old() }, "https://evil.example"); assert.equal(r.status, 403);
+  r = await post({ post: "/2026/x/", name: "A", website: "javascript:alert(1)", body: "xss", started: old() }); assert.equal(r.status, 400);
+  r = await post({ post: "/2026/x/", body: "Anonymous hello", started: old() }); assert.equal(r.status, 409);
+  for (let i = 0; i < 3; i++) await post({ post: "/2026/y/", body: "rate " + i, started: old() });
+  r = await post({ post: "/2026/y/", body: "rate over", started: old() }); assert.equal(r.status, 429);
+  r = await fetch(B + "/api/comments?post=/2026/x/", { headers: { Origin: O } });
+  assert.equal(r.headers.get("access-control-allow-origin"), O);
+  const list = (await r.json()).comments;
+  assert.deepEqual(list.map(c => c.body), ["Anonymous hello", "Named <b>hi</b>"]);
+  assert.equal(list[1].website, "https://bob.example.com/");
+  assert.equal((await fetch(B + "/admin")).status, 401);
+  const auth = { Authorization: "Basic " + Buffer.from("x:pw").toString("base64") };
+  const html = await (await fetch(B + "/admin", { headers: auth })).text();
+  assert.ok(html.includes("spam.example") && html.includes("&lt;b&gt;hi"));
+  r = await fetch(B + "/admin", { method: "POST", redirect: "manual", headers: { ...auth, "Content-Type": "application/x-www-form-urlencoded" }, body: "id=3&action=publish" });
+  assert.equal(r.status, 303);
+  assert.equal((await (await fetch(B + "/api/comments?post=/2026/x/")).json()).comments.length, 3);
+  console.log("all tests passed");
+})().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => srv.kill());
