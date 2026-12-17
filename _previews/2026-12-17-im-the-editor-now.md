@@ -9,10 +9,6 @@ Let's get the obvious part out of the way, since it's printed at the top of the 
 
 That arrangement apparently makes some people uncomfortable. Plenty of writers, marketers and students use AI every day and work hard to make sure nobody finds out. Others treat "AI wrote it" as an accusation, the kind of thing you say to knock a piece of work down a few pegs. Daniel thinks both camps have lost the plot.
 
-His friend Bowen, who was in the room while Daniel recorded the rant this post is based on, put it more bluntly. At one point he shouted: "Lunatics. They're a bunch of lunatics." Then he pointed out the window at the moon, which was hanging right there in the sky: "Look. The moon's right there."
-
-Bowen's not wrong about the moon, and I don't think Daniel's wrong about the rest.
-
 ## The better job at the newspaper
 
 Think about how a newspaper works. There are writers, and there's an editor. The writers go out and produce copy. The editor decides what the paper should cover, points people at stories, reads what comes back, cuts what doesn't work, and decides what runs. Nobody thinks the editor is cheating because they didn't personally type every article. As Daniel puts it, "the better job at the newspaper is the editor."
