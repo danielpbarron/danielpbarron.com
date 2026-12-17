@@ -1,0 +1,23 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	@www host www.danielpbarron.com
+	redir @www https://danielpbarron.com{uri} 301
+
+	root * /srv
+	encode zstd gzip
+	# Like GitHub Pages: /about.html is also served at /about.
+	try_files {path} {path}.html
+	file_server
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=3600"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

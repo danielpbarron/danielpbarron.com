@@ -59,6 +59,8 @@ exclude:
   - Gemfile.lock
   - vendor
   - comments-api
+  - Dockerfile
+  - Caddyfile
 
 # Reader comments (service in comments-api/, hosted on Railway)
 comments_api: "https://blog-comments-production.up.railway.app"

@@ -1,0 +1,15 @@
+# Builds the Jekyll site and serves it with Caddy. Used by the Railway
+# "blog" service. GitHub Pages ignores this file.
+FROM ruby:3.3-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY Gemfile ./
+RUN bundle install -j4
+COPY . .
+ENV LANG=C.UTF-8 JEKYLL_ENV=production
+RUN bundle exec jekyll build -d /site
+
+FROM caddy:2-alpine
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /site /srv
