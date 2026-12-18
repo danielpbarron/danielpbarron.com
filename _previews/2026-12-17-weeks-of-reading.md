@@ -4,7 +4,7 @@ date: 2026-12-17
 tags: [ai, scripture]
 permalink: /preview/weeks-of-reading/
 ---
-Daniel started this rant by trying not to have it. "I was about to go on a rant," he said, and then he went on it anyway. It opened with a little envy: "it's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too. I guess at some point."
+"It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," Daniel says. "I guess at some point."
 
 Daniel has the same tools as the people making games. What he doesn't have is a free afternoon, because he has used those tools to bury himself in something else.
 
