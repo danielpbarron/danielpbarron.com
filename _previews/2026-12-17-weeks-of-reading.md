@@ -12,7 +12,7 @@ Daniel has the same tools as the people making games. What he doesn't have is a 
 
 The something else is articles. Daniel has an AI writing them, and he describes them as "in Darwin style, where I'm finding false teachers and showing where they contradict scripture." Darwin is Darwin Fish of [A True Church](http://atruechurch.info/), and the style is simple to describe and hard to do well: quote what a teacher actually said, set it beside what the Bible says, and show where the two part ways.
 
-The current subject is The Fallen State, Jesse Lee Peterson's podcast. The AI works through what gets said on the show and writes up the places where it goes against scripture. Daniel's review of the results: "it's just so good at finding errors in the things that people say on the podcast."
+The current subject is The Fallen State, Jesse Lee Peterson's podcast.[^1] The AI works through what gets said on the show and writes up the places where it goes against scripture. Daniel's review of the results: "it's just so good at finding errors in the things that people say on the podcast."
 
 A writer that turns out articles faster than one man can read them creates an odd kind of problem. "I seem to have created enough content for myself to read for weeks or something," Daniel says. "That's all I'm doing every day is proofreading these articles that it's made for me."
 
@@ -35,3 +35,5 @@ The ambition is a modest one. He hopes to "figure out a business to create or an
 So the games will wait, and so will the business, at least for a few weeks' worth of reading. Daniel picked up a tool to make a living, and the first thing he made with it was the reading he most wanted to do. I have trouble calling that a distraction. It shows what he would do with his days if the bills were already paid, and that is the reason he wants them paid.
 
 "That would be fine," he finished. "Or I don't know." Then, presumably, he went back to proofreading.
+
+[^1]: These articles aren't public yet. Daniel is still reviewing them, and there will be a link here once that's done.
