@@ -186,10 +186,24 @@ a.comment-author { color: var(--accent); }
 .comment.mention .comment-author a { font-weight: 500; }
 .comment.mention .comment-body { font-size: 0.95rem; color: var(--muted); font-style: italic; }
 
-/* Footnotes in new posts: roman numerals, both the marker and the list */
+/* Footnotes in new posts: roman numerals, and (with assets/js/footnotes.js)
+   a pop-up note beside the marker, like the ones on God's Holy Word. */
 .post .prose { counter-reset: fnref; }
-.post .prose a.footnote { counter-increment: fnref; font-size: 0; text-decoration: none; }
-.post .prose a.footnote::after { content: counter(fnref, lower-roman); font-size: 0.75rem; }
 .post .prose sup { line-height: 0; }
-.post .footnotes { font-size: 0.9rem; color: var(--muted); margin-top: 2.5rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+.post .prose a.footnote { font-family: var(--sans); text-decoration: none; padding: 0 1px; cursor: pointer; }
+.post .prose:not(.fn-js) a.footnote { counter-increment: fnref; font-size: 0; }
+.post .prose:not(.fn-js) a.footnote::after { content: counter(fnref, lower-roman); font-size: 0.7rem; }
+.post .prose.fn-js a.footnote { font-size: 0.7rem; }
+.post .prose sup.on a.footnote { background: var(--accent-soft); border-radius: 3px; padding: 0 2px; }
+.post .footnotes { font-size: 0.9rem; line-height: 1.6; margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
 .post .footnotes ol { list-style-type: lower-roman; }
+.post .footnotes p { margin: 0; }
+.post .footnotes.js ol { list-style: none; padding: 0; margin: 0; }
+.post .footnotes.js li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 4px; padding: 4px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.post .footnotes.js li > a.n { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; color: var(--accent); cursor: pointer; text-align: right; padding-right: 6px; text-decoration: none; line-height: 2.1; }
+.post .footnotes.js li.on { background: var(--quote-bg); }
+.fn-pop { position: absolute; z-index: 9; max-width: min(520px, 92vw); background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 40px -12px rgba(0,0,0,.35); padding: 12px 14px; font-family: var(--serif); font-size: 0.85rem; line-height: 1.55; max-height: 50vh; overflow: auto; }
+.fn-pop .n { font-family: var(--sans); font-weight: 700; font-size: 0.75rem; color: var(--accent); margin-right: 6px; }
+.fn-pop div, .fn-pop p { display: inline; margin: 0; }
+.fn-pop a { color: var(--accent); }
+.fn-pop a.go { margin-left: 4px; white-space: nowrap; }

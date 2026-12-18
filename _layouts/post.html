@@ -19,3 +19,4 @@ layout: default
   {% if site.comments_api and page.comments != false %}{% include comments.html %}{% endif %}
 </article>
 <script src="{{ '/assets/js/text-link.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/footnotes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
