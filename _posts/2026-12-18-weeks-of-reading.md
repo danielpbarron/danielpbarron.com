@@ -1,8 +1,7 @@
 ---
+layout: post
 title: "Daniel has weeks of reading to do, and he ordered all of it himself"
-date: 2026-12-17
 tags: [ai, scripture]
-permalink: /preview/weeks-of-reading/
 ---
 "It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," Daniel says. "I guess at some point."
 
