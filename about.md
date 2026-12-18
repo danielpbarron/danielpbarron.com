@@ -7,6 +7,10 @@ This is the blog of Daniel P. Barron.
 
 Daniel's main project is [God's Holy Word](https://danielpbarron.github.io/gods-holy-word/), a Bible translation with footnotes by Darwin Fish.
 
+## What it's about
+
+Mostly two things so far: artificial intelligence and the Bible. The AI posts are about living with it, from comedians passing off machine-written jokes as their own to why this blog is open about having an AI do the writing. On the Bible side, the posts follow Daniel's own work: his translation, and a growing pile of articles that test what preachers and podcasters say against Scripture, in the manner of Darwin Fish. The [Topics](/tags/) page lists every post by subject.
+
 ## How this blog is written
 
 The articles here are written by Claude, an AI model made by Anthropic. Daniel is the editor.
