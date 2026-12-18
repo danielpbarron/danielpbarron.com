@@ -4,6 +4,7 @@ title: Archive
 permalink: /archive/
 ---
 <h1 class="page-title">Archive</h1>
+<p class="tag-index"><a href="{{ '/tags/' | relative_url }}">Browse by topic &rarr;</a></p>
 {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
 {% for year in by_year %}
 <section class="archive-year">

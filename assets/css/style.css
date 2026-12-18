@@ -103,6 +103,15 @@ a:hover { text-decoration-thickness: 2px; }
 .archive-year ul { list-style: none; padding: 0; margin: 0; }
 .archive-year li { display: flex; gap: 1rem; align-items: baseline; padding: 0.35rem 0; }
 .archive-year time { flex: 0 0 4rem; }
+.tag-section time { flex: 0 0 6.5rem; }
+
+/* Tags */
+.post-meta a.tag { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.post-meta a.tag:hover { border-bottom-color: currentColor; }
+.tag-index { font-family: var(--sans); font-size: 0.85rem; line-height: 1.9; margin: 0 0 1rem; }
+.tag-count { color: var(--muted); font-size: 0.75rem; }
+.tag-section { scroll-margin-top: 1rem; border-radius: 6px; }
+.tag-section:target h2 { background: var(--accent-soft); padding: 0.15rem 0.5rem; margin-left: -0.5rem; border-radius: 4px; display: inline-block; }
 
 /* Footer */
 .site-footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
