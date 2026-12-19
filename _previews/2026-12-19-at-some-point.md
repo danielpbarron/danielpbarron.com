@@ -10,11 +10,11 @@ They waited about a day. Daniel is now building an iPhone game, writing it the w
 
 ## A game he couldn't play at home
 
-The game isn't his invention. It's a version of one he [played at PorcFest](/2016/assassins-game/), the libertarian festival in New Hampshire run by the Free State Project, and loved.
+The game isn't his invention. It's a version of one he [played at PorcFest](/2016/assassins-game/), the libertarian festival in New Hampshire run by the Free State Project, and loved. He wrote about it on his old blog back in 2016, and he didn't hide how much it meant to him: "The game is my primary motivation for attending PorcFest; it adds a magical layer to every other activity."
 
 The rules are simple. The players form a ring, and each one is given a target. You knock your target out of the game by getting water on them with nobody watching. Meanwhile someone else has been given you, and you don't know who.
 
-That last part is what made it work at PorcFest. With thousands of people around, anyone at all might be playing. The stranger walking toward you with a drink could be your hunter, or just a stranger with a drink. You can't relax, and you can't rule anyone out.
+That last part is what made it work at PorcFest. With thousands of people around, anyone at all might be playing. The stranger walking toward you with a drink could be your hunter, or just a stranger with a drink. You can't relax, and you can't rule anyone out. As Daniel put it in 2016, "Assassins game turns everyone at the festival into a potential threat. You go to the bathroom with your gun drawn. You look over your shoulder constantly."
 
 Daniel tried to bring the game home and play it with friends, and it fell flat. The rules were the same, but the feeling wasn't, because in a small group of friends you know exactly who's playing. Everyone is a suspect, so nobody is a surprise. It takes a crowd to hide a hunter, and a group of friends isn't a crowd.
 
