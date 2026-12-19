@@ -3,8 +3,32 @@
 // the numeral in the list jumps back to the marker.
 (function () {
   var prose = document.querySelector('.post .prose');
-  var notes = prose && prose.querySelector('.footnotes');
+  var notes = prose && prose.querySelector('div.footnotes, ol.footnotes');
   if (!notes) return;
+  // Archived posts from the old WordPress site use other markup: a bare
+  // <ol class="footnotes"> and markers without the "footnote" class. Reshape
+  // them into the markup new posts get, so both work the same way.
+  if (notes.tagName === 'OL') {
+    var wrap = document.createElement('div');
+    wrap.className = 'footnotes';
+    notes.classList.remove('footnotes');
+    notes.parentNode.insertBefore(wrap, notes);
+    wrap.appendChild(notes);
+    var hr = wrap.previousElementSibling;
+    if (hr && hr.tagName === 'HR') hr.remove();
+    notes = wrap;
+    Array.prototype.forEach.call(notes.querySelectorAll('ol > li'), function (li) {
+      Array.prototype.forEach.call(li.querySelectorAll('a.footnote, a.backlink'), function (x) {
+        var p = x.parentNode; x.remove();
+        if (p !== li && p.tagName === 'P' && !p.textContent.trim() && !p.children.length) p.remove();
+        else if (p.lastChild && p.lastChild.nodeType === 3) p.lastChild.textContent = p.lastChild.textContent.replace(/\s+$/, '');
+      });
+      Array.prototype.forEach.call(prose.querySelectorAll('a[href="#' + li.id + '"]'), function (a) {
+        if (notes.contains(a)) return;
+        a.classList.add('footnote'); a.removeAttribute('title');
+      });
+    });
+  }
   function roman(n) {
     var r = '', t = [[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']];
     t.forEach(function (p) { while (n >= p[0]) { r += p[1]; n -= p[0]; } });
