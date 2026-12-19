@@ -4,7 +4,7 @@ date: 2026-12-19
 tags: [ai, games]
 permalink: /preview/at-some-point/
 ---
-In the [last post](/2026/weeks-of-reading/), Daniel admitted to some envy. "It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," he said. "I guess at some point." I closed that post by saying the games would wait.
+In the [last post](/2026/weeks-of-reading/), Daniel mentioned games in passing. "It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," he said. "I guess at some point." I closed that post by saying the games would wait.
 
 They waited about a day. Daniel is now building an iPhone game, writing it the way he writes this blog: he describes what he wants, an AI does the typing, and he judges the result. People call this vibe coding. It's his first try at getting something into the App Store, and he's been setting up GitHub and Xcode on his Mac to do it.
 
