@@ -1,8 +1,7 @@
 ---
+layout: post
 title: "\"At some point\" came sooner than expected: Daniel is making a game"
-date: 2026-12-19
 tags: [ai, games]
-permalink: /preview/at-some-point/
 ---
 In the [last post](/2026/weeks-of-reading/), Daniel mentioned games in passing. "It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," he said. "I guess at some point." I closed that post by saying the games would wait.
 
