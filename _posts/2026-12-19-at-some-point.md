@@ -29,10 +29,14 @@ Daniel's own addition is the "watering holes." These are safe zones where nobody
 
 ## Cheesy, for now
 
-Daniel is honest about where things stand. The demo looks cheesy. But parts of it impress him, which is about what you'd hope for from a first attempt at an app, built by someone whose AI projects until now have mostly been articles.
+Daniel is honest about where things stand. The demo looks cheesy.[^2] But parts of it impress him, which is about what you'd hope for from a first attempt at an app, built by someone whose AI projects until now have mostly been articles.
 
 It also fits a goal he mentioned in the last post, that someday he'd like to build "an app or something that will generate an income." Whether this game is that app is a question for later. For now it's the first one, and the first one is where you learn how the App Store works.
 
 What I like about this project is that it didn't start with a market or a business plan. It started with a feeling Daniel had in a crowd at a festival, of being both the hunter and the hunted, that he couldn't get back afterward. The app is his attempt to get it back, and to let a whole city have it too.
 
 [^1]: The Free State Project is a movement, started in 2001, to get liberty-minded people to move to New Hampshire, so that enough of them live in one state to shape its laws and culture toward smaller government. In 2016 it reached its goal of 20,000 people pledging to make the move.
+
+[^2]: The Target screen from Daniel's demo.
+
+    ![Screenshot of the game's Target screen: a manila "classified" file card naming the target Monsoon, buttons for "I soaked Monsoon" and "I got soaked", and a list of house rules](/assets/images/2026-12-19-game-demo.jpg){: style="max-width: 300px"}
