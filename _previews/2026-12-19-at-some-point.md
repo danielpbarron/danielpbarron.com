@@ -10,7 +10,7 @@ They waited about a day. Daniel is now building an iPhone game, writing it the w
 
 ## A game he couldn't play at home
 
-The game isn't his invention. It's a version of one he played at [PorcFest](https://porcfest.com/), the libertarian festival in New Hampshire run by the Free State Project, and loved.
+The game isn't his invention. It's a version of one he [played at PorcFest](/2016/assassins-game/), the libertarian festival in New Hampshire run by the Free State Project, and loved.
 
 The rules are simple. The players form a ring, and each one is given a target. You knock your target out of the game by getting water on them with nobody watching. Meanwhile someone else has been given you, and you don't know who.
 
