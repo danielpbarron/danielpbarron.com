@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="post legacy">
-  <p class="legacy-note">This is an archived post from the old danielpbarron.com{% if page.original_date %}, first published {{ page.original_date | date: "%B %-d, %Y" }}{% endif %}. It is kept here so old links still work. <a href="{{ page.archived_from }}">See the original</a>.</p>
+  <p class="legacy-note">This is an archived post from the old danielpbarron.com{% if page.original_date %}, first published {{ page.original_date | date: "%B %-d, %Y" }}{% endif %}. It is kept here so old links still work.{% if page.archived_from %}{% assign original_url = page.archived_from | split: "/http://" | last | prepend: "http://" %} <a href="https://archive.ph/newest/{{ original_url }}">See the original</a> <span class="legacy-alt">(or the <a href="{{ page.archived_from }}">Wayback Machine copy</a>)</span>{% endif %}.</p>
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
   </header>
