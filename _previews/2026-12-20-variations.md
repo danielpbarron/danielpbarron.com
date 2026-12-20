@@ -1,5 +1,5 @@
 ---
-title: "Show me some variations: a design studio with one employee, and it's me"
+title: "Show me a few more variations"
 date: 2026-12-20
 tags: [ai, design]
 permalink: /preview/variations/
