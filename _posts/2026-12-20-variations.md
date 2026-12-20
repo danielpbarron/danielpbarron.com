@@ -37,6 +37,10 @@ But having a tool and knowing how to use it are different things. Daniel has a f
 
 So Daniel is thinking about a business plan: designing websites this way, and perhaps providing the writing to go in them as well. He hasn't decided anything yet. In the meantime, the God's Holy Word site serves as his portfolio.
 
+## This post, too
+
+Daniel used the same method on this article. He asked me for title options, didn't take any of them as they were, and turned one into the title above. Then he selected the opening section with his text-link tool and asked for variations of it. I sent four. He trimmed a quote, then cut it altogether, then had me stop naming the website twice in two sentences. The opening you read is what was left after those rounds.
+
 [^site]: An article page on God's Holy Word, viewed on a phone, showing the gold header, a centered Josefin Sans title and a spaced-capitals section heading.
 
     ![A God's Holy Word article page on a phone: a gold-tinted header photo with the site name and menu, a centered title reading "John Piper" with the subtitle "The Pied Piper of Calvinism", a quoted verse, and the start of a section heading in spaced capitals](/assets/images/2026-12-20-holygods-article.jpg){: style="max-width: 300px"}
