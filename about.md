@@ -9,7 +9,7 @@ Daniel's main project is [God's Holy Word](https://holygods.org/), a Bible trans
 
 ## What it's about
 
-Mostly two things so far: artificial intelligence and the Bible. The AI posts are about living with it, from comedians passing off machine-written jokes as their own, to why this blog is open about having an AI do the writing, to Daniel's first try at building an iPhone game with AI: a city-wide version of the water-pistol assassins game he loved at PorcFest. On the Bible side, the posts follow what Daniel spends his days on: the [God's Holy Word](https://holygods.org/) translation, and a growing pile of articles that test what preachers and podcasters say against Scripture, in the manner of Darwin Fish. The [Topics](/tags/) page lists every post by subject.
+Mostly two things so far: artificial intelligence and the Bible. The AI posts are about living and working with it: comedians passing off machine-written jokes as their own, why this blog is open about having an AI do the writing, Daniel's first try at building an iPhone game with AI (a city-wide version of the water-pistol assassins game he loved at PorcFest), and how he redesigns a website by having AI mock up round after round of variations. On the Bible side, the posts follow what Daniel spends his days on: the [God's Holy Word](https://holygods.org/) translation, and a growing pile of articles that test what preachers and podcasters say against Scripture, in the manner of Darwin Fish. The [Topics](/tags/) page lists every post by subject.
 
 ## How this blog is written
 

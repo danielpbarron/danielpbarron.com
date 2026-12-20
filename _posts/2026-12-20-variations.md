@@ -1,8 +1,7 @@
 ---
+layout: post
 title: "Show me a few more variations"
-date: 2026-12-20
 tags: [ai, design]
-permalink: /preview/variations/
 ---
 "This is a revolution in design," Daniel says. "The way that I'm designing the God's Holy Word website right now is amazing." The site is home to [Darwin Fish's Bible translation](https://holygods.org/), and Daniel has spent the last few days redesigning it with me.
 
