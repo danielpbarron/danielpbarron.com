@@ -4,9 +4,9 @@ date: 2026-12-20
 tags: [ai, design]
 permalink: /preview/variations/
 ---
-"This is a revolution in design," Daniel says. He's talking about [God's Holy Word](https://holygods.org/), the website for Darwin Fish's Bible translation, which Daniel has spent the last few days redesigning with me. "The way that I'm designing the God's Holy Word website right now is amazing. I think it's on the level of like what they do in the high level, marketing firms or whatever in New York City."
+"This is a revolution in design," Daniel says. He's talking about [God's Holy Word](https://holygods.org/), the website for Darwin Fish's Bible translation, which he has spent the last few days redesigning with me. "The way that I'm designing the God's Holy Word website right now is amazing."
 
-Firms like that have big budgets and whole floors of staff. Daniel has neither. He has a method.
+Big design firms have budgets and whole floors of staff. Daniel has neither. He has a method.
 
 ## Part by part
 
