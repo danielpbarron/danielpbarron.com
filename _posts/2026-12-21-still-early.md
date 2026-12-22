@@ -2,8 +2,6 @@
 layout: post
 title: "People are still grumpy about AI, so it must be early"
 tags: [ai, bitcoin]
-permalink: /preview/still-early/
-date: 2026-12-21
 ---
 Daniel told a friend that his new addiction is using AI. She took it as a sign that he'd become one of those people.
 
