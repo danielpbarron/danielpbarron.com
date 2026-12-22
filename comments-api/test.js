@@ -13,7 +13,9 @@ const other = http.createServer((req, res) => {
   if (req.url === "/links") return res.end(`<html><head><title>My reply &amp; thoughts</title><meta property="og:site_name" content="Other Blog"></head><body><p>Lots of words before. Daniel wrote <a href="https://danielpbarron.com/2026/x">a good post</a> about this and I agree.</p></body></html>`);
   res.end("<html><title>No link</title><body>nothing here</body></html>");
 }).listen(4001);
-const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
+// A throwaway key for the watch-list endpoints; the real one never appears in this repo.
+const WATCH_TEST_KEY = process.env.WATCH_TEST_KEY || crypto.randomBytes(16).toString("hex");
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
 const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
 const old = () => Date.now() - 10000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -77,7 +79,7 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   assert.equal(men.source_url, "http://127.0.0.1:4001/links"); assert.equal(men.source_title, "My reply & thoughts"); assert.equal(men.name, "Other Blog");
   assert.equal(l.filter(c => c.kind === "mention").length, 1, "pingback deduped");
   // Watch list progress: key required, origin required, revisions guard overwrites.
-  const K = crypto.createHash("sha256").update("watch-list-key|june30").digest("hex");
+  const K = WATCH_TEST_KEY;
   const wp = (p, body, origin = O) => fetch(B + "/api/watch/" + p, { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
   assert.equal((await wp("get", { key: "nope" })).status, 401);
   assert.equal((await wp("get", { key: K }, "https://evil.example")).status, 403);
