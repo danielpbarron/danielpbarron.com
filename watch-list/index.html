@@ -103,6 +103,9 @@ ul.eps li label.ep{flex:1}
 a.tv{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;margin-right:10px;padding:0 10px;border-radius:10px;border:1px solid var(--line);color:inherit;font-size:14px;font-weight:600;text-decoration:none}
 .acts a.tv{margin:0}
 @media(min-width:1000px){.wrap{max-width:1180px;padding:0 28px}body{font-size:17px}}
+button.nhb{flex:none;margin-right:10px;min-height:44px;padding:0 10px;font-size:13px;font-weight:600;color:var(--mute)}
+.grid label.nh{opacity:.5;text-decoration:line-through}
+ul.nhl{list-style:none;padding:0;margin:0}ul.nhl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -117,6 +120,7 @@ a.tv{flex:none;display:inline-flex;align-items:center;justify-content:center;min
       <div class="row">
         <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Open in TV app</a>
         <button class="go" id="nxGo">Mark watched</button>
+        <button class="ghost" id="nxNo" hidden>I don't have this</button>
         <button class="ghost" id="nxOpen">Show this round</button>
       </div>
       <p class="tvnote" id="nxNote" hidden>Opens the show in the TV app on this iPad or iPhone. Tap Play there, and it starts the episode after the last one you watched.</p>
@@ -153,6 +157,7 @@ a.tv{flex:none;display:inline-flex;align-items:center;justify-content:center;min
       </select>
       <p class="note">Your ticks stay the same whichever order you pick.</p>
       <div class="acts" style="margin-top:12px"><button id="lineUp">Line up every show at its next episode</button></div>
+      <div id="nhSet"></div>
       <p class="note" id="lineNote">Each show gets one episode a round, starting from the next one you haven't watched. Use this if shows get out of step, like after you tick a lot at once.</p>
       <label for="ol">The Outer Limits</label>
       <select id="ol">
@@ -469,6 +474,7 @@ const BYID={};SHOWS.forEach(x=>BYID[x.id]=x);
 
 // state
 let W={},P={},FULL={},ST={order:"run",ol:"outer-limits-1995",kids:false,custom:[],skip:[],off:{}};
+const nhOk=o=>{const r={};if(o&&typeof o==="object")for(const k in o)if(Array.isArray(o[k]))r[k]=o[k].map(String).slice(0,500);return r};
 const offOk=o=>{const r={};if(o&&typeof o==="object")for(const k in o){const n=Number(o[k]);if(Number.isFinite(n))r[k]=Math.round(n)}return r};
 const LS="atv-rotation-v1";
 const SEED={"w": {"12-12-12": ["1-1", "1-2"], "1971-the-year-that-music-changed-everything": ["1-1", "1-2", "1-3", "1-4", "1-5"], "24": ["1-1", "1-2", "1-3", "1-4", "1-5"], "acapulco": ["1-1", "1-2", "1-3", "1-4", "1-5"], "amazing-stories": ["1-1", "1-2", "1-3", "1-4", "1-5"], "are-you-afraid-of-the-dark": ["1-1", "1-2", "1-3", "1-4", "1-5"], "awkwafina-the-unlikely-cook": ["1-1", "1-2"], "bad-monkey": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1"], "bad-sisters": ["1-1", "1-2", "1-3", "1-4", "1-5"], "beetlejuice": ["1-1", "1-2", "1-3", "1-4", "1-5"], "before": ["1-1", "1-2", "1-3", "1-4", "1-5"], "black-bird": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6"], "breaking-bad": ["1-1", "1-2", "1-3", "1-4", "1-5"], "calls": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9"], "cape-fear": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "central-park": ["1-1", "1-2", "1-3", "1-4", "1-5"], "chief-of-war": ["1-1", "1-2", "1-3", "1-4", "1-5"], "constellation": ["1-1", "1-2", "1-3", "1-4", "1-5"], "criminal-record": ["1-1", "1-2", "1-3", "1-4", "1-5"], "daria": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dark-matter": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "dear": ["1-1", "1-2", "1-3", "1-4", "1-5"], "defending-jacob": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dickinson": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dinosaurs": ["1-1", "1-2", "1-3", "1-4", "1-5"], "disclaimer": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"], "dope-thief": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "down-cemetery-road": ["1-1", "1-2", "1-3", "1-4", "1-5"], "drops-of-god": ["1-1", "1-2", "1-3", "1-4", "1-5"], "echo-3": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "five-days-at-memorial": ["1-1", "1-2", "1-3", "1-4", "1-5"], "for-all-mankind": ["1-1", "1-2", "1-3", "1-4", "1-5"], "foundation": ["1-1", "1-2", "1-3", "1-4", "1-5"], "game-of-thrones": ["1-1", "1-2", "1-3", "1-4", "1-5"], "hijack": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8"], "home": ["1-1", "1-2", "1-3", "1-4", "1-5"], "home-before-dark": ["1-1", "1-2", "1-3", "1-4", "1-5"], "house": ["1-1", "1-2", "1-3", "1-4", "1-5"], "invader-zim": ["1-1", "1-2", "1-3", "1-4", "1-5"], "invasion": ["1-1", "1-2", "1-3", "1-4", "1-5"], "knife-edge-chasing-michelin-stars": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lessons-in-chemistry": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lisey-s-story": ["1-1", "1-2", "1-3", "1-4", "1-5"], "long-way": ["1-1", "1-2", "1-3", "1-4", "3-1", "3-2", "3-3", "3-4", "4-1", "4-2", "4-3", "4-4", "1-5"], "loot": ["1-1", "1-2", "1-3", "1-4", "1-5"], "losing-alice": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lucky": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"], "manhunt": ["1-1", "1-2", "1-3", "1-4", "1-5"], "margo-s-got-money-troubles": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "masters-of-the-air": ["1-1", "1-2", "1-3", "1-4", "1-5"], "maximum-pleasure-guaranteed": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "messi-meets-america": [], "monarch-legacy-of-monsters": ["1-1", "1-2", "1-3", "1-4", "1-5"], "mr-corman": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "murderbot": ["1-1", "1-2", "1-3", "1-4", "1-5"], "mythic-quest": ["1-1", "1-2", "1-3", "1-4", "1-5"], "nocturne": ["1-1", "1-2"], "omnivore": ["1-1", "1-2", "1-3", "1-4", "1-5"], "onside-major-league-soccer": ["1-1", "1-2"], "oprah-s-book-club": ["1-1", "1-2", "1-3", "1-4"], "oprah-talks-covid-19": ["1-1", "1-2", "1-3"], "outer-limits-1963": ["1-1", "1-2", "1-3", "1-4", "1-5"], "outer-limits-1995": [], "pachinko": ["1-1", "1-2", "1-3", "1-4", "1-5"], "physical": ["1-1", "1-2", "1-3", "1-4", "1-5"], "platonic": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "pluribus": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9"], "prehistoric-planet": ["1-1", "1-2", "1-3", "1-4", "1-5"], "presumed-innocent": ["1-1", "1-2", "1-3", "1-4", "1-5"], "schmigadoon": ["1-1", "1-2", "1-3", "1-4", "1-5"], "see": ["1-1", "1-2", "1-3", "1-4", "1-5"], "servant": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "3-1"], "severance": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "shining-girls": ["1-1", "1-2", "1-3", "1-4", "1-5"], "shrinking": ["1-1", "1-2", "1-3", "1-4", "1-5"], "silo": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "3-1", "3-2", "3-3", "3-4", "3-5", "3-6", "3-7", "3-8", "3-9", "3-10"], "slow-horses": ["1-1", "1-2", "1-3", "1-4", "1-5"], "smoke": ["1-1", "1-2", "1-3", "1-4", "1-5"], "star-city": ["1-1", "1-2", "1-3", "1-4", "1-5"], "stick": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1"], "sugar": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8"], "swagger": ["1-1", "1-2", "1-3", "1-4", "1-5"], "ted-lasso": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "2-11", "2-12", "3-1", "3-2", "3-3", "3-4", "3-5"], "tehran": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-afterparty": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "the-big-door-prize": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-buccaneers": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-changeling": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-crowded-room": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "the-dynasty-new-england-patriots": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-essex-serpent": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-hunt": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-days-of-ptolemy-grey": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-frontier": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-thing-he-told-me": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-long-game-bigger-than-basketball": ["1-1", "1-2"], "the-morning-show": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-mosquito-coast": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-oprah-conversation": ["1-1", "1-2", "1-3"], "the-reluctant-traveler": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-sopranos": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-studio": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "the-wild-ones": ["1-1", "1-2", "1-3", "1-4", "1-5"], "tiny-world": ["1-1", "1-2", "1-3", "1-4", "1-5"], "trigun": ["1-1", "1-2", "1-3", "1-4", "1-5"], "truth-be-told": ["1-1", "1-2", "1-3", "1-4", "1-5"], "trying": ["1-1", "1-2", "1-3", "1-4", "1-5"], "wecrashed": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "where-s-wanda": ["1-1", "1-2", "1-3", "1-4", "1-5"], "widow-s-bay": ["1-1", "1-2", "1-3", "1-4", "1-5"], "women-in-blue": ["1-1", "1-2", "1-3", "1-4", "1-5"], "your-friends-neighbors": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"]}, "p": {"12-12-12": null, "1971-the-year-that-music-changed-everything": null, "24": null, "acapulco": null, "amazing-stories": null, "are-you-afraid-of-the-dark": null, "awkwafina-the-unlikely-cook": null, "bad-monkey": null, "bad-sisters": null, "beetlejuice": null, "before": null, "black-bird": null, "breaking-bad": null, "calls": null, "cape-fear": null, "central-park": null, "chief-of-war": null, "constellation": null, "criminal-record": null, "daria": null, "dark-matter": null, "dear": null, "defending-jacob": null, "dickinson": null, "dinosaurs": null, "disclaimer": null, "dope-thief": null, "down-cemetery-road": null, "drops-of-god": null, "echo-3": null, "five-days-at-memorial": null, "for-all-mankind": null, "foundation": null, "game-of-thrones": null, "hijack": null, "home": null, "home-before-dark": null, "house": null, "invader-zim": null, "invasion": null, "knife-edge-chasing-michelin-stars": null, "lessons-in-chemistry": null, "lisey-s-story": null, "long-way": null, "loot": null, "losing-alice": null, "lucky": null, "manhunt": null, "margo-s-got-money-troubles": null, "masters-of-the-air": null, "maximum-pleasure-guaranteed": null, "messi-meets-america": null, "monarch-legacy-of-monsters": null, "mr-corman": null, "murderbot": null, "mythic-quest": null, "nocturne": null, "omnivore": null, "onside-major-league-soccer": null, "oprah-s-book-club": null, "oprah-talks-covid-19": null, "outer-limits-1963": null, "outer-limits-1995": null, "pachinko": null, "physical": null, "platonic": null, "pluribus": null, "prehistoric-planet": null, "presumed-innocent": null, "schmigadoon": null, "see": null, "servant": null, "severance": null, "shining-girls": null, "shrinking": null, "silo": null, "slow-horses": null, "smoke": null, "star-city": null, "stick": null, "sugar": null, "swagger": null, "ted-lasso": null, "tehran": null, "the-afterparty": null, "the-big-door-prize": null, "the-buccaneers": null, "the-changeling": null, "the-crowded-room": null, "the-dynasty-new-england-patriots": null, "the-essex-serpent": null, "the-hunt": null, "the-last-days-of-ptolemy-grey": null, "the-last-frontier": null, "the-last-thing-he-told-me": null, "the-long-game-bigger-than-basketball": null, "the-morning-show": null, "the-mosquito-coast": null, "the-oprah-conversation": null, "the-reluctant-traveler": null, "the-sopranos": null, "the-studio": null, "the-wild-ones": null, "tiny-world": null, "trigun": null, "truth-be-told": null, "trying": null, "wecrashed": null, "where-s-wanda": null, "widow-s-bay": null, "women-in-blue": null, "your-friends-neighbors": null}, "f": {"amazing-stories": true, "black-bird": true, "dark-matter": true, "disclaimer": true, "dope-thief": true, "echo-3": true, "hijack": true, "lucky": true, "margo-s-got-money-troubles": true, "maximum-pleasure-guaranteed": true, "platonic": true, "severance": true, "silo": true, "sugar": true, "the-afterparty": true, "the-crowded-room": true, "the-studio": true, "wecrashed": true, "your-friends-neighbors": true}, "st": {"order": "run", "ol": "outer-limits-1963", "kids": false, "custom": [], "skip": [], "off": {"12-12-12": -2, "awkwafina-the-unlikely-cook": -2, "bad-monkey": 7, "messi-meets-america": -4, "nocturne": -2, "onside-major-league-soccer": -2, "oprah-talks-covid-19": -1, "servant": 16, "stick": 7, "ted-lasso": 23, "the-long-game-bigger-than-basketball": -2, "the-oprah-conversation": -1}}};
@@ -478,6 +484,9 @@ function addCustoms(){ (ST.custom||[]).forEach(c=>{if(!BYID[c.id]&&Array.isArray
 addCustoms();
 const released=ep=>!ep.out||ep.out<=TODAY;
 const dflt=(x,ep)=>ep.abs<=x.def||x.pre.has(ep.k);
+const nh=(x,ep)=>!!(ST.nh&&Array.isArray(ST.nh[x.id])&&ST.nh[x.id].indexOf(ep.k)>=0);
+const pos=(x,ep)=>{let n=ep.abs;if(ST.nh&&Array.isArray(ST.nh[x.id]))for(const e of x.eps)if(e.abs<ep.abs&&nh(x,e))n--;return n};
+function setNh(x,ep,v){const m=Object.assign({},ST.nh||{});const a=new Set(m[x.id]||[]);v?a.add(ep.k):a.delete(ep.k);if(a.size)m[x.id]=[...a];else delete m[x.id];ST.nh=m;saveST()}
 const isW=(x,ep)=>W[x.id]?W[x.id].has(ep.k):dflt(x,ep);
 const skip=()=>new Set(ST.skip||[]);
 function included(x){
@@ -488,14 +497,14 @@ function included(x){
 }
 function mat(x){if(!W[x.id])W[x.id]=new Set(x.eps.filter(ep=>dflt(x,ep)).map(ep=>ep.k))}
 function setEp(x,ep,v){mat(x);v?W[x.id].add(ep.k):W[x.id].delete(ep.k);dirty(x.id)}
-function progress(x){const r=x.eps.filter(released);return {done:r.filter(ep=>isW(x,ep)).length,tot:r.length}}
+function progress(x){const r=x.eps.filter(ep=>released(ep)&&!nh(x,ep));return {done:r.filter(ep=>isW(x,ep)).length,tot:r.length}}
 
 // rounds
 function rounds(){
   const list=SHOWS.filter(included).sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.t.localeCompare(b.t));
   const m=new Map();
-  for(const x of list)for(const ep of x.eps){if(!released(ep))continue;
-    const key=ST.order==="run"?Math.max(0,ep.abs-((ST.off||{})[x.id]|0)):ep.s*1000+ep.e;
+  for(const x of list)for(const ep of x.eps){if(!released(ep)||nh(x,ep))continue;
+    const key=ST.order==="run"?Math.max(0,pos(x,ep)-((ST.off||{})[x.id]|0)):ep.s*1000+ep.e;
     if(!m.has(key))m.set(key,[]);m.get(key).push([x,ep])}
   return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items],i)=>({n:i+1,key,items,label:ST.order==="run"?(key?"Round "+key:"Earlier episodes"):"Season "+Math.floor(key/1000)+", episode "+(key%1000)}));
 }
@@ -512,8 +521,8 @@ function hero(){
   for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;if(p.tot-p.done>0)shows++}
   $("stLeft").textContent=left.toLocaleString();$("stShows").textContent=shows;
   if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(x.g==="other"?" · In your library":"");
-    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false}
-  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true}
+    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false;$("nxNo").hidden=false}
+  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true}
 }
 function q(){return $("q").value.trim().toLowerCase()}
 function grp(){return $("grp").value}
@@ -535,7 +544,7 @@ function renderRot(){
     if(isO){
       h+=`<div class="rbar"><span class="note">${items.length} shows this round</span>${left?`<button data-round="${r.n}">Mark this round watched</button>`:""}</div><ul class="eps">`;
       for(const[x,ep]of items){const w=isW(x,ep),nx=NEXT&&NEXT[0]===x&&NEXT[1]===ep;
-        h+=`<li${nx?' class="nx"':""}><label class="ep${w?" w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""}><span class="t">${esc(x.t)}${x.g==="other"?'<span class="tag">Library</span>':""}</span><span class="c">${epLabel(ep)}</span></label>${w?"":tvLink(x)}</li>`}
+        h+=`<li${nx?' class="nx"':""}><label class="ep${w?" w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""}><span class="t">${esc(x.t)}${x.g==="other"?'<span class="tag">Library</span>':""}</span><span class="c">${epLabel(ep)}</span></label>${w?"":tvLink(x)+`<button class="nhb" data-nh="${esc(x.id)}" data-k="${ep.k}" aria-label="I don't have ${esc(x.t)} ${epLabel(ep)}">Don't have</button>`}</li>`}
       h+="</ul>";
     }
     h+="</details>";
@@ -563,6 +572,7 @@ function showCard(x){
     x.s.forEach((n,si)=>{if(!n)return;const eps=x.eps.filter(ep=>ep.s===si+1);const rel=eps.filter(released);const allw=rel.length&&rel.every(ep=>isW(x,ep));
       h+=`<div class="season"><div class="sh2"><span>Season ${si+1} · ${n} episodes</span>${rel.length?`<button data-season="${esc(x.id)}" data-sn="${si+1}" data-v="${allw?0:1}">${allw?"Untick season":"Tick season"}</button>`:""}</div><div class="grid">`;
       for(const ep of eps){const w=isW(x,ep),r=released(ep);
+        if(r&&nh(x,ep)){h+=`<label class="nh" title="You don't have this one">${ep.e}<small>None</small></label>`;continue}
         h+=r?`<label class="${w?"w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""} aria-label="${esc(x.t)} season ${ep.s} episode ${ep.e}">${ep.e}</label>`:`<label class="soon" title="Out ${fmtDate(ep.out)}">${ep.e}<small>${fmtDate(ep.out)}</small></label>`}
       h+=`</div></div>`});
     h+=`</div>`;
@@ -584,7 +594,9 @@ let tab="rot";
 let HIDE=new Set();
 function placeNew(){if(ST.order!=="run")return;if(db&&!serverReady)return;const off=ST.off||{};const miss=[...NEWIDS].filter(id=>BYID[id]&&!(id in off)&&!W[id]);if(!miss.length)return;
   HIDE=new Set(miss);compute();const key=CUR?CUR.key:1;HIDE=new Set();ST.off=Object.assign({},off);for(const id of miss)ST.off[id]=1-key;saveST()}
-let lastCur=null;function render(){placeNew();compute();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
+function renderNh(){const el=$("nhSet");if(!el)return;const rows=[];for(const id in (ST.nh||{})){const x=BYID[id];if(!x)continue;for(const k of ST.nh[id]){const ep=x.eps.find(e=>e.k===k);if(ep)rows.push(`<li><span>${esc(x.t)} · ${epLabel(ep)}</span><button data-nh="${esc(id)}" data-k="${k}" data-v="0">I have it</button></li>`)}}
+  el.innerHTML=`<h3 style="margin:18px 0 6px">Episodes you don't have</h3>`+(rows.length?`<ul class="nhl">${rows.join("")}</ul>`:`<p class="note">None yet. Tap "I don't have this" on an episode and the show moves to its next one.</p>`)}
+let lastCur=null;function render(){placeNew();compute();renderNh();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
 
 // saving
 let db=null,serverReady=false;const D=new Set();const timers={};const chain={};let stDirty=false;
@@ -596,7 +608,7 @@ function write(id){
   const body={id,eps:W[id]?[...W[id]]:[],prev:P[id]===undefined?null:P[id],full:!!FULL[id]};
   chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc("watched/"+id).set(body)).then(()=>{D.delete(id);saved()}).catch(()=>status("Couldn't save the last change to your account. It's kept on this device."));
 }
-function saveST(){stDirty=true;local();if(db&&serverReady){clearTimeout(timers._st);timers._st=setTimeout(()=>{chain._st=(chain._st||Promise.resolve()).then(()=>db.doc("prefs/main").set({order:ST.order,ol:ST.ol,kids:!!ST.kids,custom:ST.custom||[],skip:ST.skip||[],off:ST.off||{}})).then(()=>{stDirty=false;saved()}).catch(()=>status("Couldn't save settings to your account. They're kept on this device."))},400)}}
+function saveST(){stDirty=true;local();if(db&&serverReady){clearTimeout(timers._st);timers._st=setTimeout(()=>{chain._st=(chain._st||Promise.resolve()).then(()=>db.doc("prefs/main").set({order:ST.order,ol:ST.ol,kids:!!ST.kids,custom:ST.custom||[],skip:ST.skip||[],off:ST.off||{},nh:ST.nh||{}})).then(()=>{stDirty=false;saved()}).catch(()=>status("Couldn't save settings to your account. They're kept on this device."))},400)}}
 function status(t){$("save").textContent=t}
 function saved(){if(!D.size&&!stDirty)status("Saved to your Claude account, so your ticks follow you to any device.")}
 
@@ -610,7 +622,7 @@ const cu=self.claude?.use?.("db");if(!cu)setTimeout(()=>status("Ticks save in Sa
     local();if(!snap.metadata||!snap.metadata.fromCache){got|=1;go()}render();
   },()=>status("Can't reach your account right now. Ticks are saved on this device for now."));
   db.doc("prefs/main").onSnapshot(s=>{
-    if(s.exists&&!stDirty){const v=s.data();ST=Object.assign({},ST,{order:v.order==="season"?"season":"run",ol:v.ol==="outer-limits-1963"?"outer-limits-1963":"outer-limits-1995",kids:!!v.kids,custom:Array.isArray(v.custom)?v.custom:[],skip:Array.isArray(v.skip)?v.skip.map(String):[],off:offOk(v.off)});addCustoms();syncSet();local()}
+    if(s.exists&&!stDirty){const v=s.data();ST=Object.assign({},ST,{order:v.order==="season"?"season":"run",ol:v.ol==="outer-limits-1963"?"outer-limits-1963":"outer-limits-1995",kids:!!v.kids,custom:Array.isArray(v.custom)?v.custom:[],skip:Array.isArray(v.skip)?v.skip.map(String):[],off:offOk(v.off),nh:nhOk(v.nh)});addCustoms();syncSet();local()}
     if(!s.metadata||!s.metadata.fromCache){got|=2;go()}render();
   },()=>{});
 }).catch(()=>status("Saving on this device only."));
@@ -624,10 +636,11 @@ function setTab(t){tab=t;for(const[b,v]of[["tRot","rot"],["tShows","shows"],["tS
   $("vRot").classList.toggle("hide",t!=="rot");$("vShows").classList.toggle("hide",t!=="shows");$("vSet").classList.toggle("hide",t!=="set");$("tools").classList.toggle("hide",t==="set");render()}
 $("tRot").onclick=()=>setTab("rot");$("tShows").onclick=()=>setTab("shows");$("tSet").onclick=()=>setTab("set");
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,150)});$("grp").onchange=render;
+$("nxNo").onclick=()=>{if(!NEXT)return;setNh(NEXT[0],NEXT[1],true);render()};
 $("nxGo").onclick=()=>{if(!NEXT)return;setEp(NEXT[0],NEXT[1],true);render()};
 $("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
 $("order").onchange=e=>{ST.order=e.target.value==="season"?"season":"run";open.clear();showAll.clear();saveST();render()};
-function lineUp(){const nk=[];const nx={};for(const x of SHOWS){if(!included(x))continue;const r=x.eps.filter(released);const ep=r.find(e=>!isW(x,e));if(!ep)continue;const k=ep.abs-((ST.off||{})[x.id]|0);nx[x.id]=[ep.abs,k];nk.push(k)}
+function lineUp(){const nk=[];const nx={};for(const x of SHOWS){if(!included(x))continue;const r=x.eps.filter(e=>released(e)&&!nh(x,e));const ep=r.find(e=>!isW(x,e));if(!ep)continue;const k=pos(x,ep)-((ST.off||{})[x.id]|0);nx[x.id]=[pos(x,ep),k];nk.push(k)}
   if(!nk.length)return 0;nk.sort((a,b)=>a-b);const R0=Math.max(1,nk[Math.floor(nk.length/4)]);const off=Object.assign({},ST.off);let n=0;
   for(const id in nx){const[a,k]=nx[id];if(k<R0||k>R0+1){off[id]=a-R0;n++}}ST.off=off;return n}
 $("lineUp").onclick=()=>{if(ST.order!=="run"){ST.order="run";$("order").value="run"}const n=lineUp();open.clear();showAll.clear();saveST();render();$("lineNote").textContent=n?n+" shows were moved so their next episode is in the current round.":"Every show is already in step."};
@@ -641,6 +654,7 @@ document.addEventListener("change",e=>{const c=e.target;if(c.matches("input[data
 document.addEventListener("toggle",e=>{const el=e.target;if(el.matches?.(".round")){const n=+el.dataset.r;if(el.open===open.has(n))return;el.open?open.add(n):open.delete(n);renderRot()}
   else if(el.matches?.(".sh")){const id=el.dataset.sh;if(el.open===openShows.has(id))return;el.open?openShows.add(id):openShows.delete(id);renderShows()}},true);
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.nh){const x=BYID[b.dataset.nh];const ep=x&&x.eps.find(p=>p.k===b.dataset.k);if(ep){setNh(x,ep,b.dataset.v!=="0");render()}return}
   if(b.dataset.more){showAll.add(b.dataset.more);renderRot();return}
   if(b.dataset.round){const r=R.find(r=>r.n===+b.dataset.round);if(r){const items=(q()||grp())?r.items.filter(([x])=>match(x)):r.items;for(const[x,ep]of items)if(!isW(x,ep))setEp(x,ep,true);render()}return}
   if(b.dataset.full){const x=BYID[b.dataset.full];P[x.id]=W[x.id]?[...W[x.id]]:null;FULL[x.id]=true;W[x.id]=new Set(x.eps.filter(released).map(ep=>ep.k));dirty(x.id);render();return}
