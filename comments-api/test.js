@@ -13,7 +13,10 @@ const other = http.createServer((req, res) => {
   if (req.url === "/links") return res.end(`<html><head><title>My reply &amp; thoughts</title><meta property="og:site_name" content="Other Blog"></head><body><p>Lots of words before. Daniel wrote <a href="https://danielpbarron.com/2026/x">a good post</a> about this and I agree.</p></body></html>`);
   res.end("<html><title>No link</title><body>nothing here</body></html>");
 }).listen(4001);
-const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
+// A throwaway password for the watch list; the real one never appears in this repo.
+const WATCH_TEST_PW = "pw" + crypto.randomBytes(8).toString("hex");
+const WATCH_TEST_KEY = crypto.createHash("sha256").update("watch-list-key|" + WATCH_TEST_PW).digest("hex");
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), WATCH_LOCK_MINUTES: "0.01", PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
 const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
 const old = () => Date.now() - 10000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -76,15 +79,35 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   const men = l.find(c => c.kind === "mention");
   assert.equal(men.source_url, "http://127.0.0.1:4001/links"); assert.equal(men.source_title, "My reply & thoughts"); assert.equal(men.name, "Other Blog");
   assert.equal(l.filter(c => c.kind === "mention").length, 1, "pingback deduped");
-  // Watch list progress: key required, origin required, revisions guard overwrites.
-  const K = crypto.createHash("sha256").update("watch-list-key|june30").digest("hex");
+  // Watch list: sign-in, lockout, password change, sync.
   const wp = (p, body, origin = O) => fetch(B + "/api/watch/" + p, { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
-  assert.equal((await wp("get", { key: "nope" })).status, 401);
-  assert.equal((await wp("get", { key: K }, "https://evil.example")).status, 403);
-  let w = await (await wp("get", { key: K })).json(); assert.equal(w.rev, 0); assert.equal(w.data, null);
-  r = await wp("save", { key: K, rev: 0, data: { w: { a: ["1-1"] } } }); assert.equal(r.status, 200); assert.equal((await r.json()).rev, 1);
-  r = await wp("save", { key: K, rev: 0, data: { w: {} } }); assert.equal(r.status, 409); assert.deepEqual((await r.json()).data.w.a, ["1-1"]);
-  w = await (await wp("get", { key: K })).json(); assert.equal(w.rev, 1);
+  assert.equal((await wp("login", { password: WATCH_TEST_PW }, "https://evil.example")).status, 403);
+  r = await wp("login", { password: " " + WATCH_TEST_PW.toUpperCase() + " " }); assert.equal(r.status, 200, "old password, any case and spacing");
+  let j = await r.json(); assert.equal(j.must_change, true); const T1 = j.token;
+  assert.equal((await wp("get", { token: "0".repeat(64) })).status, 401);
+  let w = await (await wp("get", { token: T1 })).json(); assert.equal(w.rev, 0); assert.equal(w.data, null);
+  r = await wp("save", { token: T1, rev: 0, data: { w: { a: ["1-1"] } } }); assert.equal(r.status, 200); assert.equal((await r.json()).rev, 1);
+  r = await wp("save", { token: T1, rev: 0, data: { w: {} } }); assert.equal(r.status, 409); assert.deepEqual((await r.json()).data.w.a, ["1-1"]);
+  const NEWPW = "Test " + crypto.randomBytes(6).toString("hex");
+  assert.equal((await wp("password", { token: T1, current: "wrong", next: NEWPW })).status, 401);
+  r = await wp("password", { token: T1, current: WATCH_TEST_PW, next: NEWPW }); assert.equal(r.status, 200); const T2 = (await r.json()).token;
+  assert.equal((await wp("get", { token: T1 })).status, 401, "old sessions signed out");
+  assert.equal((await wp("get", { token: T2 })).status, 200);
+  assert.equal((await wp("login", { password: WATCH_TEST_PW })).status, 401, "old password no longer works");
+  r = await wp("login", { password: NEWPW }); j = await r.json(); assert.equal(j.must_change, false);
+  for (let i = 0; i < 4; i++) assert.equal((await wp("login", { password: "nope" })).status, 401);
+  assert.equal((await wp("login", { password: "nope" })).status, 429, "5th wrong try locks");
+  assert.equal((await wp("login", { password: NEWPW })).status, 429, "locked even with the right one");
+  await wait(700);
+  assert.equal((await wp("login", { password: NEWPW })).status, 200, "unlocks after the wait");
+  w = await (await wp("get", { token: T2 })).json(); assert.equal(w.rev, 1, "data kept");
+  // The owner password now unlocks the moderation page, and the old admin password doesn't.
+  const basic = p => ({ Authorization: "Basic " + Buffer.from("x:" + p).toString("base64") });
+  assert.equal((await fetch(B + "/admin", { headers: basic(NEWPW) })).status, 200);
+  assert.equal((await fetch(B + "/admin", { headers: basic("pw") })).status, 401);
+  for (let i = 0; i < 4; i++) await fetch(B + "/admin", { headers: basic("nope") });
+  assert.equal((await wp("login", { password: NEWPW })).status, 429, "admin tries share the lockout");
+  await wait(1500);
   assert.equal((await list("/2026/x/")).length, l.length, "comments untouched");
   console.log("all tests passed");
 })().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { srv.kill(); other.close(); });
