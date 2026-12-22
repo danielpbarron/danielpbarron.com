@@ -1,8 +1,6 @@
 ---
 layout: post
 title: "My AI will email your AI"
-date: 2026-12-22
-permalink: /preview/email-your-ai/
 tags: [ai, email]
 ---
 Daniel runs a trash pickup route, and the other day he was thinking out loud about how to bill his customers. He could mail paper invoices. Or he could ask each person whether they'd rather get an email.
