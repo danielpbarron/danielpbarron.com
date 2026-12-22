@@ -1,0 +1,659 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Watch list">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Apple TV watch rotation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f2;--ink:#0c1c1f;--mute:#4d6164;--card:#ffffff;--line:#d3dfdd;--acc:#ff5a3c;--acc2:#0f6d68;--hero:#0c1c1f;--heroInk:#f3f7f6;--nxbg:#fff1ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1c1f;--ink:#e8f1ef;--mute:#9fb4b3;--card:#132a2e;--line:#22403f;--acc2:#5fd0c4;--nxbg:#3a221d}}
+:root[data-theme=dark]{--bg:#0c1c1f;--ink:#e8f1ef;--mute:#9fb4b3;--card:#132a2e;--line:#22403f;--acc2:#5fd0c4;--nxbg:#3a221d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--hero);color:var(--heroInk);padding:22px 0 26px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800}
+.hero .sub{color:#a9c1bf;margin:0 0 18px;font-size:15px}
+.screen{background:linear-gradient(160deg,#1b3a3f,#0f2427);border:2px solid #2d5257;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.screen:after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(#ff5a3c55,transparent 70%)}
+.screen .lab{font-size:13px;color:#ffb3a4;font-weight:600}
+.screen .show{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.08;margin:6px 0 2px}
+.screen .ep{font-size:18px;color:#cfe0de}
+.screen .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.screen button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-size:17px;padding:0 22px}
+.screen button.ghost{background:transparent;color:#fff;border-color:#4b7076}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats div{background:#132c30;border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:24px;line-height:1.1}
+.stats span{font-size:13px;color:#a9c1bf}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+nav.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tools input,.tools select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
+.tools input{flex:1 1 200px}
+.note{font-size:14px;color:var(--mute)}
+.round{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.round>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.round>summary::-webkit-details-marker{display:none}
+.round h3{margin:0;font-size:18px;flex:1}
+.pill{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.pill.now{background:var(--acc);color:#fff}
+.pill.done{background:var(--acc2);color:var(--bg)}
+.rbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 14px 10px}
+ul.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.eps li{border-bottom:1px solid var(--line)}
+ul.eps li:last-child{border-bottom:0}
+label.ep{display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:48px;cursor:pointer}
+label.ep input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+label.ep .t{flex:1;font-weight:600}
+label.ep .c{font-size:14px;color:var(--mute);white-space:nowrap}
+label.ep.w .t{color:var(--mute);font-weight:400;text-decoration:line-through;text-decoration-color:var(--line)}
+li.nx{background:var(--nxbg)}
+.tag{font-size:12px;color:var(--acc2);font-weight:600;margin-inline-start:6px}
+.shows h2{font-size:20px;margin:22px 0 6px}
+.sh{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0}
+.sh>summary{list-style:none;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.sh>summary::-webkit-details-marker{display:none}
+.sh .nm{font-weight:700}
+.sh .meta{font-size:13px;color:var(--mute);grid-column:1/-1}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.sh .body{padding:0 14px 14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.acts .full{background:var(--acc);color:#fff;border-color:var(--acc)}
+.season{margin:10px 0}
+.season .sh2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.grid label{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;min-height:52px;font-size:14px;cursor:pointer;gap:2px}
+.grid label.w{background:var(--acc2);color:var(--bg);border-color:var(--acc2)}
+.grid label.soon{opacity:.5;cursor:default}
+.grid input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.set h2{margin:0 0 8px;font-size:20px}
+.set label{display:block;margin:12px 0 4px;font-weight:600}
+.set select,.set input[type=text]{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px}
+.set .chk{display:flex;gap:10px;align-items:center;font-weight:600}
+.set .chk input{width:22px;height:22px;accent-color:var(--acc)}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
+#save{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+.more{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+.screen a.play{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:10px;background:#fff;color:#10292d;font-weight:700;font-size:17px;text-decoration:none}
+.screen .tvnote{font-size:14px;opacity:.8;margin:10px 0 0;position:relative;z-index:1}
+ul.eps li{display:flex;align-items:center}
+ul.eps li label.ep{flex:1}
+a.tv{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;margin-right:10px;padding:0 10px;border-radius:10px;border:1px solid var(--line);color:inherit;font-size:14px;font-weight:600;text-decoration:none}
+.acts a.tv{margin:0}
+@media(min-width:1000px){.wrap{max-width:1180px;padding:0 28px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Watch rotation</h1>
+    <p class="sub">Episode 1 of every show, then episode 2 of every show, and on down the line.</p>
+    <div class="screen" id="screen">
+      <div class="lab" id="nxLab">Next up</div>
+      <div class="show" id="nxShow">Loading your list…</div>
+      <div class="ep" id="nxEp"></div>
+      <div class="row">
+        <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Open in TV app</a>
+        <button class="go" id="nxGo">Mark watched</button>
+        <button class="ghost" id="nxOpen">Show this round</button>
+      </div>
+      <p class="tvnote" id="nxNote" hidden>Opens the show in the TV app on this iPad or iPhone. Tap Play there, and it starts the episode after the last one you watched.</p>
+    </div>
+    <div class="stats">
+      <div><b id="stLeft">–</b><span>episodes left</span></div>
+      <div><b id="stShows">–</b><span>shows in rotation</span></div>
+      <div><b id="stRound">–</b><span id="stRoundL">current round</span></div>
+    </div>
+    <div id="save">Loading your ticks…</div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap">
+  <button id="tRot" aria-pressed="true">Rotation</button>
+  <button id="tShows" aria-pressed="false">Shows</button>
+  <button id="tSet" aria-pressed="false">Settings</button>
+</div></nav>
+<main class="wrap">
+  <div class="tools" id="tools">
+    <input id="q" type="search" placeholder="Search shows" aria-label="Search shows" autocomplete="off">
+    <select id="grp" aria-label="Group">
+      <option value="">All groups</option>
+    </select>
+  </div>
+  <section id="vRot"></section>
+  <section id="vShows" class="shows hide"></section>
+  <section id="vSet" class="hide">
+    <div class="set">
+      <h2>How the rotation runs</h2>
+      <label for="order">Order</label>
+      <select id="order">
+        <option value="run">Each show moves one episode a round, and its next season follows right on</option>
+        <option value="season">Season by season: every show's season 1 first, then season 2</option>
+      </select>
+      <p class="note">Your ticks stay the same whichever order you pick.</p>
+      <div class="acts" style="margin-top:12px"><button id="lineUp">Line up every show at its next episode</button></div>
+      <p class="note" id="lineNote">Each show gets one episode a round, starting from the next one you haven't watched. Use this if shows get out of step, like after you tick a lot at once.</p>
+      <label for="ol">The Outer Limits</label>
+      <select id="ol">
+        <option value="outer-limits-1995">1995 series (7 seasons)</option>
+        <option value="outer-limits-1963">1963 series (2 seasons)</option>
+      </select>
+      <label class="chk" style="margin-top:16px"><input type="checkbox" id="kids"> Include Apple's kids and family shows</label>
+      <p class="note">Left out unless you turn this on.</p>
+    </div>
+    <div class="set">
+      <h2>Add a show</h2>
+      <label for="addT">Show name</label>
+      <input type="text" id="addT" autocomplete="off">
+      <label for="addS">Episodes in each season</label>
+      <input type="text" id="addS" placeholder="For example 10, 12, 8" autocomplete="off" inputmode="numeric">
+      <div class="acts" style="margin-top:12px"><button id="addGo">Add to rotation</button></div>
+      <p class="note" id="addNote">It joins the rotation with nothing ticked. You can also just ask Claude to add one.</p>
+    </div>
+    <div class="set">
+      <h2>What's on this list</h2>
+      <p class="note">Every Apple TV original series that has episodes out as of December 21, 2026: dramas, comedies, international series, documentary series and talk shows. Films, specials, sports broadcasts and shows that haven't started yet are left out, and so are the kids and family shows unless you turn them on above. Mythic Quest's three bonus episodes aren't listed. Long Way is one show: Long Way Round, Long Way Down, Long Way Up and Long Way Home as seasons 1 to 4 (the first two aren't Apple originals). Shows still airing list only the episodes that are out, and new ones appear here on the day they're released.</p>
+      <p class="note">Your other shows (Game of Thrones, Breaking Bad and the rest) are the ones in your own library. Beetlejuice is the 1989 cartoon, Are You Afraid of the Dark? is the 1990s series with its 1999 to 2000 seasons as seasons 6 and 7, Trigun is the 1998 anime, Dinosaurs is the 1991 sitcom, and 24 counts Live Another Day as season 9.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Episode counts come from each show's Wikipedia episode list and TV guides, checked December 21, 2026.</div></footer>
+
+<script>
+{
+const G={drama:"Drama",comedy:"Comedy",intl:"International",docs:"Documentary and nature",talk:"Talk and reality",other:"Your other shows",kids:"Kids and family"};
+// [title, group, premiere, seasons, extra]
+const RAW=[
+["For All Mankind","drama","2019-11-01",[10,10,10,10,10]],
+["The Morning Show","drama","2019-11-01",[10,10,10,10]],
+["See","drama","2019-11-01",[8,8,8]],
+["Servant","drama","2019-11-28",[10,10,10,10]],
+["Truth Be Told","drama","2019-12-06",[8,10,10]],
+["Amazing Stories","drama","2020-03-06",[5]],
+["Home Before Dark","drama","2020-04-03",[10,10]],
+["Defending Jacob","drama","2020-04-24",[8]],
+["Little Voice","drama","2020-07-10",[9]],
+["Tehran","intl","2020-09-25",[8,8,8]],
+["Losing Alice","intl","2021-01-22",[8]],
+["Calls","drama","2021-03-19",[9]],
+["The Mosquito Coast","drama","2021-04-30",[7,10]],
+["Lisey's Story","drama","2021-06-04",[8]],
+["Foundation","drama","2021-09-24",[10,10,10]],
+["Invasion","drama","2021-10-22",[10,10,10]],
+["Swagger","drama","2021-10-29",[10,8]],
+["Dr. Brain","intl","2021-11-03",[6]],
+["The Shrink Next Door","drama","2021-11-12",[8]],
+["Suspicion","drama","2022-02-04",[8]],
+["Severance","drama","2022-02-18",[9,10]],
+["The Last Days of Ptolemy Grey","drama","2022-03-11",[6]],
+["WeCrashed","drama","2022-03-18",[8]],
+["Pachinko","drama","2022-03-25",[8,8]],
+["Slow Horses","drama","2022-04-01",[6,6,6,6,6,6]],
+["Roar","drama","2022-04-15",[8]],
+["Shining Girls","drama","2022-04-29",[8]],
+["The Essex Serpent","drama","2022-05-13",[6]],
+["Now and Then","intl","2022-05-20",[8]],
+["Black Bird","drama","2022-07-08",[6]],
+["Surface","drama","2022-07-29",[8,8]],
+["Five Days at Memorial","drama","2022-08-12",[8]],
+["Bad Sisters","drama","2022-08-19",[10,8]],
+["Shantaram","drama","2022-10-14",[12]],
+["Echo 3","drama","2022-11-23",[10]],
+["Dear Edward","drama","2023-02-03",[10]],
+["Liaison","intl","2023-02-24",[6]],
+["Extrapolations","drama","2023-03-17",[8]],
+["The Last Thing He Told Me","drama","2023-04-14",[7,8]],
+["Drops of God","intl","2023-04-21",[8,8]],
+["Silo","drama","2023-05-05",[10,10,10]],
+["City on Fire","drama","2023-05-12",[8]],
+["The Crowded Room","drama","2023-06-09",[10]],
+["Hijack","drama","2023-06-28",[7,8]],
+["The Changeling","drama","2023-09-08",[8]],
+["Lessons in Chemistry","drama","2023-10-13",[8]],
+["The Buccaneers","drama","2023-11-08",[8,8]],
+["Monarch: Legacy of Monsters","drama","2023-11-17",[10,10]],
+["Criminal Record","drama","2024-01-10",[8,8]],
+["Masters of the Air","drama","2024-01-26",[9]],
+["The New Look","drama","2024-02-14",[10]],
+["Constellation","drama","2024-02-21",[8]],
+["Manhunt","drama","2024-03-15",[7]],
+["Sugar","drama","2024-04-05",[8,8]],
+["Franklin","drama","2024-04-12",[8]],
+["Dark Matter","drama","2024-05-08",[9,10]],
+["The Big Cigar","drama","2024-05-17",[6]],
+["Presumed Innocent","drama","2024-06-12",[8]],
+["Lady in the Lake","drama","2024-07-19",[7]],
+["Women in Blue","intl","2024-07-31",[10,8]],
+["La Maison","intl","2024-09-20",[10]],
+["Midnight Family","intl","2024-09-25",[10]],
+["Disclaimer","drama","2024-10-11",[7]],
+["Before","drama","2024-10-25",[10]],
+["Prime Target","drama","2025-01-22",[8]],
+["Love You to Death","intl","2025-02-05",[7]],
+["Berlin ER","intl","2025-02-26",[8]],
+["Dope Thief","drama","2025-03-14",[8]],
+["Your Friends & Neighbors","drama","2025-04-11",[9,10]],
+["Carême","intl","2025-04-30",[8]],
+["Smoke","drama","2025-06-27",[9]],
+["Chief of War","drama","2025-08-01",[9]],
+["The Last Frontier","drama","2025-10-10",[10]],
+["Down Cemetery Road","drama","2025-10-29",[8]],
+["Pluribus","drama","2025-11-07",[9]],
+["The Hunt","intl","2026-03-04",[6]],
+["Imperfect Women","drama","2026-03-18",[8]],
+["Star City","drama","2026-05-29",[8]],
+["Cape Fear","drama","2026-06-05",[10]],
+["Lucky","drama","2026-07-15",[7]],
+["Last Seen","drama","2026-09-09",[6]],
+["Nocturne","drama","2026-10-30",[10],{"1-10":"2026-12-25"}],
+["12 12 12","drama","2026-11-13",[8],{"1-8":"2026-12-25"}],
+["Dickinson","comedy","2019-11-01",[10,10,10]],
+["Little America","comedy","2020-01-17",[8,8]],
+["Mythic Quest","comedy","2020-02-07",[9,9,10,10]],
+["Trying","comedy","2020-05-01",[8,8,8,8,8]],
+["Central Park","comedy","2020-05-29",[10,16,13]],
+["Ted Lasso","comedy","2020-08-14",[10,12,12,10]],
+["Physical","comedy","2021-06-18",[10,10,10]],
+["Schmigadoon!","comedy","2021-07-16",[6,6]],
+["Mr. Corman","comedy","2021-08-06",[10]],
+["Acapulco","comedy","2021-10-08",[10,10,10,10]],
+["The Afterparty","comedy","2022-01-28",[8,10]],
+["Loot","comedy","2022-06-24",[10,10,10]],
+["Shrinking","comedy","2023-01-27",[10,12,12]],
+["Hello Tomorrow!","comedy","2023-02-17",[10]],
+["The Big Door Prize","comedy","2023-03-29",[10,10]],
+["High Desert","comedy","2023-05-17",[8]],
+["Platonic","comedy","2023-05-24",[10,10]],
+["Strange Planet","comedy","2023-08-09",[10]],
+["Still Up","comedy","2023-09-22",[8]],
+["The Completely Made-Up Adventures of Dick Turpin","comedy","2024-03-01",[7]],
+["Palm Royale","comedy","2024-03-20",[10,10]],
+["Land of Women","comedy","2024-06-26",[6]],
+["Sunny","comedy","2024-07-10",[10]],
+["Time Bandits","comedy","2024-07-24",[10]],
+["Bad Monkey","comedy","2024-08-14",[10,10],{"2-4":"2026-12-23","2-5":"2026-12-30","2-6":"2027-01-06","2-7":"2027-01-13","2-8":"2027-01-20","2-9":"2027-01-27","2-10":"2027-02-03"}],
+["Where's Wanda?","intl","2024-10-02",[8,8]],
+["The Studio","comedy","2025-03-26",[10]],
+["Side Quest","comedy","2025-03-26",[4]],
+["Government Cheese","comedy","2025-04-16",[10]],
+["Murderbot","comedy","2025-05-16",[10]],
+["Stick","comedy","2025-06-04",[10,10],{"2-9":"2026-12-23","2-10":"2026-12-30"}],
+["Margo's Got Money Troubles","comedy","2026-04-15",[8]],
+["Widow's Bay","comedy","2026-04-29",[10]],
+["Maximum Pleasure Guaranteed","comedy","2026-05-20",[10]],
+["Brothers","comedy","2026-09-23",[8]],
+["Home","docs","2020-04-17",[9,10]],
+["Dear...","docs","2020-06-05",[10,10]],
+["Greatness Code","docs","2020-07-10",[7,6]],
+["Long Way","docs","2004-10-18",[10,10,11,10],{},"long-way",["3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4"]],
+["Tiny World","docs","2020-10-02",[6,6]],
+["Becoming You","docs","2020-11-13",[6]],
+["Earth at Night in Color","docs","2020-12-04",[6,6]],
+["1971: The Year That Music Changed Everything","docs","2021-05-21",[8]],
+["The Me You Can't See","docs","2021-05-21",[6]],
+["Watch the Sound with Mark Ronson","docs","2021-07-30",[6]],
+["The Line","docs","2021-11-19",[4]],
+["Lincoln's Dilemma","docs","2022-02-18",[4]],
+["The Long Game: Bigger Than Basketball","docs","2022-04-22",[5]],
+["They Call Me Magic","docs","2022-04-22",[4]],
+["Make or Break","docs","2022-04-29",[7,8]],
+["The Big Conn","docs","2022-05-06",[4]],
+["Prehistoric Planet","docs","2022-05-23",[5,5,5]],
+["Gutsy","docs","2022-09-09",[8]],
+["Super League: The War for Football","docs","2023-01-13",[4]],
+["The Reluctant Traveler","docs","2023-02-24",[8,7,8]],
+["Real Madrid: Until the End","docs","2023-03-10",[3]],
+["Monster Factory","docs","2023-03-17",[6]],
+["Boom! Boom! The World vs. Boris Becker","docs","2023-04-07",[2]],
+["Big Beasts","docs","2023-04-21",[10]],
+["Wanted: The Escape of Carlos Ghosn","docs","2023-08-25",[4]],
+["The Super Models","docs","2023-09-20",[4]],
+["Messi Meets America","docs","2023-10-11",[6]],
+["The Enfield Poltergeist","docs","2023-10-27",[4]],
+["John Lennon: Murder Without a Trial","docs","2023-12-06",[3]],
+["The Dynasty: New England Patriots","docs","2024-02-16",[10]],
+["Messi's World Cup: The Rise of a Legend","docs","2024-02-21",[4]],
+["Earthsounds","docs","2024-02-23",[12]],
+["STEVE! (martin) a documentary in 2 pieces","docs","2024-03-29",[2]],
+["Hollywood Con Queen","docs","2024-05-08",[3]],
+["Omnivore","docs","2024-07-19",[8]],
+["Cowboy Cartel","docs","2024-08-02",[4]],
+["K-Pop Idols","docs","2024-08-30",[6]],
+["Vietnam: The War That Changed America","docs","2025-01-31",[6]],
+["Onside: Major League Soccer","docs","2025-02-21",[8]],
+["Fight for Glory: 2024 World Series","docs","2025-03-28",[3]],
+["Number One on the Call Sheet","docs","2025-03-28",[2]],
+["The Wild Ones","docs","2025-07-11",[6]],
+["Knife Edge: Chasing Michelin Stars","docs","2025-10-10",[8,8]],
+["Mr. Scorsese","docs","2025-10-17",[5]],
+["Born to Be Wild","docs","2025-12-19",[6]],
+["Twisted Yoga","docs","2026-03-13",[3]],
+["The Dynasty: UConn Huskies","docs","2026-08-21",[3]],
+["Awkwafina: The Unlikely Cook","docs","2026-11-06",[8]],
+["Oprah Talks COVID-19","talk","2020-03-21",[13]],
+["The Oprah Conversation","talk","2020-07-30",[15]],
+["The Problem with Jon Stewart","talk","2021-09-30",[8,12]],
+["Carpool Karaoke: The Series","talk","2022-05-27",[22]],
+["My Kind of Country","talk","2023-03-24",[8]],
+["KPopped","talk","2025-08-29",[8]],
+["Ghostwriter","kids","2019-11-01",[13,13,13]],
+["Helpsters","kids","2019-11-01",[13,13,14]],
+["Snoopy in Space","kids","2019-11-01",[12,12]],
+["Fraggle Rock: Rock On!","kids","2020-04-21",[6]],
+["Helpsters Help You","kids","2020-04-24",[6]],
+["Doug Unplugs","kids","2020-11-13",[13,13]],
+["Stillwater","kids","2020-12-04",[13,7,10,5,5]],
+["The Snoopy Show","kids","2021-02-05",[13,13,13]],
+["Wolfboy and the Everything Factory","kids","2021-09-24",[10,10]],
+["Get Rolling with Otis","kids","2021-10-08",[9,9]],
+["Puppy Place","kids","2021-10-15",[8,8]],
+["Hello, Jack! The Kindness Show","kids","2021-11-05",[8,9]],
+["Harriet the Spy","kids","2021-11-19",[10,10]],
+["El Deafo","kids","2022-01-07",[3]],
+["Fraggle Rock: Back to the Rock","kids","2022-01-21",[14,13]],
+["Pretzel and the Puppies","kids","2022-02-11",[9,9]],
+["Pinecone & Pony","kids","2022-04-08",[8,8]],
+["Lovely Little Farm","kids","2022-06-10",[7,7]],
+["Duck & Goose","kids","2022-07-08",[9,8]],
+["Best Foot Forward","kids","2022-07-22",[10]],
+["Amber Brown","kids","2022-07-29",[10]],
+["Surfside Girls","kids","2022-08-19",[10]],
+["Life by Ella","kids","2022-09-02",[10]],
+["Sago Mini Friends","kids","2022-09-16",[8,8,8]],
+["Slumberkins","kids","2022-11-04",[8]],
+["Circuit Breakers","kids","2022-11-11",[7]],
+["Interrupting Chicken","kids","2022-11-18",[9,8]],
+["Shape Island","kids","2023-01-20",[10,8]],
+["Eva the Owlet","kids","2023-03-31",[9,8]],
+["Jane","kids","2023-04-14",[10,5,5]],
+["Frog and Toad","kids","2023-04-28",[9,9]],
+["Curses!","kids","2023-10-27",[10,10]],
+["Camp Snoopy","kids","2024-06-14",[13,13]],
+["WondLa","kids","2024-06-28",[7,7,6]],
+["Me","kids","2024-07-12",[10]],
+["Yo Gabba GabbaLand!","kids","2024-08-09",[10,10]],
+["Wonder Pets: In the City","kids","2024-12-13",[13,13]],
+["Goldie","kids","2025-02-14",[13]],
+["Bearbrick","kids","2025-03-21",[13]],
+["Not a Box","kids","2025-06-13",[8]],
+["The Sisters Grimm","kids","2025-10-03",[6,6]],
+["My Brother the Minotaur","kids","2026-04-24",[10]],
+["Game of Thrones","other","2011-04-17",[10,10,10,10,10,10,7,6]],
+["Breaking Bad","other","2008-01-20",[7,13,13,13,16]],
+["The Sopranos","other","1999-01-10",[13,13,13,13,13,21]],
+["Daria","other","1997-03-03",[13,13,13,13,13]],
+["Beetlejuice","other","1989-09-09",[13,8,8,65]],
+["Are You Afraid of the Dark?","other","1992-08-15",[13,13,13,13,13,13,13]],
+["Invader Zim","other","2001-03-30",[20,7]],
+["The Outer Limits (1995)","other","1995-03-26",[21,22,18,26,22,21,22],{},"outer-limits-1995"],
+["The Outer Limits (1963)","other","1963-09-16",[32,17],{},"outer-limits-1963"],
+["Trigun","other","1998-04-01",[26]],
+["Dinosaurs","other","1991-04-26",[5,24,22,14]],
+["House","other","2004-11-16",[22,24,24,16,24,21,23,22]],
+["24","other","2001-11-06",[24,24,24,24,24,24,24,24,12]]
+,
+["Aqua Teen Hunger Force", "other", "2000-12-30", [18, 24]],
+["Archer", "other", "2009-09-17", [10, 13, 13, 13, 13, 13, 10, 8, 8, 9, 8]],
+["Arrested Development", "other", "2003-11-02", [22, 18, 13]],
+["Burn Notice", "other", "2007-06-28", [12, 16, 16, 18, 18, 18, 13]],
+["Columbo", "other", "1968-02-20", [7, 8, 8, 6, 6, 3, 5]],
+["Curb Your Enthusiasm", "other", "2000-10-15", [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6]],
+["FLCL", "other", "2000-04-26", [6, 6, 6, 3, 3]],
+["Frasier", "other", "1993-09-16", [24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]],
+["Friends", "other", "1994-09-22", [24, 24, 25, 24, 24, 25, 24, 24, 24, 18]],
+["Futurama", "other", "1999-03-28", [13, 19, 22, 18, 4, 26, 26]],
+["Homicide: Life on the Street", "other", "1993-01-31", [9, 4, 20, 22, 22, 23, 22]],
+["Impractical Jokers", "other", "2011-12-15", [16, 28, 31, 26, 26, 26, 26, 26, 26, 21, 19, 18]],
+["It's Always Sunny in Philadelphia", "other", "2005-08-04", [7, 10, 15, 13, 12, 14, 13, 10, 10, 10, 10, 10, 10, 10, 8, 8, 8, 10]],
+["Jersey Shore", "other", "2009-12-03", [9, 13, 13, 12, 11, 13]],
+["Kroll Show", "other", "2013-01-16", [8, 10, 13]],
+["The League", "other", "2009-10-29", [6, 13, 13, 13, 13, 13, 13]],
+["The Mentalist", "other", "2008-09-23", [23, 23, 24, 24, 22, 22, 13]],
+["Million Dollar Extreme Presents: World Peace", "other", "2016-08-05", [6]],
+["Monk", "other", "2002-07-12", [13, 16, 16, 16, 16, 16, 16, 16]],
+["The Office", "other", "2005-03-24", [6, 22, 25, 19, 28, 26, 26, 24, 25]],
+["Parks and Recreation", "other", "2009-04-09", [6, 24, 16, 22, 22, 22, 13]],
+["Portlandia", "other", "2011-01-21", [6, 10, 11, 10, 10, 10, 10, 10]],
+["Psych", "other", "2006-07-07", [15, 16, 16, 16, 16, 16, 14, 10]],
+["Rick and Morty", "other", "2013-12-02", [11, 10, 10, 10, 10, 10, 10, 10, 10]],
+["Seinfeld", "other", "1989-07-05", [5, 12, 23, 24, 22, 24, 24, 22, 24]],
+["Animaniacs", "other", "1993-09-13", [65, 4, 13, 8, 9]],
+["Pinky and the Brain", "other", "1995-09-09", [13, 12, 33, 7]],
+["The Twilight Zone", "other", "1959-10-02", [36, 29, 37, 18, 36]],
+["The X-Files", "other", "1993-09-10", [24, 25, 24, 24, 20, 22, 22, 21, 20, 6, 10]],
+["Mad Men", "other", "2007-07-19", [0, 0, 0, 0, 13, 0, 0]],
+["Lonesome Dove", "other", "1989-02-05", [4]],
+["Unconditional", "intl", "2026-05-08", [8]],
+["The Secret Lives of Animals", "docs", "2024-12-18", [10]],
+["Timberlake", "docs", "2026-12-11", [3]],
+["The Charlie Brown and Snoopy Show", "kids", "1983-09-17", [13, 5]],
+["This Is America, Charlie Brown", "kids", "1988-10-21", [8]]
+];
+const slug=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const d=new Date(),TODAY=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtDate=s=>{const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:"short",day:"numeric"})};
+
+function build(t,g,p,s,air,id,custom,pre){
+  id=id||slug(t);const eps=[];let abs=0;
+  s.forEach((n,si)=>{for(let e=1;e<=n;e++){abs++;const k=(si+1)+"-"+e;eps.push({s:si+1,e,abs,k,out:air&&air[k]||null})}});
+  return {id,t,g,p,s,eps,def:(custom||(typeof NEWIDS!=="undefined"&&NEWIDS.has(id)))?0:(g==="other"?2:4),custom:!!custom,pre:new Set(pre||[])};
+}
+const NEWIDS=new Set(["aqua-teen-hunger-force", "archer", "arrested-development", "burn-notice", "columbo", "curb-your-enthusiasm", "flcl", "frasier", "friends", "futurama", "homicide-life-on-the-street", "impractical-jokers", "it-s-always-sunny-in-philadelphia", "jersey-shore", "kroll-show", "the-league", "the-mentalist", "million-dollar-extreme-presents-world-peace", "monk", "the-office", "parks-and-recreation", "portlandia", "psych", "rick-and-morty", "seinfeld", "animaniacs", "pinky-and-the-brain", "the-twilight-zone", "the-x-files", "mad-men", "lonesome-dove", "unconditional", "the-secret-lives-of-animals", "timberlake", "the-charlie-brown-and-snoopy-show", "this-is-america-charlie-brown"]);
+let SHOWS=RAW.map(r=>build(r[0],r[1],r[2],r[3],r[4],r[5],false,r[6]));
+const LINKS={"Little Voice": "https://tv.apple.com/us/show/little-voice/umc.cmc.4x932osv992wjjdq7ce12za2r", "The Mosquito Coast": "https://tv.apple.com/us/show/the-mosquito-coast/umc.cmc.5nghmxp88xe0qxhtlhfiu5r2h", "Swagger": "https://tv.apple.com/us/show/swagger/umc.cmc.63e208601mwndrxpmguc5stbo", "Severance": "https://tv.apple.com/us/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx", "Slow Horses": "https://tv.apple.com/us/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o", "Bad Sisters": "https://tv.apple.com/us/show/bad-sisters/umc.cmc.14kr4vv65unannh7doqgvlh20", "Liaison": "https://tv.apple.com/us/show/liaison/umc.cmc.62t13xacr3mxnit5a40g8tkla", "Silo": "https://tv.apple.com/us/show/silo/umc.cmc.50zsksvkanxmvej8tg2xf8wko", "Criminal Record": "https://tv.apple.com/us/show/criminal-record/umc.cmc.1sbjeoma6tvxgda6l0h4bb0x3", "Manhunt": "https://tv.apple.com/us/show/manhunt/umc.cmc.bdbx86gz71csv7t2k2mgyqhp", "La Maison": "https://tv.apple.com/us/show/la-maison/umc.cmc.gs1b84yx68istiomnshllt1i", "Your Friends & Neighbors": "https://tv.apple.com/us/show/your-friends--neighbours/umc.cmc.74o37kzay0yuuub8iumddjsg", "The Last Frontier": "https://tv.apple.com/us/show/the-last-frontier/umc.cmc.6kmzwhcm9cj30piuuiymr4u7m", "Little America": "https://tv.apple.com/us/show/little-america/umc.cmc.2ice8mlcn1zrtxf81e5ktwg8p", "Ted Lasso": "https://tv.apple.com/us/show/ted-lasso/umc.cmc.vtoh0mn0xn7t3c643xqonfzy", "Hello Tomorrow!": "https://tv.apple.com/us/show/hello-tomorrow/umc.cmc.6lknbhv5dcfx8lfe8ghqmy4ma", "Strange Planet": "https://tv.apple.com/us/show/strange-planet/umc.cmc.zbh4nvi65qy3os9ifxm0fpe4", "Land of Women": "https://tv.apple.com/us/show/land-of-women/umc.cmc.3jchmur9er2whr7zsubfcasrv", "Where's Wanda?": "https://tv.apple.com/us/show/wheres-wanda/umc.cmc.k92ure4ft8lmbfhynpk3xpb4", "Murderbot": "https://tv.apple.com/us/show/murderbot/umc.cmc.5owrzntj9v1gpg31wshflud03", "Greatness Code": "https://tv.apple.com/us/show/greatness-code-clave-del-deporte/umc.cmc.4xpk6thd1574yu8hy2xdozyz6", "Earth at Night in Color": "https://tv.apple.com/us/show/earth-at-night-in-colour/umc.cmc.37dvcdop7ub4m8tx9fnczl1a1", "The Line": "https://tv.apple.com/us/show/the-line/umc.cmc.4u53f7zokr7g40tjj4gs61xbu", "Make or Break": "https://tv.apple.com/us/show/make-or-break/umc.cmc.6oubrn858v7d76sut4mx52i3x", "Boom! Boom! The World vs. Boris Becker": "https://tv.apple.com/us/show/el-mundo-contra-boris-becker/umc.cmc.nrpql3y16pqdot7foyan3z52", "Messi Meets America": "https://tv.apple.com/us/show/messi-in-den-usa/umc.cmc.es6c1ptzxayqb3njj21diwhm", "Messi's World Cup: The Rise of a Legend": "https://tv.apple.com/us/show/messis-world-cup-the-rise-of-a-legend/umc.cmc.6hpxli71tx1zy1mwz7tutj94h", "Onside: Major League Soccer": "https://tv.apple.com/us/show/onside-major-league-soccer/umc.cmc.3f1lyzz5mshnl8umwl9wipwgj", "The Morning Show": "https://tv.apple.com/us/show/the-morning-show/umc.cmc.25tn3v8ku4b39tr6ccgb8nl6m", "Amazing Stories": "https://tv.apple.com/us/show/amazing-stories/umc.cmc.15p55n2osur6c56uam2gxhye3", "Tehran": "https://tv.apple.com/us/show/tehran/umc.cmc.337cdk1ou0bmn6frmzxwm7xqd", "Lisey's Story": "https://tv.apple.com/ai/show/liseys-story/umc.cmc.34uwnqvp7211b9fl3vb25vled", "Dr. Brain": "https://tv.apple.com/us/show/dr-brain/umc.cmc.60vbrno9xpmmax8wmdo4ow05u", "The Last Days of Ptolemy Grey": "https://tv.apple.com/us/show/the-last-days-of-ptolemy-grey/umc.cmc.bj6odozsws1abio4bkiy69g5", "Roar": "https://tv.apple.com/dm/show/roar/umc.cmc.2os8kmimhw58fqxcu7xcmx8hd", "Black Bird": "https://tv.apple.com/us/show/black-bird/umc.cmc.30gx1y8nwthydkrvhqu156p3", "Shantaram": "https://tv.apple.com/us/show/shantaram/umc.cmc.atxsrive40xli3zh3uxjimut", "Extrapolations": "https://tv.apple.com/us/show/extrapolations/umc.cmc.4uoqxmxlnipm9zsc88bkjyjx4", "City on Fire": "https://tv.apple.com/bm/show/city-on-fire/umc.cmc.r6vntb5r9wwbjwtt58xmyuz9", "Lessons in Chemistry": "https://tv.apple.com/us/show/lessons-in-chemistry/umc.cmc.40yycssgxelw4zur8m2ilmvyx", "Masters of the Air": "https://tv.apple.com/us/show/masters-of-the-air/umc.cmc.7bxcni0vwgll9kmicq738k5q2", "Sugar": "https://tv.apple.com/us/show/sugar/umc.cmc.4r6q7tdquewehwvb3rzl0k3dt", "Presumed Innocent": "https://tv.apple.com/us/show/presumed-innocent/umc.cmc.5hnqrhwtzt3esr7rb1wq2ppvn", "Midnight Family": "https://tv.apple.com/gm/show/midnight-family/umc.cmc.1xkd0bjglgv5x1jxiteog2833", "Love You to Death": "https://tv.apple.com/us/show/love-you-to-death/umc.cmc.2zky8t1ps9m3ld18tdjc1g5di", "Carême": "https://tv.apple.com/by/show/careme/umc.cmc.4280po7j44ucyyg09iugnldvo", "Down Cemetery Road": "https://tv.apple.com/us/show/down-cemetery-road/umc.cmc.3i55uxosnfpzw7rw1q525iksh", "Star City": "https://tv.apple.com/us/show/star-city/umc.cmc.2l8p785osmtmiyk64bh6tfde1", "Nocturne": "https://tv.apple.com/us/show/nocturne/umc.cmc.4cfsq1juke72zutv5xp0pw3rj", "Mythic Quest": "https://tv.apple.com/us/show/mythic-quest/umc.cmc.1nfdfd5zlk05fo1bwwetzldy3", "Physical": "https://tv.apple.com/us/show/physical/umc.cmc.6gdc6v4vwyaab7klocftv2s10", "The Afterparty": "https://tv.apple.com/us/show/the-afterparty/umc.cmc.5wg8cnigwrkfzbdruaufzb6b0", "See": "https://tv.apple.com/us/show/see/umc.cmc.3s4mgg2y7h95fks9gnc4pw13m", "Home Before Dark": "https://tv.apple.com/us/show/home-before-dark/umc.cmc.5yqy2wv4w7l0v4x5mn3le8l1y", "Losing Alice": "https://tv.apple.com/us/show/losing-alice/umc.cmc.1h3msl5cfif0fz9my2kgvtk36", "Foundation": "https://tv.apple.com/us/show/foundation/umc.cmc.5983fipzqbicvrve6jdfep4x3", "WeCrashed": "https://tv.apple.com/us/show/wecrashed/umc.cmc.6qw605uv2rwbzutk2p2fsgvq9", "Shining Girls": "https://tv.apple.com/us/show/shining-girls/umc.cmc.22xs4xobsimzy5qqdif0rhmdy", "Surface": "https://tv.apple.com/us/show/surface/umc.cmc.1bk9qh3p8yvsl8vg3fs6hpdcq", "The Last Thing He Told Me": "https://tv.apple.com/us/show/the-last-thing-he-told-me/umc.cmc.5dkcy23fuhcdhw1zcmqn10rc5", "The Crowded Room": "https://tv.apple.com/us/show/the-crowded-room/umc.cmc.495pmjg441gg3j70j3x2yufx9", "The Buccaneers": "https://tv.apple.com/us/show/the-buccaneers/umc.cmc.py5j9wi0j0lc7tgwp4butu3y", "The New Look": "https://tv.apple.com/us/show/the-new-look/umc.cmc.6m0i5dcn60uzl206qq6ibomeh", "Franklin": "https://tv.apple.com/us/show/franklin/umc.cmc.5ynwl5goaev7untykxj74pj9i", "Lady in the Lake": "https://tv.apple.com/us/show/lady-in-the-lake/umc.cmc.2j4grqjj59olekp9vdrmjtodq", "Berlin ER": "https://tv.apple.com/us/show/berlin-er/umc.cmc.24ebs6sf9yyg4e5tpdwoywkzt", "Smoke": "https://tv.apple.com/us/show/smoke/umc.cmc.4lplbt076d3um4tenis7k58e3", "Cape Fear": "https://tv.apple.com/us/show/cape-fear/umc.cmc.377zdzwefgtzkvykexeca9qrc", "Loot": "https://tv.apple.com/us/show/loot/umc.cmc.244nzu83z33x7ox7btnx6fpbl", "The Completely Made-Up Adventures of Dick Turpin": "https://tv.apple.com/us/show/the-completely-made-up-adventures-of-dick-turpin/umc.cmc.37r7vskzmm8hk2pfbzaxlcwzg", "Side Quest": "https://tv.apple.com/us/show/sidequest/umc.cmc.1pwtcaq7wyb6hdz2ctk1tvtng", "Home": "https://tv.apple.com/us/show/home/umc.cmc.1l4ooilpa0p8op859350axaji", "Tiny World": "https://tv.apple.com/us/show/tiny-world/umc.cmc.1sid6bqjoez4sxonuulq12af7", "The Long Game: Bigger Than Basketball": "https://tv.apple.com/us/show/the-long-game-bigger-than-basketball/umc.cmc.6yrn30c9ab16ndqxwlld0tdi0", "Real Madrid: Until the End": "https://tv.apple.com/us/show/real-madrid-until-the-end/umc.cmc.39sq1w84s2idx8xyyrpxrl89a", "Wanted: The Escape of Carlos Ghosn": "https://tv.apple.com/us/show/wanted-the-escape-of-carlos-ghosn/umc.cmc.34nvp6vc5in9logmjc7hezp52", "Servant": "https://tv.apple.com/us/show/servant/umc.cmc.4y25wuby7pck9o6vaubbbk7gb", "Defending Jacob": "https://tv.apple.com/us/show/defending-jacob/umc.cmc.5h5mr0shyyqqahqdv55ywyilr", "Calls": "https://tv.apple.com/us/show/calls/umc.cmc.7hp8sparfsxo0l4f712f3mf2r", "Invasion": "https://tv.apple.com/us/show/invasion/umc.cmc.70b7z97fv7azfzn5baqnj88p6", "Suspicion": "https://tv.apple.com/us/show/suspicion/umc.cmc.64yj71dmrdihhmo96h0lgjmw5", "The Essex Serpent": "https://tv.apple.com/us/show/the-essex-serpent/umc.cmc.1vyhx06lta7a21tshl8qitota", "Drops of God": "https://tv.apple.com/us/show/drops-of-god/umc.cmc.497ttx33nudgzywis3i2bnvuk", "Monarch: Legacy of Monsters": "https://tv.apple.com/us/show/umc.cmc.62l8x0ixrhyq3yaqa5y8yo7ew", "Dark Matter": "https://tv.apple.com/us/show/dark-matter/umc.cmc.6uet96kt5079kok8ht848j4f8", "Women in Blue": "https://tv.apple.com/us/show/women-in-blue/umc.cmc.73wmdmkfpta5ul1vbwckmme39", "Dope Thief": "https://tv.apple.com/us/show/dope-thief/umc.cmc.2prcvu6fnh4bue7d9iaswpsw7", "Chief of War": "https://tv.apple.com/us/show/chief-of-war/umc.cmc.6ag0zq020ielwv7m83v8r4dkw", "The Hunt": "https://tv.apple.com/us/show/the-hunt/umc.cmc.4w9agfyrx2fgc5k9rls2cffho", "Lucky": "https://tv.apple.com/us/show/lucky/umc.cmc.5qo7t3nngb2vj0m9dxkwebw1o", "Mr. Corman": "https://tv.apple.com/us/show/mr-corman/umc.cmc.2iams7vr2o0i6mtb6wm6r9q1n", "Shrinking": "https://tv.apple.com/us/show/shrinking/umc.cmc.apzybj6eqf6pzccd97kev7bs", "Widow's Bay": "https://tv.apple.com/us/show/widows-bay/umc.cmc.1zzly0vah46bnvnwf0qkrjhh2", "Watch the Sound with Mark Ronson": "https://tv.apple.com/us/show/watch-the-sound-with-mark-ronson/umc.cmc.56ka6i8ccv7tsatj6nd1uo808", "For All Mankind": "https://tv.apple.com/us/show/for-all-mankind/umc.cmc.6wsi780sz5tdbqcf11k76mkp7", "Now and Then": "https://tv.apple.com/us/show/now-and-then/umc.cmc.1w3e47nmnt4o304oaauh4k2rm", "The Big Cigar": "https://tv.apple.com/us/show/the-big-cigar/umc.cmc.5067l9fz7usyhgjfbzy6ib0na", "Imperfect Women": "https://tv.apple.com/us/show/imperfect-women/umc.cmc.1w2rmpbqzt24879bt7109zgi6", "Acapulco": "https://tv.apple.com/us/show/acapulco/umc.cmc.8xrkg9zywke7g6a9ahmvpr3l", "Super League: The War for Football": "https://tv.apple.com/us/show/super-league-the-war-for-football/umc.cmc.744k10sqewo1m6taxvt8rcnhy", "Knife Edge: Chasing Michelin Stars": "https://tv.apple.com/us/show/knife-edge-chasing-michelin-stars/umc.cmc.2yhce9h11ctctdi23b29k1ek3", "The Problem with Jon Stewart": "https://tv.apple.com/us/show/the-problem-with-jon-stewart/umc.cmc.4fcexvzqezr25p9weks6sxpob", "Beetlejuice": "https://tv.apple.com/us/show/beetlejuice/umc.cmc.5pkwj8um1hx9oir51wmke48l2", "24": "https://tv.apple.com/us/show/24/umc.cmc.1c5n01hwgyrhieh6afr5laz2x", "Still Up": "https://tv.apple.com/us/show/still-up/umc.cmc.4sn9yh0gys8gpb0yei0h443a1", "The Studio": "https://tv.apple.com/us/show/the-studio/umc.cmc.7518algxc4lsoobtsx30dqb52", "Brothers": "https://tv.apple.com/us/show/brothers/umc.cmc.17g1y5mzqp92sc0ge1c0hdorg", "1971: The Year That Music Changed Everything": "https://tv.apple.com/us/show/1971-the-year-that-music-changed-everything/umc.cmc.6dkxf7hxdcaueu4jhe1wm2k2n", "The Big Conn": "https://tv.apple.com/us/show/the-big-conn/umc.cmc.5nidhx69sm3a7gtv2a4k0l0lw", "Big Beasts": "https://tv.apple.com/us/show/big-beasts/umc.cmc.7d9yulmth1rvkwpij477qsqsk", "Earthsounds": "https://tv.apple.com/us/show/earthsounds/umc.cmc.2blf5y8e9e818bpdp3xuar408", "Fight for Glory: 2024 World Series": "https://tv.apple.com/us/show/fight-for-glory-2024-world-series/umc.cmc.6x620ggn8n2yamemiuk7ys8yt", "Awkwafina: The Unlikely Cook": "https://tv.apple.com/us/show/awkwafina-the-unlikely-cook/umc.cmc.1fhnal2vix2077ouh1hjy2eoc", "Breaking Bad": "https://tv.apple.com/us/show/breaking-bad/umc.cmc.1v90fu25sgywa1e14jwnrt9uc", "Trigun": "https://tv.apple.com/us/show/trigun/umc.cmc.6r4ji2yulhaw205f6w8ypxklh", "Echo 3": "https://tv.apple.com/us/show/echo-3/umc.cmc.mzqa5sj4m2i80g51cgu04i3j", "Pluribus": "https://tv.apple.com/us/show/pluribus/umc.cmc.37axgovs2yozlyh3c2cmwzlza", "Trying": "https://tv.apple.com/us/show/trying/umc.cmc.6muy4la7lj1omu5nci4bt2m66", "High Desert": "https://tv.apple.com/us/show/high-desert/umc.cmc.1c4fnxk415p7l3eumcqholxn8", "Margo's Got Money Troubles": "https://tv.apple.com/us/show/margos-got-money-troubles/umc.cmc.6wgw0u6vuwydp6obbzzccup3w", "Prehistoric Planet": "https://tv.apple.com/us/show/prehistoric-planet/umc.cmc.4lh4bmztauvkooqz400akxav", "STEVE! (martin) a documentary in 2 pieces": "https://tv.apple.com/us/show/steve-martin-a-documentary-in-2-pieces/umc.cmc.7kkgskd7j0lomjoqdo97l80ql", "Number One on the Call Sheet": "https://tv.apple.com/us/show/number-one-on-the-call-sheet/umc.cmc.6p9tke2tbri1vnn2cuaxcj4mi", "Oprah Talks COVID-19": "https://tv.apple.com/us/show/oprah-talks-covid-19/umc.cmc.1xr8rwhaw9pkks7bvzy44dezt", "The Sopranos": "https://tv.apple.com/us/show/the-sopranos/umc.cmc.7fvpbc4pqotnxhpx36c739tyd", "Dinosaurs": "https://tv.apple.com/us/show/dinosaurs/umc.cmc.39bj7obnbp713iesan3vqy47n", "Five Days at Memorial": "https://tv.apple.com/us/show/five-days-at-memorial/umc.cmc.50agn5zbvuj7z70teq1p0pixn", "Hijack": "https://tv.apple.com/us/show/hijack/umc.cmc.1dg08zn0g3zx52hs8npoj5qe3", "Before": "https://tv.apple.com/us/show/before/umc.cmc.4uwoba1ftlsr5da94wc98ilsc", "Central Park": "https://tv.apple.com/us/show/central-park/umc.cmc.4qe3i11erof30x0vz8nwnjkw3", "Palm Royale": "https://tv.apple.com/us/show/palm-royale/umc.cmc.6vwg3ce7ovsexa3a6r7f6qk49", "Government Cheese": "https://tv.apple.com/us/show/government-cheese/umc.cmc.1pgdmfreds5kuzmeo3xii0746", "Becoming You": "https://tv.apple.com/us/show/becoming-you/umc.cmc.2eln6544k8wo99s3vrdl5amwf", "Gutsy": "https://tv.apple.com/us/show/gutsy/umc.cmc.6pt51gvtzprx3h060b7944s3k", "The Super Models": "https://tv.apple.com/us/show/the-super-models/umc.cmc.1jvelve41wn4nv2fl4v2u8rgj", "Hollywood Con Queen": "https://tv.apple.com/us/show/hollywood-con-queen/umc.cmc.117umbbiymiqrowvu6xsqzju4", "The Wild Ones": "https://tv.apple.com/us/show/the-wild-ones/umc.cmc.4w1tfn11hyb3frc9tp5fpksbb", "The Oprah Conversation": "https://tv.apple.com/us/show/the-oprah-conversation/umc.cmc.49yt85r7ow6904u0177r694qy", "Daria": "https://tv.apple.com/us/show/daria/umc.cmc.4kl5p3029ujlstotin0m0d9ku", "House": "https://tv.apple.com/us/show/house/umc.cmc.1819eevcg6tlw0ifen6ml04fy", "Truth Be Told": "https://tv.apple.com/us/show/truth-be-told/umc.cmc.6hegr60w8pjyfcblgocjek7oo", "The Changeling": "https://tv.apple.com/us/show/the-changeling/umc.cmc.161vwm570k49vsn7xjtzvnwex", "Prime Target": "https://tv.apple.com/us/show/prime-target/umc.cmc.5hje8i3v25dzow2olljxetnus", "Last Seen": "https://tv.apple.com/us/show/last-seen/umc.cmc.4pbw9c936a4pigdvsg23u2bsa", "Maximum Pleasure Guaranteed": "https://tv.apple.com/us/show/maximum-pleasure-guaranteed/umc.cmc.10k6tes7rmc2ti0ho1ozgwezc", "Omnivore": "https://tv.apple.com/us/show/omnivore/umc.cmc.3m567dtk8qcawdjwnagsr1jbs", "The Dynasty: UConn Huskies": "https://tv.apple.com/us/show/the-dynasty-uconn-huskies/umc.cmc.38cvggceyd4sn4sfgl3kus89b", "Game of Thrones": "https://tv.apple.com/us/show/game-of-thrones/umc.cmc.7htjb4sh74ynzxavta5boxuzq", "The Outer Limits (1963)": "https://tv.apple.com/us/show/the-outer-limits-the-original-series/umc.cmc.4wr3mgnb1h2pgb192c9wafkis", "The Big Door Prize": "https://tv.apple.com/us/show/the-big-door-prize/umc.cmc.2rjxcljdjz4h47vjdxnytcn23", "Sunny": "https://tv.apple.com/us/show/sunny/umc.cmc.7c5t9dde8dxoaxwyl5rkuw38p", "Stick": "https://tv.apple.com/us/show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc", "Long Way": "https://tv.apple.com/us/show/long-way-up/umc.cmc.1nv0tluok21c2f8549mdjqdnh", "Lincoln's Dilemma": "https://tv.apple.com/us/show/lincolns-dilemma/umc.cmc.7003fizrrxznfhz1s20vv7ewy", "The Reluctant Traveler": "https://tv.apple.com/us/show/the-reluctant-traveler-with-eugene-levy/umc.cmc.237ur6qdup9h826huv7jg25yu", "The Enfield Poltergeist": "https://tv.apple.com/us/show/the-enfield-poltergeist/umc.cmc.33t5cskiqmmft1hxp23w9gnbw", "Cowboy Cartel": "https://tv.apple.com/us/show/cowboy-cartel/umc.cmc.2vru12c9n7324q0tdk324i0f", "Mr. Scorsese": "https://tv.apple.com/us/show/mr-scorsese/umc.cmc.4a06j5lm5pxny9nx505zo5g0y", "Carpool Karaoke: The Series": "https://tv.apple.com/us/show/carpool-karaoke-the-series/umc.cmc.2wyy7chw6bmy46fekqlqq1ulb", "Are You Afraid of the Dark?": "https://tv.apple.com/us/show/are-you-afraid-of-the-dark/umc.cmc.52qd95amtae1a4wxbwaa5xwb7", "The Shrink Next Door": "https://tv.apple.com/us/show/the-shrink-next-door/umc.cmc.jov1gljmqnux0i15rbqsoyfk", "Disclaimer": "https://tv.apple.com/us/show/disclaimer/umc.cmc.1cbgkx1fenkjtrha0n1a6fkc3", "12 12 12": "https://tv.apple.com/us/show/12-12-12/umc.cmc.2xeasogpeiwbaegczytrdg1uh", "Schmigadoon!": "https://tv.apple.com/us/show/schmigadoon/umc.cmc.1tqmf2znhr4oui4vo69ircyui", "Time Bandits": "https://tv.apple.com/us/show/time-bandits/umc.cmc.1oenx8mbap78we9b35c52s07s", "The Me You Can't See": "https://tv.apple.com/us/show/the-me-you-cant-see/umc.cmc.4amwght1qtt8ioilwr0mgnf6d", "John Lennon: Murder Without a Trial": "https://tv.apple.com/us/show/john-lennon-murder-without-a-trial/umc.cmc.bbgldczdqayqjyllxp43v6a4", "K-Pop Idols": "https://tv.apple.com/us/show/k-pop-idols/umc.cmc.j0nrrycfzizv3g28dhz2bks", "Born to Be Wild": "https://tv.apple.com/us/show/born-to-be-wild/umc.cmc.5sgng9umkaa6mylh0k5kqsepp", "My Kind of Country": "https://tv.apple.com/us/show/my-kind-of-country/umc.cmc.k3xdiqrkcoln2fa2ikksndt0", "Invader Zim": "https://tv.apple.com/us/show/invader-zim/umc.cmc.4zk9quj0u2h9ltu69c04rj1py", "Pachinko": "https://tv.apple.com/us/show/pachinko/umc.cmc.17vf6g68dy89kk1l1nnb6min4", "Dear Edward": "https://tv.apple.com/us/show/dear-edward/umc.cmc.2rp99884b0rpc42alv86h960b", "Constellation": "https://tv.apple.com/us/show/constellation/umc.cmc.3lvo8a7ezxpysdy3gou3fsns0", "Dickinson": "https://tv.apple.com/us/show/dickinson/umc.cmc.1ogyy5s2agasxa5qztabrlykn", "Platonic": "https://tv.apple.com/us/show/platonic/umc.cmc.y7bc18x7co813l8i2tlsyb4l", "Bad Monkey": "https://tv.apple.com/us/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x", "Dear...": "https://tv.apple.com/us/show/dear/umc.cmc.3bcp1uw2craeu8lbc53h7i205", "They Call Me Magic": "https://tv.apple.com/us/show/they-call-me-magic/umc.cmc.67518fzfnhcjcajidzbpff8i5", "Monster Factory": "https://tv.apple.com/us/show/monster-factory/umc.cmc.38kf4x2lvqiqdb0up8kcptnd", "The Dynasty: New England Patriots": "https://tv.apple.com/us/show/the-dynasty-new-england-patriots/umc.cmc.e399kebej378s053scn8nghf", "Vietnam: The War That Changed America": "https://tv.apple.com/us/show/vietnam-the-war-that-changed-america/umc.cmc.5louo8zb5eb7zs0dgk06tnk22", "Twisted Yoga": "https://tv.apple.com/us/show/twisted-yoga/umc.cmc.5igm85np97uvzrg4cl7wpzz6f", "KPopped": "https://tv.apple.com/us/show/kpopped/umc.cmc.1yvpbd5uvcq8txtj1gfnw5iox", "The Outer Limits (1995)": "https://tv.apple.com/us/show/the-outer-limits/umc.cmc.5t5uc3lo3nf7ylch27b9u4m9x", "Aqua Teen Hunger Force": "https://tv.apple.com/us/show/aqua-teen-hunger-force/umc.cmc.67mm5h9tkw608x02tpe1mv3t1", "Archer": "https://tv.apple.com/us/show/archer/umc.cmc.j8nj3nbc4g4vkdl16pxi12k5", "Arrested Development": "https://tv.apple.com/us/show/arrested-development/umc.cmc.2o9q1cdgu5880nfjtystky5pz", "Burn Notice": "https://tv.apple.com/us/show/burn-notice/umc.cmc.2dvjshaz7w865fk56136zsw6u", "Columbo": "https://tv.apple.com/us/show/columbo/umc.cmc.tlqu4d3qgskmhwd0qw5868tw", "Curb Your Enthusiasm": "https://tv.apple.com/us/show/curb-your-enthusiasm/umc.cmc.4koxxcdkbia1pne6zkt72mhva", "FLCL": "https://tv.apple.com/us/show/flcl/umc.cmc.6hyqav8t912b1jw7xqud3xxtv", "Frasier": "https://tv.apple.com/us/show/frasier/umc.cmc.7a9dlsnehalzsqin5uia98qox", "Friends": "https://tv.apple.com/us/show/friends/umc.cmc.4dxfvjbc4rdww1dcp3kbgoaqm", "Futurama": "https://tv.apple.com/us/show/futurama/umc.cmc.l1gxucmkpno29c5bum47oxsp", "Homicide: Life on the Street": "https://tv.apple.com/us/show/homicide-life-on-the-street/umc.cmc.2io163fr9eavcjn3kithphb4q", "Impractical Jokers": "https://tv.apple.com/us/show/impractical-jokers/umc.cmc.2o2lpweq0suk8b43xb0646cb", "It's Always Sunny in Philadelphia": "https://tv.apple.com/us/show/its-always-sunny-in-philadelphia/umc.cmc.ukor9ll2s04re94sh7689z5y", "Jersey Shore": "https://tv.apple.com/us/show/jersey-shore/umc.cmc.1l371lrgeae8scrtiknz79xv9", "Kroll Show": "https://tv.apple.com/us/show/kroll-show/umc.cmc.6wjdipahuh4bbuqn2lfrvkihd", "The League": "https://tv.apple.com/us/show/the-league/umc.cmc.145fot332z5stngwfykfmx9st", "The Mentalist": "https://tv.apple.com/us/show/the-mentalist/umc.cmc.r8e7ox039l08fc5qvy4bud07", "Million Dollar Extreme Presents: World Peace": "https://tv.apple.com/us/show/million-dollar-extreme-presents-world-peace/umc.cmc.6nvi02lbdbn74d60ly4abjicy", "Monk": "https://tv.apple.com/us/show/monk/umc.cmc.3ex33ik94lruzc3atqc4nb66d", "The Office": "https://tv.apple.com/us/show/the-office/umc.cmc.455js879szmdywutf3qjewagm", "Parks and Recreation": "https://tv.apple.com/us/show/parks-and-recreation/umc.cmc.4rhzbt3nmsycvgt4nilhbuyae", "Portlandia": "https://tv.apple.com/us/show/portlandia/umc.cmc.k20h4a8hmspbb1m0z3362sdi", "Psych": "https://tv.apple.com/us/show/psych/umc.cmc.4mrda39021a4w75i3fbehihi5", "Rick and Morty": "https://tv.apple.com/us/show/rick-and-morty/umc.cmc.12dp30hnvyq5fbm9716puu8zc", "Seinfeld": "https://tv.apple.com/us/show/seinfeld/umc.cmc.7wi0fpx37shx0bfxau56ufps", "Animaniacs": "https://tv.apple.com/us/show/animaniacs/umc.cmc.mrdd5gjiqlyll0b9ox5fe128", "Pinky and the Brain": "https://tv.apple.com/us/show/pinky-and-the-brain/umc.cmc.6s37w8j0y778k8ucyw5pw0goq", "The Twilight Zone": "https://tv.apple.com/us/show/the-twilight-zone/umc.cmc.3tg58h9lglzj81tldi0n9167g", "The X-Files": "https://tv.apple.com/us/show/the-x-files/umc.cmc.69xg1matxeoyzkwenk39mlqnc", "Mad Men": "https://tv.apple.com/us/show/mad-men/umc.cmc.260bmp43ucaq656rs0tw6aioj", "Lonesome Dove": "https://tv.apple.com/us/show/lonesome-dove/umc.cmc.184sywzzff0kiefl4smzmeid", "Unconditional": "https://tv.apple.com/us/show/unconditional/umc.cmc.12pym1hetoynay361npi90btj", "The Secret Lives of Animals": "https://tv.apple.com/us/show/the-secret-lives-of-animals/umc.cmc.2o8al5w2z01dnm4f9aw11d2w7", "Timberlake": "https://tv.apple.com/us/show/timberlake/umc.cmc.4v3f5oodan8l5jvjcj6lo8j34", "The Charlie Brown and Snoopy Show": "https://tv.apple.com/us/show/the-charlie-brown-and-snoopy-show/umc.cmc.1kt2wacwwoz0brw6duwve9hje", "This Is America, Charlie Brown": "https://tv.apple.com/us/show/this-is-america-charlie-brown/umc.cmc.3glsixv3225ngtbm57lq72oam"};
+const tvUrl=x=>LINKS[x.t]||"https://tv.apple.com/us/search?term="+encodeURIComponent(x.t.replace(/ \((1995|1963)\)$/,""));
+const tvLink=(x,cls)=>`<a class="${cls||"tv"}" href="${esc(tvUrl(x))}" aria-label="Open ${esc(x.t)} in the TV app">${LINKS[x.t]?"Play":"Find"}</a>`;
+const BYID={};SHOWS.forEach(x=>BYID[x.id]=x);
+
+// state
+let W={},P={},FULL={},ST={order:"run",ol:"outer-limits-1995",kids:false,custom:[],skip:[],off:{}};
+const offOk=o=>{const r={};if(o&&typeof o==="object")for(const k in o){const n=Number(o[k]);if(Number.isFinite(n))r[k]=Math.round(n)}return r};
+const LS="atv-rotation-v1";
+const SEED={"w": {"12-12-12": ["1-1", "1-2"], "1971-the-year-that-music-changed-everything": ["1-1", "1-2", "1-3", "1-4", "1-5"], "24": ["1-1", "1-2", "1-3", "1-4", "1-5"], "acapulco": ["1-1", "1-2", "1-3", "1-4", "1-5"], "amazing-stories": ["1-1", "1-2", "1-3", "1-4", "1-5"], "are-you-afraid-of-the-dark": ["1-1", "1-2", "1-3", "1-4", "1-5"], "awkwafina-the-unlikely-cook": ["1-1", "1-2"], "bad-monkey": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1"], "bad-sisters": ["1-1", "1-2", "1-3", "1-4", "1-5"], "beetlejuice": ["1-1", "1-2", "1-3", "1-4", "1-5"], "before": ["1-1", "1-2", "1-3", "1-4", "1-5"], "black-bird": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6"], "breaking-bad": ["1-1", "1-2", "1-3", "1-4", "1-5"], "calls": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9"], "cape-fear": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "central-park": ["1-1", "1-2", "1-3", "1-4", "1-5"], "chief-of-war": ["1-1", "1-2", "1-3", "1-4", "1-5"], "constellation": ["1-1", "1-2", "1-3", "1-4", "1-5"], "criminal-record": ["1-1", "1-2", "1-3", "1-4", "1-5"], "daria": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dark-matter": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "dear": ["1-1", "1-2", "1-3", "1-4", "1-5"], "defending-jacob": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dickinson": ["1-1", "1-2", "1-3", "1-4", "1-5"], "dinosaurs": ["1-1", "1-2", "1-3", "1-4", "1-5"], "disclaimer": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"], "dope-thief": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "down-cemetery-road": ["1-1", "1-2", "1-3", "1-4", "1-5"], "drops-of-god": ["1-1", "1-2", "1-3", "1-4", "1-5"], "echo-3": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "five-days-at-memorial": ["1-1", "1-2", "1-3", "1-4", "1-5"], "for-all-mankind": ["1-1", "1-2", "1-3", "1-4", "1-5"], "foundation": ["1-1", "1-2", "1-3", "1-4", "1-5"], "game-of-thrones": ["1-1", "1-2", "1-3", "1-4", "1-5"], "hijack": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8"], "home": ["1-1", "1-2", "1-3", "1-4", "1-5"], "home-before-dark": ["1-1", "1-2", "1-3", "1-4", "1-5"], "house": ["1-1", "1-2", "1-3", "1-4", "1-5"], "invader-zim": ["1-1", "1-2", "1-3", "1-4", "1-5"], "invasion": ["1-1", "1-2", "1-3", "1-4", "1-5"], "knife-edge-chasing-michelin-stars": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lessons-in-chemistry": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lisey-s-story": ["1-1", "1-2", "1-3", "1-4", "1-5"], "long-way": ["1-1", "1-2", "1-3", "1-4", "3-1", "3-2", "3-3", "3-4", "4-1", "4-2", "4-3", "4-4", "1-5"], "loot": ["1-1", "1-2", "1-3", "1-4", "1-5"], "losing-alice": ["1-1", "1-2", "1-3", "1-4", "1-5"], "lucky": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"], "manhunt": ["1-1", "1-2", "1-3", "1-4", "1-5"], "margo-s-got-money-troubles": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "masters-of-the-air": ["1-1", "1-2", "1-3", "1-4", "1-5"], "maximum-pleasure-guaranteed": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "messi-meets-america": [], "monarch-legacy-of-monsters": ["1-1", "1-2", "1-3", "1-4", "1-5"], "mr-corman": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "murderbot": ["1-1", "1-2", "1-3", "1-4", "1-5"], "mythic-quest": ["1-1", "1-2", "1-3", "1-4", "1-5"], "nocturne": ["1-1", "1-2"], "omnivore": ["1-1", "1-2", "1-3", "1-4", "1-5"], "onside-major-league-soccer": ["1-1", "1-2"], "oprah-s-book-club": ["1-1", "1-2", "1-3", "1-4"], "oprah-talks-covid-19": ["1-1", "1-2", "1-3"], "outer-limits-1963": ["1-1", "1-2", "1-3", "1-4", "1-5"], "outer-limits-1995": [], "pachinko": ["1-1", "1-2", "1-3", "1-4", "1-5"], "physical": ["1-1", "1-2", "1-3", "1-4", "1-5"], "platonic": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "pluribus": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9"], "prehistoric-planet": ["1-1", "1-2", "1-3", "1-4", "1-5"], "presumed-innocent": ["1-1", "1-2", "1-3", "1-4", "1-5"], "schmigadoon": ["1-1", "1-2", "1-3", "1-4", "1-5"], "see": ["1-1", "1-2", "1-3", "1-4", "1-5"], "servant": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "3-1"], "severance": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "shining-girls": ["1-1", "1-2", "1-3", "1-4", "1-5"], "shrinking": ["1-1", "1-2", "1-3", "1-4", "1-5"], "silo": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "3-1", "3-2", "3-3", "3-4", "3-5", "3-6", "3-7", "3-8", "3-9", "3-10"], "slow-horses": ["1-1", "1-2", "1-3", "1-4", "1-5"], "smoke": ["1-1", "1-2", "1-3", "1-4", "1-5"], "star-city": ["1-1", "1-2", "1-3", "1-4", "1-5"], "stick": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1"], "sugar": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8"], "swagger": ["1-1", "1-2", "1-3", "1-4", "1-5"], "ted-lasso": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10", "2-11", "2-12", "3-1", "3-2", "3-3", "3-4", "3-5"], "tehran": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-afterparty": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"], "the-big-door-prize": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-buccaneers": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-changeling": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-crowded-room": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "the-dynasty-new-england-patriots": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-essex-serpent": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-hunt": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-days-of-ptolemy-grey": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-frontier": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-last-thing-he-told-me": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-long-game-bigger-than-basketball": ["1-1", "1-2"], "the-morning-show": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-mosquito-coast": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-oprah-conversation": ["1-1", "1-2", "1-3"], "the-reluctant-traveler": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-sopranos": ["1-1", "1-2", "1-3", "1-4", "1-5"], "the-studio": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "1-10"], "the-wild-ones": ["1-1", "1-2", "1-3", "1-4", "1-5"], "tiny-world": ["1-1", "1-2", "1-3", "1-4", "1-5"], "trigun": ["1-1", "1-2", "1-3", "1-4", "1-5"], "truth-be-told": ["1-1", "1-2", "1-3", "1-4", "1-5"], "trying": ["1-1", "1-2", "1-3", "1-4", "1-5"], "wecrashed": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"], "where-s-wanda": ["1-1", "1-2", "1-3", "1-4", "1-5"], "widow-s-bay": ["1-1", "1-2", "1-3", "1-4", "1-5"], "women-in-blue": ["1-1", "1-2", "1-3", "1-4", "1-5"], "your-friends-neighbors": ["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8", "1-9", "2-1", "2-2", "2-3", "2-4", "2-5", "2-6", "2-7", "2-8", "2-9", "2-10"]}, "p": {"12-12-12": null, "1971-the-year-that-music-changed-everything": null, "24": null, "acapulco": null, "amazing-stories": null, "are-you-afraid-of-the-dark": null, "awkwafina-the-unlikely-cook": null, "bad-monkey": null, "bad-sisters": null, "beetlejuice": null, "before": null, "black-bird": null, "breaking-bad": null, "calls": null, "cape-fear": null, "central-park": null, "chief-of-war": null, "constellation": null, "criminal-record": null, "daria": null, "dark-matter": null, "dear": null, "defending-jacob": null, "dickinson": null, "dinosaurs": null, "disclaimer": null, "dope-thief": null, "down-cemetery-road": null, "drops-of-god": null, "echo-3": null, "five-days-at-memorial": null, "for-all-mankind": null, "foundation": null, "game-of-thrones": null, "hijack": null, "home": null, "home-before-dark": null, "house": null, "invader-zim": null, "invasion": null, "knife-edge-chasing-michelin-stars": null, "lessons-in-chemistry": null, "lisey-s-story": null, "long-way": null, "loot": null, "losing-alice": null, "lucky": null, "manhunt": null, "margo-s-got-money-troubles": null, "masters-of-the-air": null, "maximum-pleasure-guaranteed": null, "messi-meets-america": null, "monarch-legacy-of-monsters": null, "mr-corman": null, "murderbot": null, "mythic-quest": null, "nocturne": null, "omnivore": null, "onside-major-league-soccer": null, "oprah-s-book-club": null, "oprah-talks-covid-19": null, "outer-limits-1963": null, "outer-limits-1995": null, "pachinko": null, "physical": null, "platonic": null, "pluribus": null, "prehistoric-planet": null, "presumed-innocent": null, "schmigadoon": null, "see": null, "servant": null, "severance": null, "shining-girls": null, "shrinking": null, "silo": null, "slow-horses": null, "smoke": null, "star-city": null, "stick": null, "sugar": null, "swagger": null, "ted-lasso": null, "tehran": null, "the-afterparty": null, "the-big-door-prize": null, "the-buccaneers": null, "the-changeling": null, "the-crowded-room": null, "the-dynasty-new-england-patriots": null, "the-essex-serpent": null, "the-hunt": null, "the-last-days-of-ptolemy-grey": null, "the-last-frontier": null, "the-last-thing-he-told-me": null, "the-long-game-bigger-than-basketball": null, "the-morning-show": null, "the-mosquito-coast": null, "the-oprah-conversation": null, "the-reluctant-traveler": null, "the-sopranos": null, "the-studio": null, "the-wild-ones": null, "tiny-world": null, "trigun": null, "truth-be-told": null, "trying": null, "wecrashed": null, "where-s-wanda": null, "widow-s-bay": null, "women-in-blue": null, "your-friends-neighbors": null}, "f": {"amazing-stories": true, "black-bird": true, "dark-matter": true, "disclaimer": true, "dope-thief": true, "echo-3": true, "hijack": true, "lucky": true, "margo-s-got-money-troubles": true, "maximum-pleasure-guaranteed": true, "platonic": true, "severance": true, "silo": true, "sugar": true, "the-afterparty": true, "the-crowded-room": true, "the-studio": true, "wecrashed": true, "your-friends-neighbors": true}, "st": {"order": "run", "ol": "outer-limits-1963", "kids": false, "custom": [], "skip": [], "off": {"12-12-12": -2, "awkwafina-the-unlikely-cook": -2, "bad-monkey": 7, "messi-meets-america": -4, "nocturne": -2, "onside-major-league-soccer": -2, "oprah-talks-covid-19": -1, "servant": 16, "stick": 7, "ted-lasso": 23, "the-long-game-bigger-than-basketball": -2, "the-oprah-conversation": -1}}};
+try{if(!localStorage.getItem(LS))localStorage.setItem(LS,JSON.stringify(SEED))}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o){for(const k in o.w)W[k]=new Set(o.w[k]);P=o.p||{};FULL=o.f||{};ST=Object.assign(ST,o.st||{})}}catch(e){}
+function addCustoms(){ (ST.custom||[]).forEach(c=>{if(!BYID[c.id]&&Array.isArray(c.s)){const x=build(String(c.t),"other","9999-01-01",c.s.map(n=>Math.max(0,Math.min(400,n|0))),null,c.id,true);SHOWS.push(x);BYID[x.id]=x}}) }
+addCustoms();
+const released=ep=>!ep.out||ep.out<=TODAY;
+const dflt=(x,ep)=>ep.abs<=x.def||x.pre.has(ep.k);
+const isW=(x,ep)=>W[x.id]?W[x.id].has(ep.k):dflt(x,ep);
+const skip=()=>new Set(ST.skip||[]);
+function included(x){
+  if(HIDE.has(x.id))return false;
+  if(x.g==="kids"&&!ST.kids)return false;
+  if(x.id.startsWith("outer-limits-")&&x.id!==ST.ol)return false;
+  return !skip().has(x.id);
+}
+function mat(x){if(!W[x.id])W[x.id]=new Set(x.eps.filter(ep=>dflt(x,ep)).map(ep=>ep.k))}
+function setEp(x,ep,v){mat(x);v?W[x.id].add(ep.k):W[x.id].delete(ep.k);dirty(x.id)}
+function progress(x){const r=x.eps.filter(released);return {done:r.filter(ep=>isW(x,ep)).length,tot:r.length}}
+
+// rounds
+function rounds(){
+  const list=SHOWS.filter(included).sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.t.localeCompare(b.t));
+  const m=new Map();
+  for(const x of list)for(const ep of x.eps){if(!released(ep))continue;
+    const key=ST.order==="run"?Math.max(0,ep.abs-((ST.off||{})[x.id]|0)):ep.s*1000+ep.e;
+    if(!m.has(key))m.set(key,[]);m.get(key).push([x,ep])}
+  return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items],i)=>({n:i+1,key,items,label:ST.order==="run"?(key?"Round "+key:"Earlier episodes"):"Season "+Math.floor(key/1000)+", episode "+(key%1000)}));
+}
+let R=[],CUR=null,NEXT=null,open=new Set(),showAll=new Set();
+function compute(){
+  R=rounds();CUR=null;NEXT=null;
+  for(const r of R){const it=r.items.find(([x,ep])=>!isW(x,ep));if(it){CUR=r;NEXT=it;break}}
+}
+const epLabel=ep=>"S"+ep.s+" E"+ep.e;
+const $=i=>document.getElementById(i);
+
+function hero(){
+  let left=0,shows=0;
+  for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;if(p.tot-p.done>0)shows++}
+  $("stLeft").textContent=left.toLocaleString();$("stShows").textContent=shows;
+  if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(x.g==="other"?" · In your library":"");
+    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false}
+  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true}
+}
+function q(){return $("q").value.trim().toLowerCase()}
+function grp(){return $("grp").value}
+function match(x){const s=q(),g=grp();return (!s||x.t.toLowerCase().includes(s))&&(!g||x.g===g)}
+
+function renderRot(){
+  const filt=!!(q()||grp());let h="";
+  if(CUR&&!open.size)open.add(CUR.n);
+  const rs=filt?R.filter(r=>r.items.some(([x])=>match(x))):R;
+  const firstIdx=CUR?Math.max(0,rs.findIndex(r=>r.n>=CUR.n)):rs.length;
+  const earlier=rs.slice(0,firstIdx),later=rs.slice(firstIdx);
+  if(earlier.length&&!showAll.has("earlier"))h+=`<button class="more" data-more="earlier">Show the ${earlier.length} finished rounds before this</button>`;
+  const vis=(showAll.has("earlier")?earlier:[]).concat(showAll.has("later")?later:later.slice(0,8));
+  for(const r of vis){
+    const items=filt?r.items.filter(([x])=>match(x)):r.items;
+    const left=items.filter(([x,ep])=>!isW(x,ep)).length;
+    const isCur=CUR&&r.n===CUR.n,isO=open.has(r.n);
+    h+=`<details class="round" data-r="${r.n}"${isO?" open":""}><summary><h3>${esc(r.label)}</h3>${isCur?'<span class="pill now">Now</span>':""}<span class="pill${left?"":" done"}">${left?left+" left of "+items.length:"Done"}</span></summary>`;
+    if(isO){
+      h+=`<div class="rbar"><span class="note">${items.length} shows this round</span>${left?`<button data-round="${r.n}">Mark this round watched</button>`:""}</div><ul class="eps">`;
+      for(const[x,ep]of items){const w=isW(x,ep),nx=NEXT&&NEXT[0]===x&&NEXT[1]===ep;
+        h+=`<li${nx?' class="nx"':""}><label class="ep${w?" w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""}><span class="t">${esc(x.t)}${x.g==="other"?'<span class="tag">Library</span>':""}</span><span class="c">${epLabel(ep)}</span></label>${w?"":tvLink(x)}</li>`}
+      h+="</ul>";
+    }
+    h+="</details>";
+  }
+  if(later.length>8&&!showAll.has("later"))h+=`<button class="more" data-more="later">Show ${later.length-8} more rounds</button>`;
+  if(!vis.length)h+=`<p class="note">No episodes match.</p>`;
+  $("vRot").innerHTML=h;
+}
+let openShows=new Set();
+function showCard(x){
+  const p=progress(x),inc=included(x),full=p.tot&&p.done===p.tot;
+  const pct=p.tot?Math.round(p.done/p.tot*100):0;
+  const soon=x.eps.filter(ep=>!released(ep));
+  let meta=`${G[x.g]} · ${x.s.length} season${x.s.length>1?"s":""} · ${p.done} of ${p.tot} watched`;
+  if(soon.length)meta+=` · next episode out ${fmtDate(soon[0].out)}`;
+  if(x.g==="other")meta+=" · In your library";
+  let h=`<details class="sh" data-sh="${esc(x.id)}"${openShows.has(x.id)?" open":""}><summary><span class="nm">${esc(x.t)}</span><span class="pill${full?" done":""}">${!inc?"Not watching":full?"Finished":pct+"%"}</span><span class="meta">${esc(meta)}</span><span class="bar"><i style="width:${pct}%"></i></span></summary>`;
+  if(openShows.has(x.id)){
+    h+=`<div class="body"><div class="acts">`+tvLink(x);
+    if(FULL[x.id])h+=`<button data-undo="${esc(x.id)}">Undo watched whole series</button>`;
+    else if(!full)h+=`<button class="full" data-full="${esc(x.id)}">Watched the whole series</button>`;
+    if(x.g!=="kids"&&!x.id.startsWith("outer-limits-"))h+=`<button data-skip="${esc(x.id)}">${skip().has(x.id)?"Put back in rotation":"Not watching this"}</button>`;
+    if(x.custom)h+=`<button data-del="${esc(x.id)}">Remove this show</button>`;
+    h+=`</div>`;
+    x.s.forEach((n,si)=>{if(!n)return;const eps=x.eps.filter(ep=>ep.s===si+1);const rel=eps.filter(released);const allw=rel.length&&rel.every(ep=>isW(x,ep));
+      h+=`<div class="season"><div class="sh2"><span>Season ${si+1} · ${n} episodes</span>${rel.length?`<button data-season="${esc(x.id)}" data-sn="${si+1}" data-v="${allw?0:1}">${allw?"Untick season":"Tick season"}</button>`:""}</div><div class="grid">`;
+      for(const ep of eps){const w=isW(x,ep),r=released(ep);
+        h+=r?`<label class="${w?"w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""} aria-label="${esc(x.t)} season ${ep.s} episode ${ep.e}">${ep.e}</label>`:`<label class="soon" title="Out ${fmtDate(ep.out)}">${ep.e}<small>${fmtDate(ep.out)}</small></label>`}
+      h+=`</div></div>`});
+    h+=`</div>`;
+  }
+  return h+"</details>";
+}
+function renderShows(){
+  const list=SHOWS.filter(x=>(x.g!=="kids"||ST.kids)&&(!x.id.startsWith("outer-limits-")||x.id===ST.ol)&&match(x)).sort((a,b)=>a.t.replace(/^The /,"").localeCompare(b.t.replace(/^The /,"")));
+  const going=[],done=[],off=[];
+  for(const x of list){const p=progress(x);if(!included(x))off.push(x);else if(p.tot&&p.done===p.tot)done.push(x);else going.push(x)}
+  let h="";
+  if(going.length)h+=`<h2>In rotation (${going.length})</h2>`+going.map(showCard).join("");
+  if(done.length)h+=`<h2>Finished (${done.length})</h2><p class="note">Includes the short series with four episodes or fewer.</p>`+done.map(showCard).join("");
+  if(off.length)h+=`<h2>Not watching (${off.length})</h2>`+off.map(showCard).join("");
+  if(!list.length)h=`<p class="note">No shows match.</p>`;
+  $("vShows").innerHTML=h;
+}
+let tab="rot";
+let HIDE=new Set();
+function placeNew(){if(ST.order!=="run")return;if(db&&!serverReady)return;const off=ST.off||{};const miss=[...NEWIDS].filter(id=>BYID[id]&&!(id in off)&&!W[id]);if(!miss.length)return;
+  HIDE=new Set(miss);compute();const key=CUR?CUR.key:1;HIDE=new Set();ST.off=Object.assign({},off);for(const id of miss)ST.off[id]=1-key;saveST()}
+let lastCur=null;function render(){placeNew();compute();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
+
+// saving
+let db=null,serverReady=false;const D=new Set();const timers={};const chain={};let stDirty=false;
+let lt;function local(){clearTimeout(lt);lt=setTimeout(localNow,250)}
+function localNow(){try{const w={};for(const k in W)w[k]=[...W[k]];localStorage.setItem(LS,JSON.stringify({w,p:P,f:FULL,st:ST}))}catch(e){}}
+function dirty(id){D.add(id);local();queue(id)}
+function queue(id){if(!db||!serverReady)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>write(id),500)}
+function write(id){
+  const body={id,eps:W[id]?[...W[id]]:[],prev:P[id]===undefined?null:P[id],full:!!FULL[id]};
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc("watched/"+id).set(body)).then(()=>{D.delete(id);saved()}).catch(()=>status("Couldn't save the last change to your account. It's kept on this device."));
+}
+function saveST(){stDirty=true;local();if(db&&serverReady){clearTimeout(timers._st);timers._st=setTimeout(()=>{chain._st=(chain._st||Promise.resolve()).then(()=>db.doc("prefs/main").set({order:ST.order,ol:ST.ol,kids:!!ST.kids,custom:ST.custom||[],skip:ST.skip||[],off:ST.off||{}})).then(()=>{stDirty=false;saved()}).catch(()=>status("Couldn't save settings to your account. They're kept on this device."))},400)}}
+function status(t){$("save").textContent=t}
+function saved(){if(!D.size&&!stDirty)status("Saved to your Claude account, so your ticks follow you to any device.")}
+
+const cu=self.claude?.use?.("db");if(!cu)setTimeout(()=>status("Ticks save in Safari on this iPad."),0);if(cu)cu.then(d=>{
+  if(!d){status("Saving on this device only.");return}
+  db=d;let got=0;
+  const to=setTimeout(()=>{if(!serverReady)status("Can't reach your account right now. Ticks are saved on this device for now.")},10000);
+  const go=()=>{if(got!==3)return;if(!serverReady){serverReady=true;clearTimeout(to);for(const id of D)queue(id);if(stDirty)saveST();saved()}};
+  db.collection("watched").onSnapshot(snap=>{
+    for(const doc of snap.docs){const v=doc.data();const id=v&&v.id;if(!id||D.has(id))continue;W[id]=new Set(Array.isArray(v.eps)?v.eps.map(String):[]);P[id]=v.prev===undefined?null:v.prev;if(v.full)FULL[id]=true;else delete FULL[id]}
+    local();if(!snap.metadata||!snap.metadata.fromCache){got|=1;go()}render();
+  },()=>status("Can't reach your account right now. Ticks are saved on this device for now."));
+  db.doc("prefs/main").onSnapshot(s=>{
+    if(s.exists&&!stDirty){const v=s.data();ST=Object.assign({},ST,{order:v.order==="season"?"season":"run",ol:v.ol==="outer-limits-1963"?"outer-limits-1963":"outer-limits-1995",kids:!!v.kids,custom:Array.isArray(v.custom)?v.custom:[],skip:Array.isArray(v.skip)?v.skip.map(String):[],off:offOk(v.off)});addCustoms();syncSet();local()}
+    if(!s.metadata||!s.metadata.fromCache){got|=2;go()}render();
+  },()=>{});
+}).catch(()=>status("Saving on this device only."));
+if(!self.claude)status("Saving on this device only.");
+
+// events
+function syncSet(){$("order").value=ST.order;$("ol").value=ST.ol;$("kids").checked=!!ST.kids;
+  const g=$("grp"),cur=g.value;g.innerHTML='<option value="">All groups</option>'+Object.entries(G).filter(([k])=>k!=="kids"||ST.kids).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");g.value=cur;}
+syncSet();
+function setTab(t){tab=t;for(const[b,v]of[["tRot","rot"],["tShows","shows"],["tSet","set"]])$(b).setAttribute("aria-pressed",String(t===v));
+  $("vRot").classList.toggle("hide",t!=="rot");$("vShows").classList.toggle("hide",t!=="shows");$("vSet").classList.toggle("hide",t!=="set");$("tools").classList.toggle("hide",t==="set");render()}
+$("tRot").onclick=()=>setTab("rot");$("tShows").onclick=()=>setTab("shows");$("tSet").onclick=()=>setTab("set");
+let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,150)});$("grp").onchange=render;
+$("nxGo").onclick=()=>{if(!NEXT)return;setEp(NEXT[0],NEXT[1],true);render()};
+$("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
+$("order").onchange=e=>{ST.order=e.target.value==="season"?"season":"run";open.clear();showAll.clear();saveST();render()};
+function lineUp(){const nk=[];const nx={};for(const x of SHOWS){if(!included(x))continue;const r=x.eps.filter(released);const ep=r.find(e=>!isW(x,e));if(!ep)continue;const k=ep.abs-((ST.off||{})[x.id]|0);nx[x.id]=[ep.abs,k];nk.push(k)}
+  if(!nk.length)return 0;nk.sort((a,b)=>a-b);const R0=Math.max(1,nk[Math.floor(nk.length/4)]);const off=Object.assign({},ST.off);let n=0;
+  for(const id in nx){const[a,k]=nx[id];if(k<R0||k>R0+1){off[id]=a-R0;n++}}ST.off=off;return n}
+$("lineUp").onclick=()=>{if(ST.order!=="run"){ST.order="run";$("order").value="run"}const n=lineUp();open.clear();showAll.clear();saveST();render();$("lineNote").textContent=n?n+" shows were moved so their next episode is in the current round.":"Every show is already in step."};
+$("ol").onchange=e=>{ST.ol=e.target.value;saveST();render()};
+$("kids").onchange=e=>{ST.kids=e.target.checked;syncSet();saveST();render()};
+$("addGo").onclick=()=>{const t=$("addT").value.trim(),s=$("addS").value.split(/[^0-9]+/).filter(Boolean).map(Number).filter(n=>n>0&&n<=400);
+  if(!t||!s.length){$("addNote").textContent="Add a name and at least one season's episode count.";return}
+  const id="custom-"+slug(t)+"-"+Date.now().toString(36);ST.custom=(ST.custom||[]).concat([{id,t,s}]);if(CUR&&ST.order==="run")ST.off=Object.assign({},ST.off,{[id]:-(CUR.key-1)});addCustoms();saveST();
+  $("addT").value="";$("addS").value="";$("addNote").textContent=t+" is in the rotation now.";render()};
+document.addEventListener("change",e=>{const c=e.target;if(c.matches("input[data-s]")){const x=BYID[c.dataset.s];const ep=x&&x.eps.find(p=>p.k===c.dataset.k);if(ep){setEp(x,ep,c.checked);render()}}});
+document.addEventListener("toggle",e=>{const el=e.target;if(el.matches?.(".round")){const n=+el.dataset.r;if(el.open===open.has(n))return;el.open?open.add(n):open.delete(n);renderRot()}
+  else if(el.matches?.(".sh")){const id=el.dataset.sh;if(el.open===openShows.has(id))return;el.open?openShows.add(id):openShows.delete(id);renderShows()}},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.more){showAll.add(b.dataset.more);renderRot();return}
+  if(b.dataset.round){const r=R.find(r=>r.n===+b.dataset.round);if(r){const items=(q()||grp())?r.items.filter(([x])=>match(x)):r.items;for(const[x,ep]of items)if(!isW(x,ep))setEp(x,ep,true);render()}return}
+  if(b.dataset.full){const x=BYID[b.dataset.full];P[x.id]=W[x.id]?[...W[x.id]]:null;FULL[x.id]=true;W[x.id]=new Set(x.eps.filter(released).map(ep=>ep.k));dirty(x.id);render();return}
+  if(b.dataset.undo){const x=BYID[b.dataset.undo];const p=P[x.id];if(p)W[x.id]=new Set(p);else delete W[x.id];if(!W[x.id])mat(x);delete FULL[x.id];P[x.id]=null;dirty(x.id);render();return}
+  if(b.dataset.skip){const id=b.dataset.skip,s=skip();s.has(id)?s.delete(id):s.add(id);ST.skip=[...s];saveST();render();return}
+  if(b.dataset.del){const id=b.dataset.del;ST.custom=(ST.custom||[]).filter(c=>c.id!==id);SHOWS=SHOWS.filter(x=>x.id!==id);delete BYID[id];openShows.delete(id);saveST();render();return}
+  if(b.dataset.season){const x=BYID[b.dataset.season],sn=+b.dataset.sn,v=b.dataset.v==="1";for(const ep of x.eps)if(ep.s===sn&&released(ep))setEp(x,ep,v);if(!v){delete FULL[x.id]}render();return}
+});
+addEventListener("claude:export",e=>e.detail.setRows("#vShows",SHOWS.filter(included).map(x=>{const p=progress(x);return {Show:x.t,Group:G[x.g],Seasons:x.s.join(", "),Watched:p.done+" of "+p.tot}})));
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
+{% endraw %}
