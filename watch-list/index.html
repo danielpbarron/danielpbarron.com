@@ -108,6 +108,11 @@ a.tv{flex:none;display:inline-flex;align-items:center;justify-content:center;min
 button.nhb{flex:none;margin-right:10px;min-height:44px;padding:0 10px;font-size:13px;font-weight:600;color:var(--mute)}
 .grid label.nh{opacity:.5;text-decoration:line-through}
 ul.nhl{list-style:none;padding:0;margin:0}ul.nhl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+#road{position:relative;z-index:1;margin-top:16px;background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px}
+.roadh{display:flex;align-items:center;justify-content:space-between;gap:10px}.roadh h2{margin:0;font-size:20px}
+#road .ghost{color:var(--ink);border-color:var(--line);background:transparent}
+ol.roadl{list-style:none;margin:8px 0 0;padding:0}ol.roadl li{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}ol.roadl li:last-child{border-bottom:0}ol.roadl .n{width:1.8em;color:var(--mute);font-size:14px}ol.roadl .t{flex:1;font-weight:600}ol.roadl .c{color:var(--mute);font-size:14px;white-space:nowrap}ol.roadl a.tv{margin:0}
+@media(max-width:560px){ul.eps li{flex-wrap:wrap;padding-bottom:6px}ul.eps li label.ep{flex-basis:100%}ul.eps li a.tv{margin-left:48px}.screen .row button,.screen a.play{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -125,6 +130,7 @@ ul.nhl{list-style:none;padding:0;margin:0}ul.nhl li{display:flex;align-items:cen
         <button class="go" id="nxGo">Mark watched</button>
         <button class="ghost" id="nxNo" hidden>Don't have</button>
         <button class="ghost" id="nxOpen">Show this round</button>
+        <button class="ghost" id="nxRoad" hidden>Road trip</button>
       </div>
       <p class="tvnote" id="nxNote" hidden>Opens the show in the TV app on this iPad or iPhone. Tap Play there, and it starts the episode after the last one you watched.</p>
     </div>
@@ -133,6 +139,7 @@ ul.nhl{list-style:none;padding:0;margin:0}ul.nhl li{display:flex;align-items:cen
       <div><b id="stShows">–</b><span>shows in rotation</span></div>
       <div><b id="stRound">–</b><span id="stRoundL">current round</span></div>
     </div>
+    <div id="road" hidden></div>
     <div id="save">Loading your ticks…</div>
   </div>
 </header>
@@ -530,8 +537,8 @@ function hero(){
   for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;if(p.tot-p.done>0)shows++}
   $("stLeft").textContent=left.toLocaleString();$("stShows").textContent=shows;
   if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(x.g==="other"?" · In your library":"");
-    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false;$("nxNo").hidden=false}
-  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true}
+    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false;$("nxNo").hidden=false;$("nxRoad").hidden=false}
+  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true;$("nxRoad").hidden=true}
 }
 function q(){return $("q").value.trim().toLowerCase()}
 function grp(){return $("grp").value}
@@ -605,7 +612,7 @@ function placeNew(){if(ST.order!=="run")return;if(db&&!serverReady)return;const 
   HIDE=new Set(miss);compute();const key=CUR?CUR.key:1;HIDE=new Set();ST.off=Object.assign({},off);for(const id of miss)ST.off[id]=1-key;saveST()}
 function renderNh(){const el=$("nhSet");if(!el)return;const rows=[];for(const id in (ST.nh||{})){const x=BYID[id];if(!x)continue;for(const k of ST.nh[id]){const ep=x.eps.find(e=>e.k===k);if(ep)rows.push(`<li><span>${esc(x.t)} · ${epLabel(ep)}</span><button data-nh="${esc(id)}" data-k="${k}" data-v="0">I have it</button></li>`)}}
   el.innerHTML=`<h3 style="margin:18px 0 6px">Episodes you don't have</h3>`+(rows.length?`<ul class="nhl">${rows.join("")}</ul>`:`<p class="note">None yet. Tap "Don't have" on an episode and the show moves to its next one.</p>`)}
-let lastCur=null;function render(){placeNew();compute();renderNh();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
+let lastCur=null;function render(){placeNew();compute();renderNh();renderRoad();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
 
 // saving
 let db=null,serverReady=false;const D=new Set();const timers={};const chain={};let stDirty=false;
@@ -645,6 +652,11 @@ function setTab(t){tab=t;for(const[b,v]of[["tRot","rot"],["tShows","shows"],["tS
   $("vRot").classList.toggle("hide",t!=="rot");$("vShows").classList.toggle("hide",t!=="shows");$("vSet").classList.toggle("hide",t!=="set");$("tools").classList.toggle("hide",t==="set");render()}
 $("tRot").onclick=()=>setTab("rot");$("tShows").onclick=()=>setTab("shows");$("tSet").onclick=()=>setTab("set");
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,150)});$("grp").onchange=render;
+function renderRoad(){const el=$("road");if(el.hidden)return;const out=[];
+  for(const r of R){if(CUR&&r.n<CUR.n)continue;for(const[x,ep]of r.items){if(isW(x,ep))continue;out.push([x,ep]);if(out.length>=24)break}if(out.length>=24)break}
+  el.innerHTML=`<div class="roadh"><h2>Road trip: your next ${out.length}</h2><button class="ghost" id="roadX">Close</button></div><p class="note">Download these in the TV app before you leave. They're in rotation order.</p><ol class="roadl">`+out.map(([x,ep],i)=>`<li><span class="n">${i+1}</span><span class="t">${esc(x.t)}</span><span class="c">${epLabel(ep)}</span>${tvLink(x)}</li>`).join("")+`</ol>`;
+  $("roadX").onclick=()=>{el.hidden=true}}
+$("nxRoad").onclick=()=>{const el=$("road");el.hidden=!el.hidden;renderRoad();if(!el.hidden)el.scrollIntoView({block:"start"})};
 $("nxNo").onclick=()=>{if(!NEXT)return;setNh(NEXT[0],NEXT[1],true);render()};
 $("nxGo").onclick=()=>{if(!NEXT)return;setEp(NEXT[0],NEXT[1],true);render()};
 $("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
