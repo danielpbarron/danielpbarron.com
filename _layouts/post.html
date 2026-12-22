@@ -7,6 +7,11 @@ layout: default
     <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}</p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.writer %}<p class="byline">Written by {{ page.writer }} · Edited by {{ page.editor }}</p>{% endif %}
+    <button class="copy-link" type="button" data-url="{{ page.url | absolute_url }}" hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      <span class="copy-link-label">Copy link</span>
+    </button>
+    <span class="copy-link-status" role="status"></span>
   </header>
   <div class="prose">{{ content }}</div>
   {% if page.writer %}<aside class="how-written">
@@ -18,5 +23,6 @@ layout: default
   </nav>{% endif %}
   {% if site.comments_api and page.comments != false %}{% include comments.html %}{% endif %}
 </article>
+<script src="{{ '/assets/js/copy-link.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/text-link.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/footnotes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
