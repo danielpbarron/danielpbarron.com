@@ -39,6 +39,13 @@ for (const [col, type] of [["kind", "TEXT NOT NULL DEFAULT 'comment'"], ["source
   if (!db.prepare("SELECT 1 FROM pragma_table_info('comments') WHERE name = ?").get(col)) db.exec(`ALTER TABLE comments ADD COLUMN ${col} ${type}`);
 }
 db.exec("CREATE INDEX IF NOT EXISTS comments_source ON comments(post, source_url)");
+// Watch list progress (danielpbarron.com/watch-list/), one record, kept apart from comments.
+db.exec(`CREATE TABLE IF NOT EXISTS watch_state (
+  id TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  rev INTEGER NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+)`);
 const q = {
   list: db.prepare("SELECT id, kind, name, website, body, source_url, source_title, created_at FROM comments WHERE post = ? AND status = 'published' ORDER BY created_at, id"),
   insert: db.prepare("INSERT INTO comments (post, name, website, body, status, ip_hash) VALUES (?, ?, ?, ?, ?, ?)"),
@@ -51,6 +58,8 @@ const q = {
   all: db.prepare("SELECT * FROM comments ORDER BY (status = 'pending') DESC, created_at DESC, id DESC LIMIT 500"),
   setStatus: db.prepare("UPDATE comments SET status = ? WHERE id = ?"),
   del: db.prepare("DELETE FROM comments WHERE id = ?"),
+  watchGet: db.prepare("SELECT data, rev, updated_at FROM watch_state WHERE id = 'main'"),
+  watchPut: db.prepare("INSERT INTO watch_state (id, data, rev) VALUES ('main', ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, rev = excluded.rev, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')"),
 };
 
 const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -345,6 +354,32 @@ async function trackback(req, res, url) {
   return r.ok ? reply(0) : reply(1, r.error);
 }
 
+// The page sends a key it derives from the watch list password; only its hash is here.
+const WATCH_KEY_SHA256 = process.env.WATCH_KEY_SHA256 || "9a1305630350158df01ba9e0a789a3ca9cb7c2af7755e7a40ce2087ce52b9df8";
+const watchFails = new Map();
+async function watch(req, res, cors, action) {
+  if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
+  if (req.method !== "POST") return send(res, 405, { error: "Use POST." }, cors);
+  const origin = req.headers.origin;
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) return send(res, 403, { error: "Only the watch list page can use this." }, cors);
+  const ip = hashIp(ipOf(req)), now = Date.now();
+  const f0 = (watchFails.get(ip) || []).filter(t => now - t < RATE_WINDOW_MS);
+  if (f0.length >= 20) return send(res, 429, { error: "Too many tries. Wait a few minutes." }, cors);
+  let f;
+  try { f = JSON.parse(await readBody(req, 2_000_000)); } catch { return send(res, 400, { error: "Bad request." }, cors); }
+  const key = typeof f?.key === "string" ? f.key : "";
+  const h = crypto.createHash("sha256").update(key).digest("hex");
+  if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(WATCH_KEY_SHA256))) { f0.push(now); watchFails.set(ip, f0); return send(res, 401, { error: "Wrong key." }, cors); }
+  const cur = q.watchGet.get();
+  const out = r => ({ data: r ? JSON.parse(r.data) : null, rev: r ? r.rev : 0, updated_at: r ? r.updated_at : null });
+  if (action === "get") return send(res, 200, out(cur), { ...cors, "Cache-Control": "no-store" });
+  if (!f.data || typeof f.data !== "object") return send(res, 400, { error: "No data." }, cors);
+  const base = Number(f.rev) || 0, have = cur ? cur.rev : 0;
+  if (base !== have) return send(res, 409, out(cur), cors);   // someone saved in between: merge and retry
+  q.watchPut.run(JSON.stringify(f.data), have + 1);
+  return send(res, 200, { ok: true, rev: have + 1 }, cors);
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
@@ -358,6 +393,8 @@ const server = http.createServer(async (req, res) => {
       }
       if (req.method === "POST") return await createComment(req, res, cors);
     }
+    if (url.pathname === "/api/watch/get") return await watch(req, res, cors, "get");
+    if (url.pathname === "/api/watch/save") return await watch(req, res, cors, "save");
     if (url.pathname === "/admin") return await admin(req, res);
     if (url.pathname === "/moderate") return await moderate(req, res, url);
     if (url.pathname === "/webmention" && req.method === "POST") return await webmention(req, res);
