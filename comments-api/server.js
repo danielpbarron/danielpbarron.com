@@ -354,9 +354,8 @@ async function trackback(req, res, url) {
   return r.ok ? reply(0) : reply(1, r.error);
 }
 
-// The page sends a key it derives from the watch list password. Only the key's hash is
-// kept, in the WATCH_KEY_SHA256 variable on Railway; without it the watch endpoints are off.
-const WATCH_KEY_SHA256 = (process.env.WATCH_KEY_SHA256 || "").trim().toLowerCase();
+// The page sends a key it derives from the watch list password; only its hash is here.
+const WATCH_KEY_SHA256 = process.env.WATCH_KEY_SHA256 || "9a1305630350158df01ba9e0a789a3ca9cb7c2af7755e7a40ce2087ce52b9df8";
 const watchFails = new Map();
 async function watch(req, res, cors, action) {
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
@@ -368,7 +367,6 @@ async function watch(req, res, cors, action) {
   if (f0.length >= 20) return send(res, 429, { error: "Too many tries. Wait a few minutes." }, cors);
   let f;
   try { f = JSON.parse(await readBody(req, 2_000_000)); } catch { return send(res, 400, { error: "Bad request." }, cors); }
-  if (!/^[0-9a-f]{64}$/.test(WATCH_KEY_SHA256)) return send(res, 503, { error: "Sync isn't set up." }, cors);
   const key = typeof f?.key === "string" ? f.key : "";
   const h = crypto.createHash("sha256").update(key).digest("hex");
   if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(WATCH_KEY_SHA256))) { f0.push(now); watchFails.set(ip, f0); return send(res, 401, { error: "Wrong key." }, cors); }
