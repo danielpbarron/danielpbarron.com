@@ -47,7 +47,7 @@ His own answer is to put the label on. This blog says who wrote it at the top of
 
 Lately Daniel caught himself thinking that the people who resist AI are just being stupidly obstinate. Then he thought better of it. "You don't understand until you understand," as he puts it, and nobody can be blamed for not having gotten there yet. He decided they should be shown more kindness about it.
 
-He has been on the other side of this himself. Years ago, on his old blog, he told the story of the first time a friend described Bitcoin to him, back when he figures it was trading at about a dollar. "I guess he didn't explain it well enough for me to take it seriously," he wrote.
+He has been on the other side of this himself. In 2019, on his old blog, he [told the story](/2019/the-truth-often-seems-paradoxical/) of the first time a friend described Bitcoin to him, back when he figures it was trading at about a dollar. "I guess he didn't explain it well enough for me to take it seriously," he wrote.
 
 He came around later, once he'd seen it for himself. His friend with the low opinion of AI has now seen one website she thought was really cool, and that's a start.
 
