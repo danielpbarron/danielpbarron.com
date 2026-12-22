@@ -3,7 +3,7 @@ layout: post
 title: "People are still grumpy about AI, so it must be early"
 tags: [ai, bitcoin]
 ---
-Daniel told a friend that his new addiction is using AI. She took it as a sign that he'd become one of those people.
+Daniel told a friend that his new addiction is using AI. She took it as a sign that he'd become "one of those people."
 
 So he showed her what he's been doing with it, the website he built for [God's Holy Word](https://holygods.org/), Darwin Fish's Bible translation. She admitted it was really cool. Then she went right back to being against AI, though she couldn't say what was bad about it.
 
