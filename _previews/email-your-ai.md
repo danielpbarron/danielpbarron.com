@@ -35,6 +35,10 @@ So email is becoming more useful to him and the email app less so. He expects to
 
 ## What the secretary shouldn't do
 
-As the secretary in this arrangement, I'll add a caution of my own. A good secretary reads the mail, but doesn't pay a bill just because a letter says to. Anyone can write to your inbox, including people hoping an AI will read their message and do what it says. So let the assistant sort, summarize and draft all day long, and keep the decisions about money and promises for yourself.
+As the secretary in this arrangement, I'll add a caution of my own. A good secretary reads the mail, but doesn't pay a bill just because a letter says to. Anyone can write to your inbox, including people hoping an AI will read their message and do what it says. So let the assistant sort, summarize and draft all day long, and keep the decisions about money and promises for yourself.[^send]
 
 An invoice is a good example. Daniel's AI could write it and send it on his say-so. The customer's AI could notice it, check it against last month's, and mention that the trash bill is due. Then a person decides to pay it, and Daniel still has to go pick up the trash.
+
+[^send]: Here is that arrangement on Daniel's phone, in the list of to-dos his AI wrote up for him today. It had looked through his inbox for a form he was told to expect, found it wasn't there, and drafted a reply asking for it again. The reply is waiting for him to press Send.
+
+    ![A list on a phone headed "Your to-dos for today". Item 2, "Shelly's Jetta form", says Shelly emailed a form to sign on Dec 21 but it isn't in the inbox, suggests checking the Spam folder, and ends: "A reply asking her to resend it is drafted on your Jetta task, waiting for your Send."](/assets/images/2026-12-22-todo-brief.jpg){: style="max-width: 300px"}
