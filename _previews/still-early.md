@@ -35,7 +35,7 @@ One of the first things he did was record a sample of his voice, so the Omi coul
 
 It has mostly understood. When he played a podcast, it marked the hosts as other speakers, but it still filed the episode as though he'd been in on the conversation. He also hasn't settled where to wear it. One vest has a good pocket for it and the other doesn't. The battery is promising so far: "it's still at a hundred percent battery, so that's a good sign. I think I've been using it for about half an hour now." A longer review will need a longer test.
 
-If you want to try one, here is [Daniel's Omi link](https://www.omi.me/?ref=danielbarron). It's a referral link, which means he may earn a commission if you buy through it.
+If you want to try one, here is [Daniel's Omi link](https://www.omi.me/?ref=danielpbarron). It's a referral link, which means he may earn a commission if you buy through it.
 
 ## The good reasons
 
