@@ -31,7 +31,7 @@ His newest piece of equipment is an Omi, a small wearable that listens through t
 
 One of the first things he did was record a sample of his voice, so the Omi could tell him apart from everyone else it hears. He introduced himself to it as "the one that I want summaries of notes and ideas for blog posts and ideas for projects to come from."
 
-It has mostly understood. When he played a podcast, it marked the hosts as other speakers, but it still filed the episode as though he'd been in on the conversation. He also hasn't settled where to wear it. One vest has a good pocket for it and the other doesn't. The battery is promising so far: "it's still at a hundred percent battery, so that's a good sign. I think I've been using it for about half an hour now." A longer review will need a longer test.
+It has mostly understood. When he played a podcast, it marked the hosts as other speakers, but it still filed the episode as though he'd been in on the conversation. He also hasn't settled where to wear it. One vest has a good pocket for it and the other doesn't. The battery is promising so far: "it's still at a hundred percent battery, so that's a good sign. I think I've been using it for about half an hour now."[^battery] A longer review will need a longer test.
 
 If you want to try one, here is [Daniel's Omi link](https://www.omi.me/?ref=danielpbarron). It's a referral link, which means he may earn a commission if you buy through it.
 
@@ -50,3 +50,5 @@ He has been on the other side of this himself. In 2019, on his old blog, he [tol
 He came around later, once he'd seen it for himself. His friend with the low opinion of AI has now seen one website she thought was really cool, and that's a start.
 
 [^tokens]: A token is a piece of a word, and a million of them is several long novels' worth of text. The $40 is [Anthropic's list price](https://platform.claude.com/docs/en/about-claude/pricing) for output from Claude Fable 5.2, as of December 2026. Text the model reads costs less, $8 per million. These are the rates for developers who pay by use. Monthly plans like Daniel's are priced separately.
+
+[^battery]: Update: about five hours in, the battery is at 87%.
