@@ -131,13 +131,13 @@ async function createComment(req, res, cors) {
 }
 
 // ---- Moderation page (password protected, HTTP Basic auth) ----
+// Daniel's owner password (set from the watch list) unlocks this page. Until he sets it, the
+// old ADMIN_PASSWORD still works. Wrong tries count toward the same lockout as the watch list.
 function authed(req) {
-  if (!ADMIN_PASSWORD) return false;
   const m = /^Basic (.+)$/.exec(req.headers.authorization || "");
-  if (!m) return false;
+  if (!m) return { ok: false };
   const pass = Buffer.from(m[1], "base64").toString().split(":").slice(1).join(":");
-  const a = Buffer.from(pass), b = Buffer.from(ADMIN_PASSWORD);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  return checkPw(pass, "admin");
 }
 function adminPage(flash) {
   const rows = q.all.all().map(c => `
@@ -171,7 +171,9 @@ ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
 <table>${rows || "<tr><td colspan=3>No comments yet.</td></tr>"}</table></main></body></html>`;
 }
 async function admin(req, res) {
-  if (!authed(req)) return send(res, 401, "Password required.", { "WWW-Authenticate": 'Basic realm="Comment moderation", charset="UTF-8"' });
+  const au = authed(req);
+  if (au.locked) return send(res, 429, "Too many wrong tries. Try again in " + Math.ceil((au.locked - Date.now()) / 60e3) + " minutes.", { "Retry-After": String(Math.ceil((au.locked - Date.now()) / 1e3)) });
+  if (!au.ok) return send(res, 401, "Password required.", { "WWW-Authenticate": 'Basic realm="Comment moderation", charset="UTF-8"' });
   const sec = { "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'" };
   if (req.method === "POST") {
     const host = req.headers.host;
@@ -354,28 +356,81 @@ async function trackback(req, res, url) {
   return r.ok ? reply(0) : reply(1, r.error);
 }
 
-// The page sends a key it derives from the watch list password; only its hash is here.
-const WATCH_KEY_SHA256 = process.env.WATCH_KEY_SHA256 || "9a1305630350158df01ba9e0a789a3ca9cb7c2af7755e7a40ce2087ce52b9df8";
-const watchFails = new Map();
+// Owner sign-in for the watch list and the moderation page. The password is checked here, never in the page. Until Daniel picks his
+// own password, the old one is checked against WATCH_KEY_SHA256 (a Railway variable) so the
+// page he already uses keeps working; after that only an scrypt hash in this database is used.
+const WATCH_KEY_SHA256 = (process.env.WATCH_KEY_SHA256 || "").trim().toLowerCase();
+const LOCK_MS = Number(process.env.WATCH_LOCK_MINUTES || 15) * 60e3;   // first lockout
+const LOCK_MAX_MS = 24 * 60 * 60e3;
+const MAX_TRIES = 5;
+db.exec(`
+  CREATE TABLE IF NOT EXISTS watch_auth (id TEXT PRIMARY KEY, pw TEXT, gen INTEGER NOT NULL DEFAULT 1, fails INTEGER NOT NULL DEFAULT 0, lockouts INTEGER NOT NULL DEFAULT 0, locked_until INTEGER NOT NULL DEFAULT 0);
+  INSERT OR IGNORE INTO watch_auth (id) VALUES ('main');
+  CREATE TABLE IF NOT EXISTS watch_sessions (token TEXT PRIMARY KEY, gen INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')));
+`);
+const wa = {
+  get: db.prepare("SELECT * FROM watch_auth WHERE id = 'main'"),
+  fail: db.prepare("UPDATE watch_auth SET fails = ?, lockouts = ?, locked_until = ? WHERE id = 'main'"),
+  setPw: db.prepare("UPDATE watch_auth SET pw = ?, gen = gen + 1, fails = 0, lockouts = 0, locked_until = 0 WHERE id = 'main'"),
+  addSession: db.prepare("INSERT INTO watch_sessions (token, gen) VALUES (?, ?)"),
+  session: db.prepare("SELECT gen FROM watch_sessions WHERE token = ?"),
+  dropOld: db.prepare("DELETE FROM watch_sessions WHERE gen < ?"),
+};
+const sha = v => crypto.createHash("sha256").update(v).digest("hex");
+const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const scryptHash = pw => { const salt = crypto.randomBytes(16).toString("hex"); return "scrypt$" + salt + "$" + crypto.scryptSync(pw, salt, 64, { N: 16384, r: 8, p: 1 }).toString("hex"); };
+function pwMatches(a, pw) {
+  if (a.pw) { const [, salt, h] = a.pw.split("$"); return same(crypto.scryptSync(pw, salt, 64, { N: 16384, r: 8, p: 1 }).toString("hex"), h); }
+  // Old password, until a new one is set: same normalising and key the old page used.
+  if (!/^[0-9a-f]{64}$/.test(WATCH_KEY_SHA256)) return false;
+  return same(sha(sha("watch-list-key|" + pw.toLowerCase().replace(/\s+/g, ""))), WATCH_KEY_SHA256);
+}
+// Checks a password, counting wrong tries; 5 wrong in a row locks sign-in, longer each time.
+function checkPw(pw, mode) {
+  const a = wa.get.get(), now = Date.now();
+  if (a.locked_until > now) return { locked: a.locked_until };
+  const match = mode === "admin" && !a.pw ? p => !!ADMIN_PASSWORD && same(sha(p), sha(ADMIN_PASSWORD)) : p => pwMatches(a, p);
+  if (typeof pw === "string" && pw.length <= 200 && match(pw)) { if (a.fails) wa.fail.run(0, 0, 0); return { ok: true, a: wa.get.get() }; }
+  const fails = a.fails + 1;
+  if (fails >= MAX_TRIES) { const until = now + Math.min(LOCK_MS * 2 ** a.lockouts, LOCK_MAX_MS); wa.fail.run(0, a.lockouts + 1, until); return { locked: until }; }
+  wa.fail.run(fails, a.lockouts, 0);
+  return { left: MAX_TRIES - fails };
+}
+function newSession(gen) { const t = crypto.randomBytes(32).toString("hex"); wa.addSession.run(sha(t), gen); return t; }
+function sessionOk(t) { if (typeof t !== "string" || !/^[0-9a-f]{64}$/.test(t)) return false; const r = wa.session.get(sha(t)); return !!r && r.gen === wa.get.get().gen; }
+const lockedMsg = until => ({ error: "Too many wrong tries. Try again in " + Math.ceil((until - Date.now()) / 60e3) + " minutes.", locked_until: until });
+
 async function watch(req, res, cors, action) {
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." }, cors);
   const origin = req.headers.origin;
   if (!origin || !ALLOWED_ORIGINS.includes(origin)) return send(res, 403, { error: "Only the watch list page can use this." }, cors);
-  const ip = hashIp(ipOf(req)), now = Date.now();
-  const f0 = (watchFails.get(ip) || []).filter(t => now - t < RATE_WINDOW_MS);
-  if (f0.length >= 20) return send(res, 429, { error: "Too many tries. Wait a few minutes." }, cors);
   let f;
   try { f = JSON.parse(await readBody(req, 2_000_000)); } catch { return send(res, 400, { error: "Bad request." }, cors); }
-  const key = typeof f?.key === "string" ? f.key : "";
-  const h = crypto.createHash("sha256").update(key).digest("hex");
-  if (!crypto.timingSafeEqual(Buffer.from(h), Buffer.from(WATCH_KEY_SHA256))) { f0.push(now); watchFails.set(ip, f0); return send(res, 401, { error: "Wrong key." }, cors); }
+  if (!f || typeof f !== "object") return send(res, 400, { error: "Bad request." }, cors);
+  if (action === "login") {
+    const r = checkPw(f.password);
+    if (r.locked) return send(res, 429, lockedMsg(r.locked), cors);
+    if (!r.ok) return send(res, 401, { error: "That's not it.", tries_left: r.left }, cors);
+    return send(res, 200, { token: newSession(r.a.gen), must_change: !r.a.pw }, { ...cors, "Cache-Control": "no-store" });
+  }
+  if (action === "password") {
+    const next = typeof f.next === "string" ? f.next.trim() : "";
+    if (next.length < 4 || next.length > 200) return send(res, 400, { error: "Pick a password of at least 4 characters." }, cors);
+    const r = checkPw(f.current);
+    if (r.locked) return send(res, 429, lockedMsg(r.locked), cors);
+    if (!r.ok) return send(res, 401, { error: "Your current password isn't right.", tries_left: r.left }, cors);
+    wa.setPw.run(scryptHash(next));
+    const gen = wa.get.get().gen; wa.dropOld.run(gen);                  // signs out every other device
+    return send(res, 200, { token: newSession(gen) }, { ...cors, "Cache-Control": "no-store" });
+  }
+  if (!sessionOk(f.token)) return send(res, 401, { error: "Please sign in again." }, cors);
   const cur = q.watchGet.get();
   const out = r => ({ data: r ? JSON.parse(r.data) : null, rev: r ? r.rev : 0, updated_at: r ? r.updated_at : null });
   if (action === "get") return send(res, 200, out(cur), { ...cors, "Cache-Control": "no-store" });
   if (!f.data || typeof f.data !== "object") return send(res, 400, { error: "No data." }, cors);
   const base = Number(f.rev) || 0, have = cur ? cur.rev : 0;
-  if (base !== have) return send(res, 409, out(cur), cors);   // someone saved in between: merge and retry
+  if (base !== have) return send(res, 409, out(cur), cors);   // another device saved in between: merge and retry
   q.watchPut.run(JSON.stringify(f.data), have + 1);
   return send(res, 200, { ok: true, rev: have + 1 }, cors);
 }
@@ -395,6 +450,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === "/api/watch/get") return await watch(req, res, cors, "get");
     if (url.pathname === "/api/watch/save") return await watch(req, res, cors, "save");
+    if (url.pathname === "/api/watch/login") return await watch(req, res, cors, "login");
+    if (url.pathname === "/api/watch/password") return await watch(req, res, cors, "password");
     if (url.pathname === "/admin") return await admin(req, res);
     if (url.pathname === "/moderate") return await moderate(req, res, url);
     if (url.pathname === "/webmention" && req.method === "POST") return await webmention(req, res);
