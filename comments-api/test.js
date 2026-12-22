@@ -76,5 +76,15 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   const men = l.find(c => c.kind === "mention");
   assert.equal(men.source_url, "http://127.0.0.1:4001/links"); assert.equal(men.source_title, "My reply & thoughts"); assert.equal(men.name, "Other Blog");
   assert.equal(l.filter(c => c.kind === "mention").length, 1, "pingback deduped");
+  // Watch list progress: key required, origin required, revisions guard overwrites.
+  const K = crypto.createHash("sha256").update("watch-list-key|june30").digest("hex");
+  const wp = (p, body, origin = O) => fetch(B + "/api/watch/" + p, { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
+  assert.equal((await wp("get", { key: "nope" })).status, 401);
+  assert.equal((await wp("get", { key: K }, "https://evil.example")).status, 403);
+  let w = await (await wp("get", { key: K })).json(); assert.equal(w.rev, 0); assert.equal(w.data, null);
+  r = await wp("save", { key: K, rev: 0, data: { w: { a: ["1-1"] } } }); assert.equal(r.status, 200); assert.equal((await r.json()).rev, 1);
+  r = await wp("save", { key: K, rev: 0, data: { w: {} } }); assert.equal(r.status, 409); assert.deepEqual((await r.json()).data.w.a, ["1-1"]);
+  w = await (await wp("get", { key: K })).json(); assert.equal(w.rev, 1);
+  assert.equal((await list("/2026/x/")).length, l.length, "comments untouched");
   console.log("all tests passed");
 })().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { srv.kill(); other.close(); });
