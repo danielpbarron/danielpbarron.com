@@ -166,6 +166,11 @@ ol.roadl{list-style:none;margin:8px 0 0;padding:0}ol.roadl li{display:flex;align
         <option value="season">Season by season: every show's season 1 first, then season 2</option>
       </select>
       <p class="note">Your ticks stay the same whichever order you pick.</p>
+      <label for="within">Order within a round</label>
+      <select id="within">
+        <option value="random">Random, shuffled fresh each round</option>
+        <option value="date">Oldest premiere first</option>
+      </select>
       <div class="acts" style="margin-top:12px"><button id="lineUp">Line up every show at its next episode</button></div>
       <div id="nhSet"></div>
       <p class="note" id="lineNote">Each show gets one episode a round, starting from the next one you haven't watched. Use this if shows get out of step, like after you tick a lot at once.</p>
@@ -522,6 +527,7 @@ function rounds(){
   for(const x of list)for(const ep of x.eps){if(!released(ep)||nh(x,ep))continue;
     const key=ST.order==="run"?Math.max(0,pos(x,ep)-((ST.off||{})[x.id]|0)):ep.s*1000+ep.e;
     if(!m.has(key))m.set(key,[]);m.get(key).push([x,ep])}
+  if(ST.within!=="date")for(const [key,items] of m){const h=x=>{let v=2166136261^key;const s=x.id+"|"+key;for(let i=0;i<s.length;i++){v^=s.charCodeAt(i);v=Math.imul(v,16777619)}v^=v>>>15;v=Math.imul(v,2246822507);v^=v>>>13;return v>>>0};items.sort((a,b)=>h(a[0])-h(b[0])||a[0].id.localeCompare(b[0].id))}
   return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items],i)=>({n:i+1,key,items,label:ST.order==="run"?(key?"Round "+key:"Earlier episodes"):"Season "+Math.floor(key/1000)+", episode "+(key%1000)}));
 }
 let R=[],CUR=null,NEXT=null,open=new Set(),showAll=new Set();
@@ -624,7 +630,7 @@ function write(id){
   const body={id,eps:W[id]?[...W[id]]:[],prev:P[id]===undefined?null:P[id],full:!!FULL[id]};
   chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc("watched/"+id).set(body)).then(()=>{D.delete(id);saved()}).catch(()=>status("Couldn't save the last change to your account. It's kept on this device."));
 }
-function saveST(){stDirty=true;local();if(db&&serverReady){clearTimeout(timers._st);timers._st=setTimeout(()=>{chain._st=(chain._st||Promise.resolve()).then(()=>db.doc("prefs/main").set({order:ST.order,ol:ST.ol,kids:!!ST.kids,custom:ST.custom||[],skip:ST.skip||[],off:ST.off||{},nh:ST.nh||{}})).then(()=>{stDirty=false;saved()}).catch(()=>status("Couldn't save settings to your account. They're kept on this device."))},400)}}
+function saveST(){stDirty=true;local();if(db&&serverReady){clearTimeout(timers._st);timers._st=setTimeout(()=>{chain._st=(chain._st||Promise.resolve()).then(()=>db.doc("prefs/main").set({order:ST.order,ol:ST.ol,kids:!!ST.kids,custom:ST.custom||[],skip:ST.skip||[],off:ST.off||{},nh:ST.nh||{},within:ST.within==="date"?"date":"random"})).then(()=>{stDirty=false;saved()}).catch(()=>status("Couldn't save settings to your account. They're kept on this device."))},400)}}
 function status(t){$("save").textContent=t}
 function saved(){if(!D.size&&!stDirty)status("Saved to your Claude account, so your ticks follow you to any device.")}
 
@@ -670,14 +676,14 @@ const cu=null;if(cu)cu.then(d=>{
     local();if(!snap.metadata||!snap.metadata.fromCache){got|=1;go()}render();
   },()=>status("Can't reach your account right now. Ticks are saved on this device for now."));
   db.doc("prefs/main").onSnapshot(s=>{
-    if(s.exists&&!stDirty){const v=s.data();ST=Object.assign({},ST,{order:v.order==="season"?"season":"run",ol:v.ol==="outer-limits-1963"?"outer-limits-1963":"outer-limits-1995",kids:!!v.kids,custom:Array.isArray(v.custom)?v.custom:[],skip:Array.isArray(v.skip)?v.skip.map(String):[],off:offOk(v.off),nh:nhOk(v.nh)});addCustoms();syncSet();local()}
+    if(s.exists&&!stDirty){const v=s.data();ST=Object.assign({},ST,{order:v.order==="season"?"season":"run",ol:v.ol==="outer-limits-1963"?"outer-limits-1963":"outer-limits-1995",kids:!!v.kids,custom:Array.isArray(v.custom)?v.custom:[],skip:Array.isArray(v.skip)?v.skip.map(String):[],off:offOk(v.off),nh:nhOk(v.nh),within:v.within==="date"?"date":"random"});addCustoms();syncSet();local()}
     if(!s.metadata||!s.metadata.fromCache){got|=2;go()}render();
   },()=>{});
 }).catch(()=>status("Saving on this device only."));
 if(!self.claude)status("Saving on this device only.");
 
 // events
-function syncSet(){$("order").value=ST.order;$("ol").value=ST.ol;$("kids").checked=!!ST.kids;
+function syncSet(){$("order").value=ST.order;$("within").value=ST.within==="date"?"date":"random";$("ol").value=ST.ol;$("kids").checked=!!ST.kids;
   const g=$("grp"),cur=g.value;g.innerHTML='<option value="">All groups</option>'+Object.entries(G).filter(([k])=>k!=="kids"||ST.kids).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");g.value=cur;}
 syncSet();
 function setTab(t){tab=t;for(const[b,v]of[["tRot","rot"],["tShows","shows"],["tSet","set"]])$(b).setAttribute("aria-pressed",String(t===v));
@@ -692,6 +698,7 @@ $("nxRoad").onclick=()=>{const el=$("road");el.hidden=!el.hidden;renderRoad();if
 $("nxNo").onclick=()=>{if(!NEXT)return;setNh(NEXT[0],NEXT[1],true);render()};
 $("nxGo").onclick=()=>{if(!NEXT)return;setEp(NEXT[0],NEXT[1],true);render()};
 $("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
+$("within").onchange=e=>{ST.within=e.target.value==="date"?"date":"random";saveST();render()};
 $("order").onchange=e=>{ST.order=e.target.value==="season"?"season":"run";open.clear();showAll.clear();saveST();render()};
 function lineUp(){const nk=[];const nx={};for(const x of SHOWS){if(!included(x))continue;const r=x.eps.filter(e=>released(e)&&!nh(x,e));const ep=r.find(e=>!isW(x,e));if(!ep)continue;const k=pos(x,ep)-((ST.off||{})[x.id]|0);nx[x.id]=[pos(x,ep),k];nk.push(k)}
   if(!nk.length)return 0;nk.sort((a,b)=>a-b);const R0=Math.max(1,nk[Math.floor(nk.length/4)]);const off=Object.assign({},ST.off);let n=0;
