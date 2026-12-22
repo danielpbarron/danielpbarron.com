@@ -120,7 +120,7 @@ ul.nhl{list-style:none;padding:0;margin:0}ul.nhl li{display:flex;align-items:cen
       <div class="row">
         <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Open in TV app</a>
         <button class="go" id="nxGo">Mark watched</button>
-        <button class="ghost" id="nxNo" hidden>I don't have this</button>
+        <button class="ghost" id="nxNo" hidden>Don't have</button>
         <button class="ghost" id="nxOpen">Show this round</button>
       </div>
       <p class="tvnote" id="nxNote" hidden>Opens the show in the TV app on this iPad or iPhone. Tap Play there, and it starts the episode after the last one you watched.</p>
@@ -595,7 +595,7 @@ let HIDE=new Set();
 function placeNew(){if(ST.order!=="run")return;if(db&&!serverReady)return;const off=ST.off||{};const miss=[...NEWIDS].filter(id=>BYID[id]&&!(id in off)&&!W[id]);if(!miss.length)return;
   HIDE=new Set(miss);compute();const key=CUR?CUR.key:1;HIDE=new Set();ST.off=Object.assign({},off);for(const id of miss)ST.off[id]=1-key;saveST()}
 function renderNh(){const el=$("nhSet");if(!el)return;const rows=[];for(const id in (ST.nh||{})){const x=BYID[id];if(!x)continue;for(const k of ST.nh[id]){const ep=x.eps.find(e=>e.k===k);if(ep)rows.push(`<li><span>${esc(x.t)} · ${epLabel(ep)}</span><button data-nh="${esc(id)}" data-k="${k}" data-v="0">I have it</button></li>`)}}
-  el.innerHTML=`<h3 style="margin:18px 0 6px">Episodes you don't have</h3>`+(rows.length?`<ul class="nhl">${rows.join("")}</ul>`:`<p class="note">None yet. Tap "I don't have this" on an episode and the show moves to its next one.</p>`)}
+  el.innerHTML=`<h3 style="margin:18px 0 6px">Episodes you don't have</h3>`+(rows.length?`<ul class="nhl">${rows.join("")}</ul>`:`<p class="note">None yet. Tap "Don't have" on an episode and the show moves to its next one.</p>`)}
 let lastCur=null;function render(){placeNew();compute();renderNh();if(CUR&&CUR.n!==lastCur){open.add(CUR.n);lastCur=CUR.n}hero();if(tab==="rot")renderRot();if(tab==="shows")renderShows()}
 
 // saving
