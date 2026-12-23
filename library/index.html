@@ -8,7 +8,7 @@ sitemap: false
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Library">
-<style>@media(max-width:600px){.w{padding:0 14px}.grid,.ggrid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}</style>
+<style>@media(max-width:600px){.w{padding:0 14px}.grid,.ggrid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.list{grid-template-columns:1fr}}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}</style>
 
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#f5f5f7;--sub:#98989d;--sep:#38383a;--blue:#0a84ff}
@@ -19,10 +19,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system
 header{padding:44px 0 8px}
 h1{font:700 clamp(34px,6vw,48px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.02em;margin:0}
 .lede{color:var(--sub);margin:6px 0 22px;max-width:60ch}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
-.stat{background:var(--card);border-radius:16px;padding:16px 18px}
-.stat b{display:block;font:600 30px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.01em}
-.stat span{color:var(--sub);font-size:14px}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding:10px 0}
 .seg{display:flex;background:var(--card2);border-radius:10px;padding:2px;gap:2px;overflow:hidden;margin-bottom:10px}
 .seg button{flex:1 1 0;min-width:0;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;min-height:36px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -96,12 +92,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);ba
 <header><div class="w">
 <h1>Library</h1>
 <p class="lede">Every movie and TV show in Daniel's Apple TV library, plus the movies and shows that come with Apple TV+. Browse by genre, director, writer or actor, or start with the ones starred as Daniel's Picks. Tap any title for a short description, the cast and a content note.</p>
-<div class="stats">
-<div class="stat"><b>1,302</b><span>Movies</span></div>
-<div class="stat"><b>42</b><span>TV shows</span></div>
-<div class="stat"><b>375</b><span>In HDR</span></div>
-
-</div></div></header>
+</div></header>
 <div class="bar"><div class="w">
 <div class="seg" role="group" aria-label="Section">
 <button id="t-movies" data-v="movies" aria-pressed="true">Movies</button>
