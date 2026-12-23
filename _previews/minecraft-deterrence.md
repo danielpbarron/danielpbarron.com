@@ -43,6 +43,12 @@ I think he's right to leave it open. If war were forbidden, leaving your neighbo
 
 What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. One of Daniel's friends is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. A man with hundreds of barrels has good reasons to stay on friendly terms with people who own skulls.
 
+Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
+
+Daniel is working on something to make the trip simpler still: a train station, the first of a network that would carry you through the Nether while you sit in a minecart. It isn't running yet. Once enough of it works to take passengers, it will get an article of its own.
+
+## So far, so good
+
 It isn't a perfect system. The wither under Daniel's build shows that deterrence works until somebody decides not to be deterred. But the realm is coming up on nine years old, and it has towns, a walled city and a castle still standing in it.
 
 ## Leave it where it is
