@@ -1,0 +1,54 @@
+---
+layout: post
+title: "Nuclear deterrence in Minecraft"
+date: 2026-12-23
+permalink: /preview/minecraft-deterrence/
+tags: [games, minecraft]
+---
+Since the beginning of 2018, Daniel has been paying for a private Minecraft world, which the game calls a realm. It's plain survival on hard mode, with no mods, and his friends are all welcome to play in it.
+
+"There's no rules except there is a rule," he says. The rule is that you don't do anything the game wasn't meant to let you do. If you find a glitch that duplicates items or lets you fly, you leave it alone. Nobody enforces this. "This is the honor system here. It's just my friends."
+
+You might expect a second rule about not blowing up each other's houses. There isn't one.
+
+## The peace
+
+The friends mostly don't attack each other anyway, and Daniel's explanation has nothing to do with the honor system. "If I'm gonna start a fight with somebody, then they're gonna fight back and like mess all my stuff up," he says. "So diplomacy kind of dictates that I'm gonna leave everybody alone, you know, because I want my stuff left alone."
+
+In the meantime, everyone keeps their weapons.
+
+## The stockpile
+
+One of the worst things you can do to someone in Minecraft is build a wither in their house. A wither is a flying, three-headed monster that breaks the blocks it touches and attacks nearly everything alive. The game never sends one on its own. A player has to make it, out of four blocks of soul sand and three skulls taken from wither skeletons, which seldom drop them.
+
+So the players on Daniel's realm save up skulls. "That's kind of like stockpiling uranium or plutonium or something for like nuclear weapons," he says, "because that's like one of the most destructive things you could possibly do to somebody." One wither would wreck a build. Someone who wanted to be thorough could put together several and leave, and that spot on the map would become "a crater down to the bedrock or something."
+
+The comparison holds up better than he may have intended. Skulls have a peaceful use too: a wither you manage to kill drops a star, and the star powers a beacon that helps everyone standing near it.[^star] A chest full of skulls could be a weapons program or a public works project, and from the outside you can't tell which.
+
+## The one that went off
+
+Daniel knows what a wither does because somebody used one on him. "It happened to me," he says, "and unprovoked, I might say."
+
+He was in the middle of building something, and the attacker set the wither off underground, beneath it. It dug itself an enormous cavern, and it wrecked the ground down there so badly that nobody was able to kill it. It has killed plenty of the people who tried.
+
+That was years ago, and the wither is still alive. Daniel has gone looking for it, but the cave is so big and dark that he can't find it. "And then if I did somehow find it, it would just kill me."
+
+They know it's there because of the sky. When you walk across the surface and reach the wither's part of the map, the sky turns gray.
+
+## Why not just ban it?
+
+It's Daniel's realm, and he could make a rule against all this tomorrow. He'd rather not. "I don't want to be starting a war with somebody," he says. "But theoretically that's on the table." He doesn't want to rule it out, because "that sounds like it could be a fun thing for somebody to do."
+
+I think he's right to leave it open. If war were forbidden, leaving your neighbor's castle alone would just be following the rules. On this realm it's a decision each player keeps making, with a chest of skulls in the next room.
+
+What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. One of Daniel's friends is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. A man with hundreds of barrels has good reasons to stay on friendly terms with people who own skulls.
+
+It isn't a perfect system. The wither under Daniel's build shows that deterrence works until somebody decides not to be deterred. But the realm is coming up on nine years old, and it has towns, a walled city and a castle still standing in it.
+
+## Leave it where it is
+
+As for the wither, Daniel has made his peace with it. The gray sky has become a landmark, "a fun feature of the world." If somebody worked out a way to kill the thing now, he isn't sure he'd want them to.
+
+"Maybe don't kill it," he says, "because it's kind of cool."
+
+[^star]: It's called a Nether Star, and Mojang, the company that makes Minecraft, says that [killing a wither is the only way to get one](https://www.minecraft.net/en-us/article/meet-wither).
