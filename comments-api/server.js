@@ -425,6 +425,7 @@ async function watch(req, res, cors, action) {
     return send(res, 200, { token: newSession(gen) }, { ...cors, "Cache-Control": "no-store" });
   }
   if (!sessionOk(f.token)) return send(res, 401, { error: "Please sign in again." }, cors);
+  if (action === "check") return send(res, 200, { ok: true }, { ...cors, "Cache-Control": "no-store" });
   const cur = q.watchGet.get();
   const out = r => ({ data: r ? JSON.parse(r.data) : null, rev: r ? r.rev : 0, updated_at: r ? r.updated_at : null });
   if (action === "get") return send(res, 200, out(cur), { ...cors, "Cache-Control": "no-store" });
@@ -451,6 +452,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/watch/get") return await watch(req, res, cors, "get");
     if (url.pathname === "/api/watch/save") return await watch(req, res, cors, "save");
     if (url.pathname === "/api/watch/login") return await watch(req, res, cors, "login");
+    if (url.pathname === "/api/watch/check") return await watch(req, res, cors, "check");
     if (url.pathname === "/api/watch/password") return await watch(req, res, cors, "password");
     if (url.pathname === "/admin") return await admin(req, res);
     if (url.pathname === "/moderate") return await moderate(req, res, url);
