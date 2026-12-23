@@ -1,0 +1,243 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apple TV library catalog</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Catalog">
+<style>html.locked body>*:not(#gate):not(script){display:none!important}#gate{display:none}html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}#gate form,#gate>div{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}#gate [hidden]{display:none!important}#gate h1{font-size:30px;margin:0}#gate p{margin:0}#gate input{font:inherit;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}@media(max-width:600px){.w{padding:0 14px}.grid,.ggrid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}#gate button{font:inherit;font-weight:600;min-height:48px;border-radius:10px;border:0;background:var(--blue);color:#fff}</style>
+<script>document.documentElement.classList.add("locked")</script>
+
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#f5f5f7;--sub:#98989d;--sep:#38383a;--blue:#0a84ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f5f7;--card:#fff;--card2:#e9e9ee;--ink:#1d1d1f;--sub:#6e6e73;--sep:#d2d2d7;--blue:#0071e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 8px}
+h1{font:700 clamp(34px,6vw,48px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.02em;margin:0}
+.lede{color:var(--sub);margin:6px 0 22px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font:600 30px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.01em}
+.stat span{color:var(--sub);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding:10px 0}
+.seg{display:flex;background:var(--card2);border-radius:10px;padding:2px;gap:2px;overflow:hidden;margin-bottom:10px}
+.seg button{flex:1 1 0;min-width:0;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;min-height:36px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg .sh{display:none}
+.bseg{display:flex;gap:2px;background:var(--card2);border-radius:10px;padding:2px;margin:0 0 12px}
+.bseg button{flex:1 1 0;min-width:0;min-height:34px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.bseg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.row .cnt{color:var(--sub);font-size:14px;margin-left:auto}
+.gbtn.gfav{background:#f5b301;color:#1c1c1e}.gbtn.gfav b{color:#1c1c1e}
+.tag.fav{background:#f5b301;color:#1c1c1e}
+.tag.pauls{background:#8e5cf7;color:#fff}.tag.atv{background:#1c1c1e;color:#fff}@media(prefers-color-scheme:dark){.tag.atv{background:#f2f2f7;color:#1c1c1e}}.src{border:0;background:none;padding:0;color:var(--blue);font:inherit;cursor:pointer}
+.tag.dans{background:var(--card2);color:var(--sub)}
+.dcr{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--sub)}
+.dcr span{font-weight:600;color:var(--sub)}
+.rel{border:0;background:none;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-align:left}
+.pn{border:0;background:none;padding:0;color:var(--blue);font:inherit;cursor:pointer;text-align:left}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:600 15px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;text-align:left}
+.gbtn b{color:var(--sub);font-weight:500;font-size:13px}
+.gback{border:0;background:none;color:var(--blue);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;padding:8px 0;cursor:pointer;min-height:44px}
+.dge{margin:-6px 0 14px;font-size:14px;color:var(--sub)}
+.row .where{font-size:13px;font-weight:400;color:var(--sub);line-height:1.35}
+.row.chk{align-items:center;padding-top:10px;padding-bottom:10px}
+@media(max-width:560px){.seg .lg{display:none}.seg .sh{display:inline}.seg button{font-size:13px}}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:var(--sub)}
+input{width:100%;font:17px -apple-system,BlinkMacSystemFont,sans-serif;min-height:40px;padding:0 12px 0 36px;border-radius:10px;border:0;background:var(--card2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.az{display:flex;flex-wrap:wrap;gap:0;margin-top:8px}
+.az a{min-width:26px;text-align:center;padding:3px 0;font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+main{padding:14px 0 60px}
+.count{color:var(--sub);font-size:14px;margin:0 0 6px}
+h2{font:700 22px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;margin:22px 0 8px;letter-spacing:-.01em}
+.list{background:var(--card);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:.5px solid var(--sep);padding:11px 16px;min-height:44px;cursor:pointer}
+.row:hover{background:var(--card2)}
+.row .t{flex:1}
+.row .chev{color:var(--sub);font-size:20px;line-height:1}
+.ep{color:var(--sub);font-size:14px}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
+.hdr{border:1px solid var(--sub);color:var(--sub)}
+.new{background:var(--blue);color:#fff}
+.uns{background:var(--card2);color:var(--sub)}
+.note{color:var(--sub);font-size:15px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.pic{background:var(--card);border-radius:14px;overflow:hidden}
+.pic img{display:block;width:100%;height:auto}
+.pic p{margin:0;padding:10px 12px;font-size:13px;color:var(--sub)}
+.plain{background:var(--card);border-radius:14px;padding:6px 16px}
+.plain li{padding:8px 0;border-bottom:.5px solid var(--sep);font-size:15px}
+.plain ul{list-style:none;margin:0;padding:0}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:20px;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{padding:24px}
+.sheet h3{font:700 24px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.sheet .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;color:var(--sub);font-size:14px;align-items:center}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;text-decoration:none;margin-top:10px}
+.pri{background:var(--blue);color:#fff}
+.sec{background:var(--card2);color:var(--ink)}
+.desc{font-size:17px;line-height:1.45;margin:0 0 14px}
+.desc.none{color:var(--sub)}
+.cbox{background:var(--card2);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.clab{font-weight:700;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.crate{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--sub);border-radius:4px;font-size:11px;letter-spacing:0}
+.cn{margin:0;font-size:15px;line-height:1.4}
+.dnote{font-size:12px;color:var(--sub);margin:0}
+.x{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:16px;border:0;background:var(--card2);color:var(--sub);font-size:18px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .25s ease}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+</style></head><body>
+<header><div class="w">
+<h1>Library</h1>
+<p class="lede">Daniel's movies and TV shows, read from the Dec 22 screen recording. Tap any title to read about it.</p>
+<div class="stats">
+<div class="stat"><b>1,303</b><span>Movies</span></div>
+<div class="stat"><b>42</b><span>TV shows</span></div>
+<div class="stat"><b>375</b><span>In HDR</span></div>
+
+</div></div></header>
+<div class="bar"><div class="w">
+<div class="seg" role="group" aria-label="Section">
+<button id="t-movies" data-v="movies" aria-pressed="true">Movies</button>
+<button id="t-shows" data-v="shows" aria-pressed="false" aria-label="TV Shows"><span class="lg">TV Shows</span><span class="sh">TV</span></button>
+<button id="t-hdr" data-v="hdr" aria-pressed="false">HDR</button>
+<button id="t-recent" data-v="recent" aria-pressed="false" aria-label="Recently Purchased"><span class="lg">Recently Purchased</span><span class="sh">Recent</span></button>
+<button id="t-genres" data-v="genres" aria-pressed="false">Browse</button>
+
+
+</div>
+<div class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+<input id="q" type="search" placeholder="Search" aria-label="Search titles" autocomplete="off"></div>
+<nav class="az" id="az" aria-label="Jump to letter"></nav>
+</div></div>
+<main><div class="w" id="out"></div></main>
+<dialog id="dlg"><div class="sheet" style="position:relative">
+<button class="x" id="dx" aria-label="Close">×</button>
+<h3 id="dt"></h3><div class="tags" id="dg"></div><p class="dge" id="dge"></p><div class="dcr" id="dcr"></div><div class="dcr" id="dal"></div><div class="dcr" id="dsr"></div><div class="dcr" id="dfn"></div>
+<p class="desc" id="dd"></p>
+<div class="cbox" id="cb"><div class="clab">Content <span id="cr" class="crate"></span></div><p id="cn" class="cn"></p></div>
+<p class="dnote">Descriptions and content notes were written by Claude from general knowledge, not checked against a parental guide. They may contain mistakes.</p>
+</div></dialog>
+
+<script>
+window.startCatalog=function(D){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clean=t=>t.replace(/\s*\((\d{4})\)$/,' $1');
+const key=t=>t.replace(/^(the|a|an)\s+/i,'').replace(/^[^a-z0-9]+/i,'');
+const letter=t=>{const c=key(t)[0]?.toUpperCase()||'#';return /[A-Z]/.test(c)?c:'#'};
+let view='movies',genre=null,bmode='g';
+const out=document.getElementById('out'),q=document.getElementById('q'),az=document.getElementById('az');
+const all=[...D.movies.map((m,i)=>({...m,k:'m'+i})),...D.shows.map((s,i)=>({...s,show:1,k:'s'+i}))];
+const byK=Object.fromEntries(all.map(x=>[x.k,x]));
+function list(){
+ const s=q.value.trim().toLowerCase();
+ let L=view==='movies'?all.filter(x=>!x.show):view==='shows'?all.filter(x=>x.show):view==='hdr'?all.filter(x=>x.h):view==='genres'?all.filter(x=>bmode==='o'?(genre==='Paul'?!!x.p:genre==='Daniel'?(!x.p&&x.own!==0):!!x.atv):bmode==='s'?!!(x.sr&&genre in x.sr):bmode==='d'?(x.dr||[]).includes(genre):bmode==='w'?(x.wr||[]).includes(genre):bmode==='a'?(x.ca||[]).includes(genre):/'s Picks$/.test(genre)?(x.fv||[]).includes(genre.replace(/'s Picks$/,'')):genre==='Untagged'?!(x.g&&x.g.length):(x.g||[]).includes(genre)):all.filter(x=>x.r);
+ return L.filter(m=>!s||m.t.toLowerCase().includes(s)||[...(m.dr||[]),...(m.ca||[]),...(m.wr||[])].some(n=>n.toLowerCase().includes(s))).sort((a,b)=>view==='genres'&&bmode==='s'?a.sr[genre]-b.sr[genre]:view==='genres'&&bmode==='g'&&a.co&&b.co&&genre in a.co&&genre in b.co?a.co[genre]-b.co[genre]:key(a.t).localeCompare(key(b.t)));
+}
+function row(m){return '<button class="row" data-k="'+m.k+'"><span class="t">'+esc(m.t)+(m.e?' <span class="ep">· '+m.e+' episodes</span>':'')+'</span>'+(m.h&&view!=='hdr'?'<span class="tag hdr">HDR</span>':'')+(m.r&&view!=='recent'?'<span class="tag new">NEW</span>':'')+(m.fv?m.fv.filter(w=>!(view==='genres'&&genre===w+"'s Picks")).map(w=>'<span class="tag fav">★ '+esc(w.toUpperCase())+'&#39;S PICK</span>').join(''):'')+(m.u?'<span class="tag uns">UNSURE</span>':'')+(m.p?'<span class="tag pauls">PAUL&#39;S</span>':'')+(m.atv&&view!=='genres'?'<span class="tag atv">APPLE TV+</span>':'')+'<span class="chev">›</span></button>'}
+function draw(){
+ if(view==='genres'&&!genre){
+  az.innerHTML='';
+  const seg='<div class="bseg">'+[['g','Genres'],['d','Directors'],['w','Writers'],['a','Actors']].map(([k,l])=>'<button data-b="'+k+'" aria-pressed="'+(bmode===k)+'">'+l+'</button>').join('')+'</div>';
+  const c={};
+  if(bmode==='g'){all.forEach(x=>{const gg=x.g&&x.g.length?x.g:['Untagged'];gg.forEach(t=>c[t]=(c[t]||0)+1)});
+   const isCol=k=>all.some(x=>x.co&&k in x.co);const ks=Object.keys(c).filter(k=>k!=='Untagged'&&!isCol(k)).sort((a,b)=>a.localeCompare(b));Object.keys(c).filter(isCol).sort().reverse().forEach(k=>ks.unshift(k));if(c.Untagged)ks.push('Untagged');const fc={};all.forEach(x=>(x.fv||[]).forEach(w=>fc[w]=(fc[w]||0)+1));Object.keys(fc).sort().reverse().forEach(w=>{const k=w+"'s Picks";ks.unshift(k);c[k]=fc[w]})
+   out.innerHTML=seg+'<p class="note">Each title can sit in several genres. Pick one to see everything tagged with it.</p><div class="ggrid">'+ks.map(k=>'<button class="gbtn'+(/'s Picks$/.test(k)?' gfav':'')+'" data-g="'+esc(k)+'"><span>'+(/'s Picks$/.test(k)?'★ ':'')+esc(k)+'</span><b>'+c[k]+'</b></button>').join('')+'</div><p class="dnote" style="margin-top:14px">Genres were tagged by Claude from general knowledge and may contain mistakes.</p>';
+   return;}
+  const f=bmode==='d'?'dr':bmode==='w'?'wr':'ca';all.forEach(x=>(x[f]||[]).forEach(n=>c[n]=(c[n]||0)+1));
+  const s=q.value.trim().toLowerCase();
+  const ks=Object.keys(c).filter(k=>!s||k.toLowerCase().includes(s)).sort((a,b)=>c[b]-c[a]||a.localeCompare(b));
+  out.innerHTML=seg+'<p class="note">'+(bmode==='d'?'Directors (and creators of TV shows)':bmode==='w'?'Writers':'Actors')+' with how many of your titles they have. Type in Search to find a name.</p><p class="count">'+ks.length.toLocaleString()+' '+(bmode==='d'?'directors':bmode==='w'?'writers':'actors')+(s?' match':'')+'</p><div class="list">'+ks.slice(0,600).map(k=>'<button class="row gbtn2" data-g="'+esc(k)+'"><span class="t">'+esc(k)+'</span><span class="cnt">'+c[k]+'</span><span class="chev">›</span></button>').join('')+'</div>'+(ks.length>600?'<p class="dnote" style="margin-top:10px">Showing the top 600. Search to find anyone else.</p>':'')+'<p class="dnote" style="margin-top:14px">Credits come from Claude&#39;s general knowledge, not checked against a database. Where I was not sure, I left the name out.</p>';
+  return;
+ }
+ if(view==='check'){
+  az.innerHTML='';
+  const U=all.filter(x=>x.u);
+  const nt=n=>/best guess/i.test(n)?'Your best guess':'What I saw: '+n.replace(/[,;].*$/,'');
+  if(!U.length){out.innerHTML='<p class="note">Nothing left to check.</p>';return;}
+  out.innerHTML='<p class="note">I was not sure about these titles. Each shows my guess and where it sits in your library, so you can confirm or correct it.</p><p class="count">'+U.length+' to check</p><div class="list">'+U.map(m=>'<button class="row chk" data-k="'+m.k+'"><span class="t">'+esc(m.t)+' <span class="ep">· '+(m.show?'TV show':'Movie')+'</span><br><span class="where">'+(m.b?'After '+esc(m.b):'')+(m.b&&m.a?', before ':'')+(m.a?(m.b?'':'Before ')+esc(m.a):'')+(m.n?'<br>'+esc(nt(m.n)):'')+'</span></span><span class="chev">›</span></button>').join('')+'</div>';
+  return;
+ }
+ if(view==='unread'){
+  az.innerHTML='';
+  if(!D.pics.length&&!D.unreadMovies.length&&!D.unreadShows.length){out.innerHTML='<p class="note">Every title in your library is now named. Nothing is left to read.</p>';return;}
+  out.innerHTML='<p class="note">These posters were too blurry to read. Here they are as they appear in the recording, each labelled with where it sits in your library.</p><h2>Posters</h2><div class="grid">'+D.pics.map(p=>'<figure class="pic" style="margin:0"><img src="'+esc(p.img)+'" alt="Unreadable poster '+esc(p.where)+'" loading="lazy"><p>'+esc(p.where)+'</p></figure>').join('')+'</div><h2>No clear picture yet</h2><div class="plain"><ul>'+[...D.unreadMovies,...D.unreadShows].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  return;
+ }
+ const r=list(),g={};
+ if(view==='genres'&&r.length&&(bmode==='s'||bmode==='g'&&r.every(m=>m.co&&genre in m.co))){az.innerHTML='';out.innerHTML='<button class="gback" id="gback">‹ All genres</button><p class="count">'+r.length+' '+(r.length===1?'film':'films')+' in '+(bmode==='s'?'the '+esc(genre)+' series':esc(genre))+(q.value.trim()?' match':'')+', in release order</p><div class="list">'+r.map(row).join('')+'</div>';return;}
+ r.forEach(m=>(g[letter(m.t)]??=[]).push(m));
+ const ks=Object.keys(g).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
+ az.innerHTML=ks.map(k=>'<a href="#L-'+(k==='#'?'num':k)+'">'+k+'</a>').join('');
+ const lab={movies:'movies',shows:'TV shows',hdr:'movies in HDR',recent:'recent purchases',genres:bmode==='o'?(genre==='Apple TV+'?'titles on Apple TV+':genre==='Paul'?'titles shared by Paul':'titles in Daniel&#39;s library'):'titles '+(bmode==='g'?'in ':'with ')+genre}[view];
+ out.innerHTML=(view==='genres'?'<button class="gback" id="gback">‹ All '+({g:'genres',d:'directors',w:'writers',a:'actors',o:'genres',s:'genres'}[bmode])+'</button>':'')+'<p class="count">'+r.length.toLocaleString()+' '+(r.length===1?lab.replace(/^titles/,'title'):lab)+(q.value.trim()?' match':'')+'</p>'+ks.map(k=>'<h2 id="L-'+(k==='#'?'num':k)+'">'+k+'</h2><div class="list">'+g[k].map(row).join('')+'</div>').join('');
+}
+const dlg=document.getElementById('dlg');
+function open(m){
+ document.getElementById('dt').textContent=m.t;
+ const tags=[m.show?'TV show':'Movie'];if(m.e)tags.push(m.e+' episodes');if(m.h)tags.push('HDR');if(m.r)tags.push('Recently purchased');if(m.fv)m.fv.slice().reverse().forEach(w=>tags.unshift('★ '+w+"'s Pick"));if(m.u)tags.push('Title unsure');const srcs=[];if(m.own!==0)srcs.push(m.p?['Paul',"Paul's (shared by Paul)"]:['Daniel',"Daniel's"]);if(m.atv)srcs.push(['Apple TV+','Apple TV+']);
+ document.getElementById('dg').innerHTML=tags.map(esc).concat(srcs.map(([k,l])=>'<button class="src" data-src="'+esc(k)+'">'+esc(l)+'</button>')).join(' · ');
+ const dcr=document.getElementById('dcr');const nb=(arr,md)=>arr.map(n=>'<button class="pn" data-m="'+md+'" data-p="'+esc(n)+'">'+esc(n)+'</button>').join(', ');dcr.innerHTML=(m.dr&&m.dr.length?'<div><span>'+(m.show?'Created by':'Directed by')+'</span> '+nb(m.dr,'d')+'</div>':'')+(m.wr&&m.wr.length?'<div><span>Written by</span> '+nb(m.wr,'w')+'</div>':'')+(m.ca&&m.ca.length?'<div><span>Starring</span> '+nb(m.ca,'a')+'</div>':'');dcr.style.display=dcr.innerHTML?'':'none';const dal=document.getElementById('dal');const byT=t=>all.find(x=>x.t===t);const rb=t=>'<button class="rel" data-k="'+byT(t).k+'">'+esc(t)+'</button>';const alo=(m.al||[]).filter(t=>byT(t)&&byT(t).own!==0),alv=(m.al||[]).filter(t=>byT(t)&&byT(t).own===0);dal.innerHTML=(alo.length?'<span>Also in your library:</span> '+alo.map(rb).join(', '):'')+(alo.length&&alv.length?'<br>':'')+(alv.length?'<span>Also on Apple TV+:</span> '+alv.map(rb).join(', '):'');dal.style.display=dal.innerHTML?'':'none';const dsr=document.getElementById('dsr');const sn=m.sr?Object.keys(m.sr):[];dsr.innerHTML=sn.map(n=>'<span>'+esc(n)+' series:</span> <button class="rel ser" data-s="'+esc(n)+'">See all '+all.filter(x=>x.sr&&n in x.sr).length+' in order</button>').join('<br>');dsr.style.display=sn.length?'':'none';const dfn=document.getElementById('dfn');dfn.textContent=m.fn||'';dfn.style.display=m.fn?'':'none';
+ const dge=document.getElementById('dge');dge.innerHTML=m.g&&m.g.length?'Genres: '+m.g.map(g=>'<button class="pn gl" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(', '):'';dge.style.display=m.g&&m.g.length?'':'none';
+ const dd=document.getElementById('dd');dd.textContent=m.d||'No description yet, since I was not sure which title this is.';dd.className='desc'+(m.d?'':' none');
+ const cr=document.getElementById('cr'),cn=document.getElementById('cn');cr.textContent=m.cr||'';cr.style.display=m.cr?'':'none';cn.textContent=m.cn||'No content note yet.';
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+let gridY=null;function toList(){const bar=document.querySelector('.bar');scrollTo({top:Math.max(0,out.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0))})}
+out.addEventListener('click',e=>{const bs=e.target.closest('.bseg button');if(bs){bmode=bs.dataset.b;genre=null;q.value='';draw();save();return}const gb=e.target.closest('.gbtn,.gbtn2');if(gb){gridY={y:scrollY,b:bmode};genre=gb.dataset.g;q.value='';draw();toList();save();return}if(e.target.closest('#gback')){if(bmode==='s'||bmode==='o')bmode='g';genre=null;draw();if(gridY&&gridY.b===bmode)scrollTo({top:gridY.y});else toList();save();return}const b=e.target.closest('.row');if(b)open(byK[b.dataset.k])});
+document.getElementById('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{const sc=e.target.closest('.src');if(sc){bmode='o';genre=sc.dataset.src;q.value='';setView('genres');dlg.close();gridY=null;draw();toList();save();return}const gl=e.target.closest('.gl');if(gl){bmode='g';genre=gl.dataset.g;q.value='';setView('genres');dlg.close();gridY=null;draw();toList();save();return}const se=e.target.closest('.ser');if(se){bmode='s';genre=se.dataset.s;q.value='';setView('genres');dlg.close();gridY=null;draw();toList();save();return}const rl=e.target.closest('.rel');if(rl){open(byK[rl.dataset.k]);return}const pn=e.target.closest('.pn');if(pn){bmode=pn.dataset.m;genre=pn.dataset.p;q.value='';setView('genres');dlg.close();gridY=null;draw();toList();save();return}if(e.target===dlg)dlg.close()});
+const SK='tvcat-state';
+const pos={};
+function save(){try{localStorage.setItem(SK,JSON.stringify({v:view,g:genre,b:bmode,q:q.value,y:scrollY}))}catch(e){}}
+function setView(v){view=v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v===view)return;pos[view]=scrollY;setView(b.dataset.v);genre=null;draw();const bar=document.querySelector('.bar'),top=Math.max(0,out.getBoundingClientRect().top+scrollY-bar.offsetHeight);scrollTo({top:pos[view]!=null?pos[view]:Math.min(scrollY,top)});save()}));
+let st=null;try{st=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}if(st&&typeof st.g==='string')st.g=st.g.replace(/'s Favorites$/,"'s Picks");
+if(st&&st.v&&document.querySelector('.seg button[data-v="'+st.v+'"]')){setView(st.v);if(typeof st.q==='string')q.value=st.q;if(st.v==='genres'){if(typeof st.g==='string')genre=st.g;if(/^[gdwaso]$/.test(st.b||''))bmode=st.b}}
+let tm;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(save,250)},{passive:true});
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+q.addEventListener('input',()=>{draw();save()});
+addEventListener('claude:export',e=>e.detail.setRows('#out',all.map(m=>({Section:m.show?'TV show':'Movie',Title:m.t,Episodes:m.e?String(m.e):'',HDR:m.h?'yes':'',Recent:m.r?'yes':'',Unsure:m.u?'yes':''}))));
+draw();
+if(st&&st.y)requestAnimationFrame(()=>scrollTo({top:st.y}));
+};
+</script>
+<div id="gate"><form id="gIn" autocomplete="off"><h1>Your catalog</h1><label for="gP">Password</label><input id="gP" type="password" autocapitalize="off" autocorrect="off"><button type="submit">Open</button><p id="gInN" role="status"></p></form>
+<form id="gPick" hidden><h1>Pick your password</h1><p>This one password opens your private pages. Only a scrambled copy is kept.</p><label for="gN1">New password</label><input id="gN1" type="password" autocomplete="new-password"><label for="gN2">New password again</label><input id="gN2" type="password" autocomplete="new-password"><button type="submit">Save password</button><p id="gPickN" role="status"></p></form>
+<div id="gLoad" hidden><h1>Your catalog</h1><p id="gLoadN">Opening…</p></div></div>
+<script>(function(){
+  var API="https://blog-comments-production.up.railway.app/api/watch/";
+  var $=function(i){return document.getElementById(i)};
+  function post(p,b){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return[r.status,j]})})}
+  function tok(){try{return localStorage.getItem("wl_tok")}catch(e){return null}}
+  function setTok(t){try{t?localStorage.setItem("wl_tok",t):localStorage.removeItem("wl_tok")}catch(e){}}
+  function gate(which,msg){document.documentElement.classList.add("locked");$("gIn").hidden=which!=="in";$("gPick").hidden=which!=="pick";$("gLoad").hidden=which!=="load";if(msg!==undefined)$("gInN").textContent=msg}
+  function bad(el,s,j){if(s===429)el.textContent=j.error||"Too many wrong tries. Try again later.";else if(s===401)el.textContent=(j.error||"That's not it.")+(j.tries_left?" "+j.tries_left+(j.tries_left===1?" try":" tries")+" left before a lockout.":"");else if(s===400)el.textContent=j.error||"That didn't work.";else el.textContent="Couldn't reach the server. Check your connection."}
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  var started=false;
+  function load(){var t=tok();if(!t)return gate("in","");gate("load");
+    post("catalog-key",{token:t}).then(function(a){var s=a[0],j=a[1];
+      if(s===401){setTok(null);return gate("in","Please sign in again.")}
+      if(s!==200||!j.key){$("gLoadN").textContent="Couldn't open the catalog right now. Try again in a bit.";return}
+      return Promise.all([fetch("data.bin",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("data");return r.arrayBuffer()}),crypto.subtle.importKey("raw",b64(j.key),"AES-GCM",false,["decrypt"])]).then(function(x){
+        var buf=new Uint8Array(x[0]);return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},x[1],buf.slice(12))}).then(function(gz){
+        var ds=new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip")));return ds.text()}).then(function(txt){
+        if(started)return;started=true;window.startCatalog(JSON.parse(txt));document.documentElement.classList.remove("locked")})
+    }).catch(function(){$("gLoadN").textContent="Couldn't open the catalog. Check your connection and reload."})}
+  var held="";
+  $("gIn").addEventListener("submit",function(e){e.preventDefault();var pw=$("gP").value;$("gInN").textContent="Checking…";
+    post("login",{password:pw}).then(function(a){var s=a[0],j=a[1];if(s!==200)return bad($("gInN"),s,j);$("gInN").textContent="";$("gP").value="";setTok(j.token);
+      if(j.must_change){held=pw;gate("pick");$("gN1").focus()}else load()}).catch(function(){$("gInN").textContent="Couldn't reach the server. Check your connection."})});
+  $("gPick").addEventListener("submit",function(e){e.preventDefault();var a=$("gN1").value.trim(),b=$("gN2").value.trim();if(a!==b){$("gPickN").textContent="The two new passwords don't match.";return}
+    $("gPickN").textContent="Saving…";post("password",{current:held,next:a}).then(function(r){var s=r[0],j=r[1];if(s!==200)return bad($("gPickN"),s,j);held="";setTok(j.token);load()}).catch(function(){$("gPickN").textContent="Couldn't reach the server. Check your connection."})});
+  load();
+})();
+</script>
+</body></html>{% endraw %}
