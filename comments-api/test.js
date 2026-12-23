@@ -93,6 +93,8 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   r = await wp("password", { token: T1, current: WATCH_TEST_PW, next: NEWPW }); assert.equal(r.status, 200); const T2 = (await r.json()).token;
   assert.equal((await wp("get", { token: T1 })).status, 401, "old sessions signed out");
   assert.equal((await wp("get", { token: T2 })).status, 200);
+  assert.equal((await wp("check", { token: T2 })).status, 200, "session check for the dashboard");
+  assert.equal((await wp("check", { token: T1 })).status, 401);
   assert.equal((await wp("login", { password: WATCH_TEST_PW })).status, 401, "old password no longer works");
   r = await wp("login", { password: NEWPW }); j = await r.json(); assert.equal(j.must_change, false);
   for (let i = 0; i < 4; i++) assert.equal((await wp("login", { password: "nope" })).status, 401);

@@ -1,0 +1,82 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
+<title>Dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f2;--ink:#0c1c1f;--mute:#4d6164;--card:#fff;--line:#d3dfdd;--acc:#ff5a3c}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1c1f;--ink:#e8f1ef;--mute:#9fb4b3;--card:#132a2e;--line:#22403f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 18px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px}
+p{margin:0}.mute{color:var(--mute);font-size:15px}
+form{display:flex;flex-direction:column;gap:12px;max-width:360px;margin-top:24px}
+form[hidden],#pages[hidden]{display:none}
+input{font:inherit;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;min-height:48px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:inherit;text-decoration:none}
+li a b{display:block;font-size:20px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>Dashboard</h1>
+<p class="mute">Your private pages on this site.</p>
+
+<form id="signIn" autocomplete="off">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocapitalize="off" autocorrect="off">
+  <button type="submit">Open</button>
+  <p id="signNote" class="mute" role="status"></p>
+</form>
+
+<form id="pick" hidden>
+  <p>Choose your own password. This one password opens your dashboard, watch list and comment approvals. Only a scrambled copy is kept.</p>
+  <label for="n1">New password</label><input id="n1" type="password" autocomplete="new-password">
+  <label for="n2">New password again</label><input id="n2" type="password" autocomplete="new-password">
+  <button type="submit">Save password</button>
+  <p id="pickNote" class="mute" role="status"></p>
+</form>
+
+<section id="pages" hidden>
+  <ul>
+{% for p in site.data.private_pages %}    <li><a href="{{ p.url }}"><b>{{ p.title }}</b><span class="mute">{{ p.note }}</span></a></li>
+{% endfor %}  </ul>
+  <div class="row"><span class="mute">Signed in on this device.</span><button class="quiet" id="out" type="button">Sign out</button></div>
+</section>
+</main>
+<script>
+(function(){
+  var API="https://blog-comments-production.up.railway.app/api/watch/";
+  var $=function(i){return document.getElementById(i)};
+  function post(p,b){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return[r.status,j]})})}
+  function tok(){try{return localStorage.getItem("wl_tok")}catch(e){return null}}
+  function setTok(t){try{t?localStorage.setItem("wl_tok",t):localStorage.removeItem("wl_tok")}catch(e){}}
+  function show(which){$("signIn").hidden=which!=="in";$("pick").hidden=which!=="pick";$("pages").hidden=which!=="pages"}
+  function bad(el,s,j){if(s===429)el.textContent=j.error||"Too many wrong tries. Try again later.";else if(s===401)el.textContent=(j.error||"That's not it.")+(j.tries_left?" "+j.tries_left+(j.tries_left===1?" try":" tries")+" left before a lockout.":"");else if(s===400)el.textContent=j.error||"That didn't work.";else el.textContent="Couldn't reach the server. Check your connection."}
+  var held="";
+  var t=tok();
+  if(t){show("pages");post("check",{token:t}).then(function(a){if(a[0]===401){setTok(null);show("in");$("signNote").textContent="Please sign in again."}}).catch(function(){})}else show("in");
+  $("signIn").addEventListener("submit",function(e){e.preventDefault();var pw=$("pw").value;$("signNote").textContent="Checking…";
+    post("login",{password:pw}).then(function(a){var s=a[0],j=a[1];if(s!==200)return bad($("signNote"),s,j);$("signNote").textContent="";$("pw").value="";setTok(j.token);
+      if(j.must_change){held=pw;show("pick");$("n1").focus()}else show("pages")}).catch(function(){$("signNote").textContent="Couldn't reach the server. Check your connection."})});
+  $("pick").addEventListener("submit",function(e){e.preventDefault();var a=$("n1").value.trim(),b=$("n2").value.trim();if(a!==b){$("pickNote").textContent="The two new passwords don't match.";return}
+    $("pickNote").textContent="Saving…";post("password",{current:held,next:a}).then(function(r){var s=r[0],j=r[1];if(s!==200)return bad($("pickNote"),s,j);held="";$("n1").value="";$("n2").value="";$("pickNote").textContent="";setTok(j.token);show("pages")}).catch(function(){$("pickNote").textContent="Couldn't reach the server. Check your connection."})});
+  $("out").addEventListener("click",function(){setTok(null);show("in")});
+})();
+</script>
+</body>
+</html>
