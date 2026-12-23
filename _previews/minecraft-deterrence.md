@@ -41,7 +41,9 @@ It's Daniel's realm, and he could make a rule against all this tomorrow. He'd ra
 
 I think he's right to leave it open. If war were forbidden, leaving your neighbor's castle alone would just be following the rules. On this realm it's a decision each player keeps making, with a chest of skulls in the next room.
 
-What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. One of Daniel's friends, known in the chat as The Prankster, is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even a man called The Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
+What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. Daniel started Spawn City, a walled city at the center of the map where anyone is welcome to build. His friends, to use their names from the chat, have places of their own. Coordinator & slave has Grass Valley, an enormous suburb where every building has to match the theme. The Architect & Lumberjack has Amsterdam, and The Prankster has Witherville, which is quite a name for a town on this realm. King of the Castle, naturally, has a castle. Even the General has a place to protect. He calls it Create, and he built it about as far from Spawn City as anyone has gone.
+
+The Prankster may have the most at stake. He is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even someone called The Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
 
 Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
 
@@ -49,7 +51,7 @@ Daniel is working on something to make the trip simpler still: a train station, 
 
 ## So far, so good
 
-It isn't a perfect system. The wither under Daniel's build shows that deterrence works until somebody decides not to be deterred. But the realm is coming up on nine years old, and it has towns, a walled city and a castle still standing in it.
+It isn't a perfect system. The wither under Daniel's build shows that deterrence works until somebody decides not to be deterred. But the realm is coming up on nine years old, and all of those places are still standing.
 
 ## Leave it where it is
 
