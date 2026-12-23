@@ -59,6 +59,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - comments-api
+  - tools
   - Dockerfile
   - Caddyfile
 

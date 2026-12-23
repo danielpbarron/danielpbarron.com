@@ -21,6 +21,17 @@ Commit it (the GitHub web editor works fine) and the site rebuilds within a minu
 
 A post in `_previews/` (same front matter, plus `permalink: /preview/short-title/`) is published at that address but left off the home page, archive, feed and sitemap, and asks search engines not to index it. Once it's approved, move it to `_posts/` and delete the `permalink` line.
 
+## Link preview images
+
+Every public page has its own link preview (the card that shows when the link is shared in a chat): the top of the page as a sheet of paper on a light desk. After publishing a post or changing a page, redraw them and commit the result along with the change:
+
+```sh
+bundle exec jekyll build
+node tools/link-previews/make.js
+```
+
+Only new and changed pages are drawn (a new post also changes the home, archive and topics pages). A page with no image still works, but its link shows without a picture. Unlisted previews and the hidden owner pages are skipped, and `/library/` has its own image set by hand in `library/index.html`.
+
 ## Turning on GitHub Pages
 
 Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
