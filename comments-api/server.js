@@ -133,7 +133,24 @@ async function createComment(req, res, cors) {
 // ---- Moderation page (password protected, HTTP Basic auth) ----
 // Daniel's owner password (set from the watch list) unlocks this page. Until he sets it, the
 // old ADMIN_PASSWORD still works. Wrong tries count toward the same lockout as the watch list.
+// Signing in on the dashboard also opens this page: the dashboard posts its session to
+// /admin/session, which keeps it in a private cookie. A password change signs it out too.
+const ADMIN_COOKIE = "wl_admin";
+function cookieTok(req) {
+  const m = new RegExp("(?:^|;\\s*)" + ADMIN_COOKIE + "=([0-9a-f]{64})").exec(req.headers.cookie || "");
+  return m ? m[1] : null;
+}
+async function adminSession(req, res) {
+  if (req.method !== "POST") { res.writeHead(303, { Location: "/admin" }); return res.end(); }
+  const o = req.headers.origin;
+  if (!o || !ALLOWED_ORIGINS.includes(o)) return send(res, 403, "Bad origin.");
+  const t = new URLSearchParams(await readBody(req)).get("token");
+  const h = { Location: "/admin", "Cache-Control": "no-store" };
+  if (sessionOk(t)) h["Set-Cookie"] = `${ADMIN_COOKIE}=${t}; Path=/admin; Max-Age=${60 * 60 * 24 * 90}; HttpOnly; Secure; SameSite=Lax`;
+  res.writeHead(303, h); return res.end();
+}
 function authed(req) {
+  if (sessionOk(cookieTok(req))) return { ok: true };
   const m = /^Basic (.+)$/.exec(req.headers.authorization || "");
   if (!m) return { ok: false };
   const pass = Buffer.from(m[1], "base64").toString().split(":").slice(1).join(":");
@@ -455,6 +472,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/watch/check") return await watch(req, res, cors, "check");
     if (url.pathname === "/api/watch/password") return await watch(req, res, cors, "password");
     if (url.pathname === "/admin") return await admin(req, res);
+    if (url.pathname === "/admin/session") return await adminSession(req, res);
     if (url.pathname === "/moderate") return await moderate(req, res, url);
     if (url.pathname === "/webmention" && req.method === "POST") return await webmention(req, res);
     if (url.pathname === "/xmlrpc" && req.method === "POST") return await pingback(req, res);

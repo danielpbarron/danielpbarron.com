@@ -95,6 +95,15 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   assert.equal((await wp("get", { token: T2 })).status, 200);
   assert.equal((await wp("check", { token: T2 })).status, 200, "session check for the dashboard");
   assert.equal((await wp("check", { token: T1 })).status, 401);
+  // Signing in on the dashboard opens the moderation page without a second password.
+  const hand = (t, origin = O) => fetch(B + "/admin/session", { method: "POST", redirect: "manual", headers: { Origin: origin, "Content-Type": "application/x-www-form-urlencoded" }, body: "token=" + t });
+  r = await hand(T2); assert.equal(r.status, 303); const ck = (r.headers.get("set-cookie") || "").split(";")[0];
+  assert.match(ck, /^wl_admin=[0-9a-f]{64}$/, "handoff sets the admin cookie"); assert.match(r.headers.get("set-cookie"), /HttpOnly/);
+  assert.equal((await fetch(B + "/admin", { headers: { Cookie: ck } })).status, 200, "admin opens with the dashboard session");
+  r = await fetch(B + "/admin", { method: "POST", redirect: "manual", headers: { Cookie: ck, Origin: B, "Content-Type": "application/x-www-form-urlencoded" }, body: "id=999999&action=hide" }); assert.equal(r.status, 303, "admin actions work with the cookie");
+  r = await hand(T1); assert.equal(r.headers.get("set-cookie"), null, "no cookie for an old session");
+  assert.equal((await hand(T2, "https://evil.example")).status, 403, "handoff only from the blog");
+  assert.equal((await fetch(B + "/admin", { headers: { Cookie: "wl_admin=" + "0".repeat(64) } })).status, 401);
   assert.equal((await wp("login", { password: WATCH_TEST_PW })).status, 401, "old password no longer works");
   r = await wp("login", { password: NEWPW }); j = await r.json(); assert.equal(j.must_change, false);
   for (let i = 0; i < 4; i++) assert.equal((await wp("login", { password: "nope" })).status, 401);

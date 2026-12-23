@@ -53,7 +53,7 @@ li a b{display:block;font-size:20px}
 
 <section id="pages" hidden>
   <ul>
-{% for p in site.data.private_pages %}    <li><a href="{{ p.url }}"><b>{{ p.title }}</b><span class="mute">{{ p.note }}</span></a></li>
+{% for p in site.data.private_pages %}    <li><a href="{{ p.url }}"{% if p.handoff %} data-handoff="{{ p.handoff }}"{% endif %}><b>{{ p.title }}</b><span class="mute">{{ p.note }}</span></a></li>
 {% endfor %}  </ul>
   <div class="row"><span class="mute">Signed in on this device.</span><button class="quiet" id="out" type="button">Sign out</button></div>
 </section>
@@ -67,6 +67,9 @@ li a b{display:block;font-size:20px}
   function setTok(t){try{t?localStorage.setItem("wl_tok",t):localStorage.removeItem("wl_tok")}catch(e){}}
   function show(which){$("signIn").hidden=which!=="in";$("pick").hidden=which!=="pick";$("pages").hidden=which!=="pages"}
   function bad(el,s,j){if(s===429)el.textContent=j.error||"Too many wrong tries. Try again later.";else if(s===401)el.textContent=(j.error||"That's not it.")+(j.tries_left?" "+j.tries_left+(j.tries_left===1?" try":" tries")+" left before a lockout.":"");else if(s===400)el.textContent=j.error||"That didn't work.";else el.textContent="Couldn't reach the server. Check your connection."}
+  // Links marked data-handoff open on the comment service, signed in with this device's session.
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-handoff]");var t=tok();if(!a||!t)return;e.preventDefault();
+    var f=document.createElement("form");f.method="post";f.action=a.getAttribute("data-handoff");var i=document.createElement("input");i.type="hidden";i.name="token";i.value=t;f.appendChild(i);document.body.appendChild(f);f.submit();f.remove()});
   var held="";
   var t=tok();
   if(t){show("pages");post("check",{token:t}).then(function(a){if(a[0]===401){setTok(null);show("in");$("signNote").textContent="Please sign in again."}}).catch(function(){})}else show("in");
