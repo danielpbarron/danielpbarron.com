@@ -16,7 +16,7 @@ const other = http.createServer((req, res) => {
 // A throwaway password for the watch list; the real one never appears in this repo.
 const WATCH_TEST_PW = "pw" + crypto.randomBytes(8).toString("hex");
 const WATCH_TEST_KEY = crypto.createHash("sha256").update("watch-list-key|" + WATCH_TEST_PW).digest("hex");
-const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), WATCH_LOCK_MINUTES: "0.01", PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), WATCH_LOCK_MINUTES: "0.01", CATALOG_KEY: "test-catalog-key", PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
 const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
 const old = () => Date.now() - 10000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -95,6 +95,9 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   assert.equal((await wp("get", { token: T2 })).status, 200);
   assert.equal((await wp("check", { token: T2 })).status, 200, "session check for the dashboard");
   assert.equal((await wp("check", { token: T1 })).status, 401);
+  { const r = await wp("catalog-key", { token: T2 }); assert.equal(r.status, 200, "catalog key after sign-in"); assert.equal((await r.json()).key, "test-catalog-key"); }
+  assert.equal((await wp("catalog-key", { token: T1 })).status, 401, "no catalog key for an old session");
+  assert.equal((await wp("catalog-key", {})).status, 401, "no catalog key without sign-in");
   assert.equal((await wp("login", { password: WATCH_TEST_PW })).status, 401, "old password no longer works");
   r = await wp("login", { password: NEWPW }); j = await r.json(); assert.equal(j.must_change, false);
   for (let i = 0; i < 4; i++) assert.equal((await wp("login", { password: "nope" })).status, 401);
