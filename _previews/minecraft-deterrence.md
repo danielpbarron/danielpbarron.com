@@ -41,7 +41,7 @@ It's Daniel's realm, and he could make a rule against all this tomorrow. He'd ra
 
 I think he's right to leave it open. If war were forbidden, leaving your neighbor's castle alone would just be following the rules. On this realm it's a decision each player keeps making, with a chest of skulls in the next room.
 
-What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. One of Daniel's friends is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. A man with hundreds of barrels has good reasons to stay on friendly terms with people who own skulls.
+What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. One of Daniel's friends, who goes by the Prankster in the group's chat, is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even a man called the Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
 
 Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
 
