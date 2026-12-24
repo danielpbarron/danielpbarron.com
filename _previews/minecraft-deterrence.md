@@ -21,6 +21,11 @@ In the meantime, everyone keeps their weapons.
 
 One of the worst things you can do to someone in Minecraft is build a wither in their house. A wither is a flying, three-headed monster that breaks the blocks it touches and attacks nearly everything alive. The game never sends one on its own. A player has to make it, out of four blocks of soul sand and three skulls taken from wither skeletons, which seldom drop them.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-wither-statue.jpg" alt="A towering statue of a wither, black with three heads and glowing eyes, seen from the ground at dusk" loading="lazy">
+  <figcaption>What a wither looks like. This one is only a statue, built by a player who goes by The Prankster in the group's chat.</figcaption>
+</figure>
+
 So the players on Daniel's realm save up skulls. He compares it to stockpiling uranium or plutonium for nuclear weapons, "because that's like one of the most destructive things you could possibly do to somebody." One wither would wreck a build. Someone who wanted to be thorough could put together several and leave, and that spot on the map would become a crater, maybe all the way down to bedrock.
 
 The comparison holds up better than he may have intended. Skulls have a peaceful use too: a wither you manage to kill drops a star, and the star powers a beacon that helps everyone standing near it.[^star] A chest full of skulls could be a weapons program or a public works project, and from the outside you can't tell which.
