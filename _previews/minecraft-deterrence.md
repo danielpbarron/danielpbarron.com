@@ -60,6 +60,11 @@ What keeps them deciding that way, as I read it, is that everyone has something 
 
 The Prankster may have the most at stake. He is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even someone called The Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-barrels.jpg" alt="A dark room with a red floor and rows of barrels, each with a framed picture of a different block on the front" loading="lazy">
+  <figcaption>Part of The Prankster's collection.</figcaption>
+</figure>
+
 Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
 
 Daniel is working on something to make the trip simpler still: a train station, the first of a network that would carry you through the Nether while you sit in a minecart. It isn't running yet. Once enough of it works to take passengers, it will get an article of its own.
