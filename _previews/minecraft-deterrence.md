@@ -46,22 +46,43 @@ It's Daniel's realm, and he could make a rule against all this tomorrow. He'd ra
 
 I think he's right to leave it open. If war were forbidden, leaving your neighbor's castle alone would just be following the rules. On this realm it's a decision each player keeps making, with a chest of skulls in the next room.
 
-What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. Daniel started Spawn City, a walled city at the center of the map where anyone is welcome to build. His friends, to use their names from the chat, have places of their own. Coordinator & slave has Grass Valley, an enormous suburb where every building has to match the theme. The Architect & Lumberjack has Amsterdam, and The Prankster has Witherville, which is quite a name for a town on this realm. King of the Castle, naturally, has a castle. Even the General has a place to protect. He calls it Create, and he built it about as far from Spawn City as anyone has gone.
+What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. Daniel started Spawn City, a walled city at the center of the map where anyone is welcome to build.[^spawn] Its glass tower stands on the exact spot where new players arrive in the world, and where anyone who dies without a bed to wake up in comes back.
+
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-spawn-tower.jpg" alt="A tall glass and dark brick tower rising over golden wheat fields, with stone buildings and a pool in front" loading="lazy">
+  <figcaption>Daniel's tower in Spawn City.</figcaption>
+</figure>
+
+His friends, to use their names from the chat, have places of their own. King of the Castle, naturally, has a castle, which you can see from the top of the tower.
+
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-castle-view.jpg" alt="A view from high up over wheat fields and buildings, with a castle flying a flag on a hill in the misty distance" loading="lazy">
+  <figcaption>Looking out from the tower, with the castle in the distance.</figcaption>
+</figure>
+
+Coordinator & slave has Grass Valley, an enormous suburb where every building has to match the theme.
 
 <figure>
   <img src="/assets/images/2026-12-24-minecraft-grass-valley.jpg" alt="A suburb of colorful houses with gray roofs seen from the air, with pink cherry trees, straight paths and a red helicopter overhead" loading="lazy">
-  <figcaption>Grass Valley, by Coordinator &amp; slave.</figcaption>
+  <figcaption>Grass Valley.</figcaption>
 </figure>
+
+The Architect & Lumberjack has Amsterdam, with canals and a windmill.
 
 <figure>
   <img src="/assets/images/2026-12-24-minecraft-amsterdam.jpg" alt="Tall narrow buildings in brick, blue and yellow above a stone canal wall, with wooden steps leading down to the water" loading="lazy">
-  <figcaption>Amsterdam, by The Architect &amp; Lumberjack.</figcaption>
+  <figcaption>Amsterdam.</figcaption>
 </figure>
+
+The Prankster has Witherville, which is quite a name for a town on this realm.
 
 <figure>
   <img src="/assets/images/2026-12-24-minecraft-witherville.jpg" alt="A night view down into a red courtyard sunk below the water, with rings of lights, red statues along the walls and a glowing purple portal" loading="lazy">
-  <figcaption>Witherville, by The Prankster.</figcaption>
+  <figcaption>Witherville at night.</figcaption>
 </figure>
+
+Even the General has a place to protect. He calls it Create, and he built it about as far from Spawn City as anyone has gone.
+
 
 The Prankster may have the most at stake. He is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even someone called The Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
 
@@ -100,3 +121,7 @@ As for the wither, Daniel has made his peace with it. The gray sky has become a 
 "Maybe don't kill it," he says, "because it's kind of cool."
 
 [^star]: It's called a Nether Star, and Mojang, the company that makes Minecraft, says that [killing a wither is the only way to get one](https://www.minecraft.net/en-us/article/meet-wither).
+
+[^spawn]: Another view from the tower, with the river that runs through the city and some of what's outside the walls.
+
+    ![A view from above of a tall stone building, a river between stone walls, a white glass-fronted building and wheat fields, with trees and a round tower beyond](/assets/images/2026-12-24-minecraft-spawn-city.jpg)
