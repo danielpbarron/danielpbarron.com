@@ -28,6 +28,11 @@ One of the worst things you can do to someone in Minecraft is build a wither in 
 
 So the players on Daniel's realm save up skulls. He compares it to stockpiling uranium or plutonium for nuclear weapons, "because that's like one of the most destructive things you could possibly do to somebody." One wither would wreck a build. Someone who wanted to be thorough could put together several and leave, and that spot on the map would become a crater, maybe all the way down to bedrock.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-skulls.jpg" alt="An open storage box labeled Daniel, full of ores, gems and other valuables, with a stack of wither skeleton skulls highlighted" loading="lazy">
+  <figcaption>Daniel's own stockpile, kept with his diamonds and emeralds.</figcaption>
+</figure>
+
 The comparison holds up better than he may have intended. Skulls have a peaceful use too: a wither you manage to kill drops a star, and the star powers a beacon that helps everyone standing near it.[^star] A chest full of skulls could be a weapons program or a public works project, and from the outside you can't tell which.
 
 ## The one that went off
