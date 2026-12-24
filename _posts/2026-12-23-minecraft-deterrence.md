@@ -1,8 +1,6 @@
 ---
 layout: post
 title: "Nuclear deterrence in Minecraft"
-date: 2026-12-23
-permalink: /preview/minecraft-deterrence/
 tags: [games, minecraft]
 ---
 Since the beginning of 2018, Daniel has been paying for a private Minecraft world, which the game calls a realm. It's plain survival on hard mode, with no mods, and his friends are all welcome to play in it.
