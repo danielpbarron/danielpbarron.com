@@ -37,8 +37,6 @@ header.hero{background:var(--hero);color:var(--heroInk);padding:22px 0 26px}
 .screen .lab{font-size:13px;color:#ffb3a4;font-weight:600}
 .screen .show{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.08;margin:6px 0 2px}
 .screen .ep{font-size:18px;color:#cfe0de}
-.screen .show a{color:inherit;text-decoration:none}.screen .show a[href]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#4b7076}
-.screen .then{font-size:15px;color:#a9c1bf;margin-top:8px}
 .screen .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
 .screen button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-size:17px;padding:0 22px}
 .screen button.ghost{background:transparent;color:#fff;border-color:#4b7076}
@@ -128,12 +126,11 @@ ol.roadl{list-style:none;margin:8px 0 0;padding:0}ol.roadl li{display:flex;align
     <p class="sub">One episode of every show each round, from the episode you're on. Finished shows stay in and start over.</p>
     <div class="screen" id="screen">
       <div class="lab" id="nxLab">Next up</div>
-      <div class="show"><a id="nxShow">Loading your list…</a></div>
+      <div class="show" id="nxShow">Loading your list…</div>
       <div class="ep" id="nxEp"></div>
-      <div class="then" id="nxThen"></div>
       <div class="row">
-        <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Play next</a>
-        <button class="go" id="nxGo">Skip</button>
+        <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Open in TV app</a>
+        <button class="go" id="nxGo">Mark watched</button>
         <button class="ghost" id="nxNo" hidden>Don't have</button>
         <button class="ghost" id="nxOpen">Show this round</button>
         <button class="ghost" id="nxRoad" hidden>Road trip</button>
@@ -626,10 +623,10 @@ function rounds(){
   }
   return [...out.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items])=>({n:key,key,items,label:season?"Season "+Math.floor(key/1000)+", episode "+(key%1000):key?"Round "+key:"Earlier episodes"}));
 }
-let R=[],CUR=null,NEXT=null,THEN=null,open=new Set(),showAll=new Set();
+let R=[],CUR=null,NEXT=null,open=new Set(),showAll=new Set();
 function compute(){
-  R=rounds();CUR=null;NEXT=null;THEN=null;
-  for(const r of R)for(const it of r.items){if(it[2])continue;if(!NEXT){CUR=r;NEXT=it}else{THEN=it;return}}
+  R=rounds();CUR=null;NEXT=null;
+  for(const r of R){const it=r.items.find(i=>!i[2]);if(it){CUR=r;NEXT=it;break}}
 }
 const epLabel=ep=>"S"+ep.s+" E"+ep.e;
 const $=i=>document.getElementById(i);
@@ -638,9 +635,9 @@ function hero(){
   let left=0,shows=0;
   for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;const c=curOf(x);if(c&&!c.wait)shows++}
   $("stLeft").textContent=left.toLocaleString();$("stShows").textContent=shows;
-  if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(isW(x,ep)?" · Seen before":"")+(x.g==="other"?" · In your library":"");$("nxShow").href=tvUrl(x);$("nxThen").textContent=THEN?"Then "+THEN[0].t+", "+epLabel(THEN[1]):"";$("nxNote").textContent="Play next marks this one watched and opens "+(THEN?THEN[0].t:"the next show")+" in the TV app. Skip marks it watched and stays here. To open this one, tap its name.";
-    $("stRound").textContent=CUR.label.startsWith("Season")?"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000):CUR.key;$("stRoundL").textContent="current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;if(THEN)$("nxPlay").href=tvUrl(THEN[0]);$("nxPlay").hidden=!THEN;$("nxNote").hidden=false;$("nxNo").hidden=false;$("nxRoad").hidden=false}
-  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="No shows in the rotation";$("nxEp").textContent="";$("nxThen").textContent="";$("nxShow").removeAttribute("href");$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true;$("nxRoad").hidden=true}
+  if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(isW(x,ep)?" · Seen before":"")+(x.g==="other"?" · In your library":"");$("nxNote").textContent="Opens the show in the TV app on this iPad or iPhone. "+(isW(x,ep)?"You've seen this one, so pick "+epLabel(ep)+" there; Play may start somewhere else.":"Tap Play there, and it starts the episode after the last one you watched.");
+    $("stRound").textContent=CUR.label.startsWith("Season")?"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000):CUR.key;$("stRoundL").textContent="current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false;$("nxNo").hidden=false;$("nxRoad").hidden=false}
+  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="No shows in the rotation";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true;$("nxRoad").hidden=true}
 }
 function q(){return $("q").value.trim().toLowerCase()}
 function grp(){return $("grp").value}
@@ -793,10 +790,6 @@ function renderRoad(){const el=$("road");if(el.hidden)return;const out=[];
 $("nxRoad").onclick=()=>{const el=$("road");el.hidden=!el.hidden;renderRoad();if(!el.hidden)el.scrollIntoView({block:"start"})};
 $("nxNo").onclick=()=>{if(!NEXT)return;setNh(NEXT[0],NEXT[1],true);render()};
 $("nxGo").onclick=()=>{if(!NEXT)return;advance(NEXT[0]);render()};
-// A real link, so the tap opens the TV app. Its address must not change until the tap has gone through, and the page may be
-// put to sleep right after, so the turn is saved at once and the screen is redrawn a moment later.
-let going=false;
-$("nxPlay").onclick=e=>{if(!NEXT||going){e.preventDefault();return}going=true;advance(NEXT[0]);localNow();clearTimeout(pt);wpush();setTimeout(()=>{going=false;render()},600)};
 $("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
 $("within").onchange=e=>{ST.within=e.target.value==="date"?"date":"random";saveST();render()};
 $("order").onchange=e=>{ST.order=e.target.value==="season"?"season":"run";open.clear();showAll.clear();saveST();render()};
