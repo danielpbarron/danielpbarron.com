@@ -30,7 +30,7 @@ So the players on Daniel's realm save up skulls. He compares it to stockpiling u
 
 <figure>
   <img src="/assets/images/2026-12-24-minecraft-skulls.jpg" alt="An open storage box labeled Daniel, full of ores, gems and other valuables, with a stack of wither skeleton skulls highlighted" loading="lazy">
-  <figcaption>Daniel's own stockpile, kept with his diamonds and emeralds.</figcaption>
+  <figcaption>Daniel's own stockpile, kept with his diamonds and emeralds: 52 skulls, enough for 17 withers.</figcaption>
 </figure>
 
 The comparison holds up better than he may have intended. Skulls have a peaceful use too: a wither you manage to kill drops a star, and the star powers a beacon that helps everyone standing near it.[^star] A chest full of skulls could be a weapons program or a public works project, and from the outside you can't tell which.
