@@ -7,7 +7,18 @@
   <meta name="theme-color" content="#f4f2fc" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17162a" media="(prefers-color-scheme: dark)">
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  {% capture seo %}{% seo %}{% endcapture %}{% assign preview = site.data.link_previews[page.url] %}
+  {% capture seo %}{% seo %}{% endcapture %}
+  {%- comment -%} Keep footnotes out of the description shown on link previews. {%- endcomment -%}
+  {%- if page.description == nil and page.excerpt contains 'footnote' -%}
+  {%- assign with_notes = seo | split: '<meta name="description" content="' | last | split: '" />' | first -%}
+  {%- capture without_notes %}{% include plain-excerpt.html html=page.excerpt %}{% endcapture -%}
+  {%- assign without_notes = without_notes | truncatewords: 100, "…" | escape_once -%}
+  {%- assign seo = seo | replace: with_notes, without_notes -%}
+  {%- comment -%} The same text again in the JSON-LD block, which spells & as \u0026. {%- endcomment -%}
+  {%- assign with_notes = with_notes | replace: '&', '\u0026' -%}
+  {%- assign without_notes = without_notes | replace: '&', '\u0026' -%}
+  {%- assign seo = seo | replace: with_notes, without_notes -%}
+  {%- endif -%}{% assign preview = site.data.link_previews[page.url] %}
   {% if preview and page.image == nil %}{{ seo | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' }}
   {% assign preview_url = '/assets/images/previews/' | append: preview | absolute_url %}<meta property="og:image" content="{{ preview_url }}">
   <meta property="og:image:type" content="image/jpeg">

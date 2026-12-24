@@ -1,0 +1,18 @@
+{%- comment -%}
+  A post's opening paragraph as plain text, without its footnotes: no markers,
+  and no note text (Jekyll adds the notes to the end of an excerpt).
+  Used for link previews, the home page and the feed.
+  Usage: {% include plain-excerpt.html html=post.excerpt %}
+{%- endcomment -%}
+{%- assign body = include.html | split: '<div class="footnotes"' | first | split: '<ol class="footnotes"' | first -%}
+{%- assign parts = body | split: '<sup' -%}
+{%- capture text -%}
+{%- for part in parts -%}
+{%- assign marker = part | split: '</sup>' | first -%}
+{%- if forloop.first -%}{{ part }}
+{%- elsif marker contains 'footnote' -%}{{ part | remove_first: marker | remove_first: '</sup>' }}
+{%- else -%}<sup{{ part }}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{- text | strip_html | normalize_whitespace -}}

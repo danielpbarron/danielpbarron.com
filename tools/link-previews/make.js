@@ -43,7 +43,9 @@ function pages() {
     const legacy = html.includes('class="post legacy"');
     const top = html.slice(html.indexOf('<body')).replace(/\?v=\d+/g, '').slice(0, 5000);
     // Archived posts don't get redrawn over small style changes: there are hundreds.
-    const hash = crypto.createHash('sha256').update(LOOK + top + (legacy ? '' : css)).digest('hex').slice(0, 8);
+    // The extra text redraws the posts first drawn with footnote markers showing.
+    const noMarkers = !legacy && top.includes('id="fnref:') ? 'no footnote markers' : '';
+    const hash = crypto.createHash('sha256').update(LOOK + top + (legacy ? '' : css) + noMarkers).digest('hex').slice(0, 8);
     const slug = url.replace(/^\/|\/$/g, '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'home';
     found.push({ url, file, image: `${slug}-${hash}.jpg` });
   }
@@ -82,6 +84,7 @@ async function draw(todo) {
         return [...document.fonts].some((f) => f.family.includes('Source Serif 4') && f.status === 'loaded');
       });
       if (!fontsReady) throw new Error(`The web fonts did not load for ${item.url}`);
+      await page.addStyleTag({ content: 'sup[id^="fnref"], a.footnote-link { display: none !important; }' });
       const shot = await page.screenshot({ type: 'png' });
       await frame.evaluate((src) => {
         const img = document.querySelector('img');
