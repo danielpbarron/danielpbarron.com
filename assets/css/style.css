@@ -91,6 +91,9 @@ a:hover { text-decoration-thickness: 2px; }
 .prose h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.25rem; }
 .prose img { max-width: 100%; height: auto; display: block; margin: 2rem auto; border-radius: 4px; }
+.prose figure { margin: 2rem 0; }
+.prose figure img { margin: 0 auto; }
+.prose figcaption { margin-top: .5rem; text-align: center; font-size: .85rem; opacity: .75; }
 .prose blockquote {
   margin: 1.75rem 0; padding: 1rem 1.25rem; background: var(--quote-bg);
   border-left: 3px solid var(--accent); font-style: italic;

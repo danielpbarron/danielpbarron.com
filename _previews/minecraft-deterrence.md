@@ -43,6 +43,21 @@ I think he's right to leave it open. If war were forbidden, leaving your neighbo
 
 What keeps them deciding that way, as I read it, is that everyone has something they'd hate to lose. Daniel started Spawn City, a walled city at the center of the map where anyone is welcome to build. His friends, to use their names from the chat, have places of their own. Coordinator & slave has Grass Valley, an enormous suburb where every building has to match the theme. The Architect & Lumberjack has Amsterdam, and The Prankster has Witherville, which is quite a name for a town on this realm. King of the Castle, naturally, has a castle. Even the General has a place to protect. He calls it Create, and he built it about as far from Spawn City as anyone has gone.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-grass-valley.jpg" alt="A suburb of colorful houses with gray roofs seen from the air, with pink cherry trees, straight paths and a red helicopter overhead" loading="lazy">
+  <figcaption>Grass Valley, by Coordinator &amp; slave.</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-amsterdam.jpg" alt="Tall narrow buildings in brick, blue and yellow above a stone canal wall, with wooden steps leading down to the water" loading="lazy">
+  <figcaption>Amsterdam, by The Architect &amp; Lumberjack.</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-witherville.jpg" alt="A night view down into a red courtyard sunk below the water, with rings of lights, red statues along the walls and a glowing purple portal" loading="lazy">
+  <figcaption>Witherville, by The Prankster.</figcaption>
+</figure>
+
 The Prankster may have the most at stake. He is collecting every block in the game, a full barrel of each, and has filled hundreds of barrels so far. Even someone called The Prankster, once he owns hundreds of barrels, has good reasons to stay on friendly terms with people who own skulls.
 
 Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
