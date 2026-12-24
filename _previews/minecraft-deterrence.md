@@ -84,6 +84,11 @@ Some of what they'd lose is shared. The players have a system of tunnels through
 
 Daniel is working on something to make the trip simpler still: a train station, the first of a network that would carry you through the Nether while you sit in a minecart. It isn't running yet. Once enough of it works to take passengers, it will get an article of its own.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-train-station.jpg" alt="A large room of green copper bricks with glass walls, rails looping around the floor and an empty minecart" loading="lazy">
+  <figcaption>Inside the unfinished station. Riders will circle here until the machine works out where to send them.</figcaption>
+</figure>
+
 ## So far, so good
 
 It isn't a perfect system. The wither under Daniel's build shows that deterrence works until somebody decides not to be deterred. But the realm is coming up on nine years old, and all of those places are still standing.
