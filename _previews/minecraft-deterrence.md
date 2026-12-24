@@ -35,6 +35,11 @@ That was years ago, and the wither is still alive. Daniel has gone looking for i
 
 They know it's there because of the sky. When you walk across the surface and reach the wither's part of the map, the sky turns gray.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-gray-sky.jpg" alt="A tall, narrow gray stone building inside a wooden fence, under a dark gray sky" loading="lazy">
+  <figcaption>What Daniel was building when the General attacked. The sky is dark because the wither is still down there.</figcaption>
+</figure>
+
 ## Why not just ban it?
 
 It's Daniel's realm, and he could make a rule against all this tomorrow. He'd rather not. "I don't want to be starting a war with somebody," he says. "But theoretically that's on the table." He doesn't want to rule it out, because "that sounds like it could be a fun thing for somebody to do."
