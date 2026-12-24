@@ -72,6 +72,11 @@ The Prankster may have the most at stake. He is collecting every block in the ga
 
 Some of what they'd lose is shared. The players have a system of tunnels through the Nether, the game's underworld, where every block you travel counts for eight on the surface. The tunnels reach all the places people have built, and they're big enough to ride a horse through, so you can get across the world quickly.
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-nether-tunnel.jpg" alt="A long, narrow tunnel through red rock, lit by lanterns, with two rail tracks running into the distance" loading="lazy">
+  <figcaption>One of the Nether tunnels. The tracks are left over from an earlier idea of Daniel's and won't be part of the train station.</figcaption>
+</figure>
+
 Daniel is working on something to make the trip simpler still: a train station, the first of a network that would carry you through the Nether while you sit in a minecart. It isn't running yet. Once enough of it works to take passengers, it will get an article of its own.
 
 ## So far, so good
