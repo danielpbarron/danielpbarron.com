@@ -37,6 +37,8 @@ header.hero{background:var(--hero);color:var(--heroInk);padding:22px 0 26px}
 .screen .lab{font-size:13px;color:#ffb3a4;font-weight:600}
 .screen .show{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.08;margin:6px 0 2px}
 .screen .ep{font-size:18px;color:#cfe0de}
+.screen .show a{color:inherit;text-decoration:none}.screen .show a[href]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#4b7076}
+.screen .then{font-size:15px;color:#a9c1bf;margin-top:8px}
 .screen .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
 .screen button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-size:17px;padding:0 22px}
 .screen button.ghost{background:transparent;color:#fff;border-color:#4b7076}
@@ -85,6 +87,8 @@ li.nx{background:var(--nxbg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
 .grid label{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;min-height:52px;font-size:14px;cursor:pointer;gap:2px}
 .grid label.w{background:var(--acc2);color:var(--bg);border-color:var(--acc2)}
+.grid label.on{outline:3px solid var(--acc);outline-offset:1px}
+.on>select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px}.on>label{display:block;font-weight:600;margin:4px 0}
 .grid label.soon{opacity:.5;cursor:default}
 .grid input{width:18px;height:18px;accent-color:var(--acc);margin:0}
 .set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
@@ -98,7 +102,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
 .hide{display:none!important}
 .more{width:100%;margin-top:8px}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
-.screen a.play{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:10px;background:#fff;color:#10292d;font-weight:700;font-size:17px;text-decoration:none}
+.screen a.play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:10px;background:#fff;color:#10292d;font-weight:700;font-size:17px;text-decoration:none}
 .screen .tvnote{font-size:14px;opacity:.8;margin:10px 0 0;position:relative;z-index:1}
 ul.eps li{display:flex;align-items:center}
 ul.eps li label.ep{flex:1}
@@ -121,22 +125,23 @@ ol.roadl{list-style:none;margin:8px 0 0;padding:0}ol.roadl li{display:flex;align
 <header class="hero">
   <div class="wrap">
     <h1>Watch rotation</h1>
-    <p class="sub">Episode 1 of every show, then episode 2 of every show, and on down the line.</p>
+    <p class="sub">One episode of every show each round, from the episode you're on. Finished shows stay in and start over.</p>
     <div class="screen" id="screen">
       <div class="lab" id="nxLab">Next up</div>
-      <div class="show" id="nxShow">Loading your list…</div>
+      <div class="show"><a id="nxShow">Loading your list…</a></div>
       <div class="ep" id="nxEp"></div>
+      <div class="then" id="nxThen"></div>
       <div class="row">
-        <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Open in TV app</a>
-        <button class="go" id="nxGo">Mark watched</button>
+        <a class="play" id="nxPlay" href="https://tv.apple.com/" hidden>Play next</a>
+        <button class="go" id="nxGo">Skip</button>
         <button class="ghost" id="nxNo" hidden>Don't have</button>
         <button class="ghost" id="nxOpen">Show this round</button>
         <button class="ghost" id="nxRoad" hidden>Road trip</button>
       </div>
-      <p class="tvnote" id="nxNote" hidden>Opens the show in the TV app on this iPad or iPhone. Tap Play there, and it starts the episode after the last one you watched.</p>
+      <p class="tvnote" id="nxNote" hidden></p>
     </div>
     <div class="stats">
-      <div><b id="stLeft">–</b><span>episodes left</span></div>
+      <div><b id="stLeft">–</b><span>not yet watched</span></div>
       <div><b id="stShows">–</b><span>shows in rotation</span></div>
       <div><b id="stRound">–</b><span id="stRoundL">current round</span></div>
     </div>
@@ -176,7 +181,7 @@ ol.roadl{list-style:none;margin:8px 0 0;padding:0}ol.roadl li{display:flex;align
       <div id="nhSet"></div>
       <h3 style="margin:18px 0 6px">Change password</h3>
       <form id="pwF" autocomplete="off"><label for="pwCur">Current password</label><input id="pwCur" type="password"><label for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password"><label for="pwNew2">New password again</label><input id="pwNew2" type="password" autocomplete="new-password"><button type="submit">Change password</button><p id="pwN" class="note" role="status"></p><p class="note">Changing it signs out your other devices.</p></form>
-      <p class="note" id="lineNote">Each show gets one episode a round, starting from the next one you haven't watched. Use this if shows get out of step, like after you tick a lot at once.</p>
+      <p class="note" id="lineNote">Each show gets one episode a round, starting from the one you're on. Use this if shows get out of step, like after you tick a lot at once.</p>
       <label for="ol">The Outer Limits</label>
       <select id="ol">
         <option value="outer-limits-1995">1995 series (7 seasons)</option>
@@ -536,31 +541,106 @@ function mat(x){if(!W[x.id])W[x.id]=new Set(x.eps.filter(ep=>dflt(x,ep)).map(ep=
 function setEp(x,ep,v){mat(x);v?W[x.id].add(ep.k):W[x.id].delete(ep.k);dirty(x.id)}
 function progress(x){const r=x.eps.filter(ep=>released(ep)&&!nh(x,ep));return {done:r.filter(ep=>isW(x,ep)).length,tot:r.length}}
 
-// rounds
-function rounds(){
-  const list=SHOWS.filter(included).sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.t.localeCompare(b.t));
-  const m=new Map();
-  for(const x of list)for(const ep of x.eps){if(!released(ep)||nh(x,ep))continue;
-    const key=ST.order==="run"?Math.max(0,pos(x,ep)-((ST.off||{})[x.id]|0)):ep.s*1000+ep.e;
-    if(!m.has(key))m.set(key,[]);m.get(key).push([x,ep])}
-  if(ST.within!=="date")for(const [key,items] of m){const h=x=>{let v=2166136261^key;const s=x.id+"|"+key;for(let i=0;i<s.length;i++){v^=s.charCodeAt(i);v=Math.imul(v,16777619)}v^=v>>>15;v=Math.imul(v,2246822507);v^=v>>>13;return v>>>0};items.sort((a,b)=>h(a[0])-h(b[0])||a[0].id.localeCompare(b[0].id))}
-  return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items],i)=>({n:i+1,key,items,label:ST.order==="run"?(key?"Round "+key:"Earlier episodes"):"Season "+Math.floor(key/1000)+", episode "+(key%1000)}));
+// Where each show is. ST.cur[id] is the episode Daniel is on, kept apart from the watched marks, so a
+// finished show keeps its marks and still takes a turn every round. Fields: k episode, r the round it is up in,
+// l/lw/pr the last turn taken (episode, whether it was already watched, its round) for undo, t the same for
+// season order, w "join whatever round is current", p placed automatically, at when it changed (newest wins in a merge).
+// A show without an entry is on its first unwatched episode, or back on its first episode once it is finished.
+const HORIZON=30;
+let BASE=1;
+const have=x=>x.eps.filter(ep=>!nh(x,ep));
+const firstUnseen=x=>have(x).find(ep=>released(ep)&&!isW(x,ep));
+// A first watch goes on to the next unwatched episode; a rewatch goes straight down the list. Both start over at the end,
+// unless another episode has a release date, which the show then waits for.
+function nextEp(x,ep,first=!isW(x,ep)){
+  const l=have(x),after=l.filter(e=>e.abs>ep.abs);
+  if(!first)return after[0]||l[0];
+  const un=e=>released(e)&&!isW(x,e);
+  return after.find(un)||l.find(e=>e.abs<ep.abs&&un(e))||l.find(e=>!released(e))||l[0];
 }
-let R=[],CUR=null,NEXT=null,open=new Set(),showAll=new Set();
+function curOf(x){
+  const e=(ST.cur||{})[x.id];let ep=e&&x.eps.find(p=>p.k===e.k);
+  if(ep){if(nh(x,ep))ep=nextEp(x,ep);if(!ep)return null;return {ep,r:e.r,float:!!e.w,wait:!released(ep),e}}
+  ep=firstUnseen(x);
+  if(ep)return {ep,r:Math.max(0,pos(x,ep)-((ST.off||{})[x.id]|0)),float:false,wait:false,e:null};
+  const l=have(x);ep=l.find(p=>!released(p))||l[0];
+  return ep?{ep,r:0,float:true,wait:!released(ep),e:null}:null;
+}
+function places(){
+  const m=new Map();for(const x of SHOWS){if(!included(x))continue;const c=curOf(x);if(c&&!c.wait)m.set(x,c)}
+  const cs=[...m.values()],fixed=cs.filter(c=>!c.float).map(c=>c.r);
+  BASE=fixed.length?Math.min(...fixed):Math.max(1,...cs.map(c=>c.r));
+  for(const c of cs)if(c.float)c.r=Math.max(c.r,BASE);
+  return m;
+}
+const seasonKey=ep=>ep.s*1000+ep.e;
+function putCur(x,o){ST.cur=Object.assign({},ST.cur,{[x.id]:Object.assign({at:Date.now()},o)});saveST()}
+// Give every show that joins "whatever round is current" a real place in it, so the round can't end without it.
+function pin(){for(const[x,c]of places())if(c.float){const e=c.e||{p:1,at:0};putCur(x,Object.assign({},e,{k:c.ep.k,r:c.r,w:0}))}}
+function advance(x){
+  pin();const c=curOf(x);if(!c||c.wait)return;
+  const lw=isW(x,c.ep),n=nextEp(x,c.ep);
+  if(!lw)setEp(x,c.ep,true);
+  putCur(x,{k:n.k,r:c.r+1,w:released(n)?0:1,l:c.ep.k,lw:lw?1:0,pr:c.r,t:ST.order==="season"&&CUR?CUR.key:0});
+}
+function undoTurn(x,ep){
+  pin();const e=(ST.cur||{})[x.id];
+  if(e&&e.l===ep.k){if(!e.lw)setEp(x,ep,false);putCur(x,{k:e.l,r:e.pr})}
+  else{setEp(x,ep,false);putCur(x,{k:ep.k,r:BASE})}
+}
+// Ticks made on the Shows tab. Watching the current episode there counts as this round's turn, however many are ticked.
+function tick(x,eps,v){
+  pin();const c=curOf(x),e=c&&c.e,first=c&&!c.wait&&!isW(x,c.ep);
+  if(!v&&eps.length===1&&e&&e.l===eps[0].k&&!e.lw)return undoTurn(x,eps[0]);
+  for(const ep of eps)setEp(x,ep,v);
+  if(!c)return;
+  if(v){if(first&&isW(x,c.ep)){const n=nextEp(x,c.ep,true);putCur(x,{k:n.k,r:Math.max(c.r,Math.min(c.r+1,BASE+1)),w:released(n)?0:1,l:c.ep.k,lw:0,pr:c.r,t:ST.order==="season"&&CUR?CUR.key:0})}return}
+  const f=(!e||e.p)?firstUnseen(x):(first||c.wait)&&eps[0].abs<c.ep.abs?eps[0]:null;
+  if(f)putCur(x,{k:f.k,r:c.wait?BASE:c.r,w:c.wait?1:0});
+}
+function flag(x,k){pin();const c=curOf(x);if(!c)return;const e=Object.assign({},c.e||{});delete e.p;delete e.at;putCur(x,Object.assign(e,{k,r:c.wait?BASE:c.r,w:c.wait?1:0}))}
+
+// Each round is a list of [show, episode, turn already taken]. Rounds after the current one are what comes up if nothing is changed.
+function rounds(){
+  const m=places(),out=new Map();
+  const add=(key,x,ep,done)=>{if(!out.has(key))out.set(key,[]);out.get(key).push([x,ep,done])};
+  const byK=(x,k)=>x.eps.find(ep=>ep.k===k);
+  const seen=[...m].filter(([x,c])=>!isW(x,c.ep));
+  const season=ST.order==="season"&&seen.length>0;
+  if(season){
+    const base=Math.min(...seen.map(([,c])=>seasonKey(c.ep))),taken=new Set();
+    for(const[x,c]of seen){let ep=c.ep,last=0;while(ep&&released(ep)&&!isW(x,ep)&&seasonKey(ep)>last){last=seasonKey(ep);add(last,x,ep,false);if(last===base)taken.add(x);ep=nextEp(x,ep)}}
+    const K=[...out.keys()].sort((a,b)=>a-b).slice(0,HORIZON+1);for(const k of [...out.keys()])if(!K.includes(k))out.delete(k);
+    for(const[x,c]of m){if(!isW(x,c.ep))continue;let ep=c.ep;for(let i=c.e&&c.e.t===base?1:0;i<K.length&&ep&&released(ep);i++){add(K[i],x,ep,false);if(!i)taken.add(x);ep=nextEp(x,ep)}}
+    for(const x of SHOWS){if(!included(x)||taken.has(x))continue;const e=(ST.cur||{})[x.id];
+      const ep=e&&e.t===base?byK(x,e.l):x.eps.find(p=>seasonKey(p)===base&&released(p)&&!nh(x,p)&&isW(x,p));if(ep)add(base,x,ep,true)}
+  }else{
+    for(const[x,c]of m){let ep=c.ep;for(let k=c.r;k<=BASE+HORIZON&&ep&&released(ep);k++){add(k,x,ep,false);ep=nextEp(x,ep)}}
+    for(const x of SHOWS){if(!included(x))continue;const c=curOf(x);if(!c)continue;
+      if(c.e){const e=c.e,ep=e.l&&byK(x,e.l);if(ep&&e.pr>=BASE&&e.pr<=BASE+HORIZON&&e.pr<e.r)add(e.pr,x,ep,true)}
+      else if(!c.float)for(const ep of x.eps){if(!released(ep)||nh(x,ep)||!isW(x,ep))continue;const k=Math.max(0,pos(x,ep)-((ST.off||{})[x.id]|0));if(k>=BASE&&k<c.r)add(k,x,ep,true)}}
+  }
+  for(const[key,items]of out){
+    if(ST.within==="date")items.sort((a,b)=>a[0].p<b[0].p?-1:a[0].p>b[0].p?1:a[0].t.localeCompare(b[0].t));
+    else{const h=x=>{let v=2166136261^key;const s=x.id+"|"+key;for(let i=0;i<s.length;i++){v^=s.charCodeAt(i);v=Math.imul(v,16777619)}v^=v>>>15;v=Math.imul(v,2246822507);v^=v>>>13;return v>>>0};items.sort((a,b)=>h(a[0])-h(b[0])||a[0].id.localeCompare(b[0].id))}
+  }
+  return [...out.entries()].sort((a,b)=>a[0]-b[0]).map(([key,items])=>({n:key,key,items,label:season?"Season "+Math.floor(key/1000)+", episode "+(key%1000):key?"Round "+key:"Earlier episodes"}));
+}
+let R=[],CUR=null,NEXT=null,THEN=null,open=new Set(),showAll=new Set();
 function compute(){
-  R=rounds();CUR=null;NEXT=null;
-  for(const r of R){const it=r.items.find(([x,ep])=>!isW(x,ep));if(it){CUR=r;NEXT=it;break}}
+  R=rounds();CUR=null;NEXT=null;THEN=null;
+  for(const r of R)for(const it of r.items){if(it[2])continue;if(!NEXT){CUR=r;NEXT=it}else{THEN=it;return}}
 }
 const epLabel=ep=>"S"+ep.s+" E"+ep.e;
 const $=i=>document.getElementById(i);
 
 function hero(){
   let left=0,shows=0;
-  for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;if(p.tot-p.done>0)shows++}
+  for(const x of SHOWS){if(!included(x))continue;const p=progress(x);left+=p.tot-p.done;const c=curOf(x);if(c&&!c.wait)shows++}
   $("stLeft").textContent=left.toLocaleString();$("stShows").textContent=shows;
-  if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(x.g==="other"?" · In your library":"");
-    $("stRound").textContent=ST.order==="run"?CUR.key:"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000);$("stRoundL").textContent=ST.order==="run"?"current round":"current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;$("nxPlay").href=tvUrl(x);$("nxPlay").textContent=LINKS[x.t]?"Open in TV app":"Find in TV app";$("nxPlay").hidden=false;$("nxNote").hidden=false;$("nxNo").hidden=false;$("nxRoad").hidden=false}
-  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="Nothing left to watch";$("nxEp").textContent="";$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true;$("nxRoad").hidden=true}
+  if(NEXT){const[x,ep]=NEXT;$("nxLab").textContent="Next up · "+CUR.label;$("nxShow").textContent=x.t;$("nxEp").textContent=epLabel(ep)+(isW(x,ep)?" · Seen before":"")+(x.g==="other"?" · In your library":"");$("nxShow").href=tvUrl(x);$("nxThen").textContent=THEN?"Then "+THEN[0].t+", "+epLabel(THEN[1]):"";$("nxNote").textContent="Play next marks this one watched and opens "+(THEN?THEN[0].t:"the next show")+" in the TV app. Skip marks it watched and stays here. To open this one, tap its name.";
+    $("stRound").textContent=CUR.label.startsWith("Season")?"S"+Math.floor(CUR.key/1000)+"E"+(CUR.key%1000):CUR.key;$("stRoundL").textContent="current round";$("nxGo").hidden=false;$("nxOpen").hidden=false;if(THEN)$("nxPlay").href=tvUrl(THEN[0]);$("nxPlay").hidden=!THEN;$("nxNote").hidden=false;$("nxNo").hidden=false;$("nxRoad").hidden=false}
+  else{$("nxLab").textContent="All caught up";$("nxShow").textContent="No shows in the rotation";$("nxEp").textContent="";$("nxThen").textContent="";$("nxShow").removeAttribute("href");$("stRound").textContent="–";$("nxGo").hidden=true;$("nxOpen").hidden=true;$("nxPlay").hidden=true;$("nxNote").hidden=true;$("nxNo").hidden=true;$("nxRoad").hidden=true}
 }
 function q(){return $("q").value.trim().toLowerCase()}
 function grp(){return $("grp").value}
@@ -570,24 +650,21 @@ function renderRot(){
   const filt=!!(q()||grp());let h="";
   if(CUR&&!open.size)open.add(CUR.n);
   const rs=filt?R.filter(r=>r.items.some(([x])=>match(x))):R;
-  const firstIdx=CUR?Math.max(0,rs.findIndex(r=>r.n>=CUR.n)):rs.length;
-  const earlier=rs.slice(0,firstIdx),later=rs.slice(firstIdx);
-  if(earlier.length&&!showAll.has("earlier"))h+=`<button class="more" data-more="earlier">Show the ${earlier.length} finished rounds before this</button>`;
-  const vis=(showAll.has("earlier")?earlier:[]).concat(showAll.has("later")?later:later.slice(0,8));
+  const vis=showAll.has("later")?rs:rs.slice(0,8);
   for(const r of vis){
     const items=filt?r.items.filter(([x])=>match(x)):r.items;
-    const left=items.filter(([x,ep])=>!isW(x,ep)).length;
+    const left=items.filter(i=>!i[2]).length;
     const isCur=CUR&&r.n===CUR.n,isO=open.has(r.n);
     h+=`<details class="round" data-r="${r.n}"${isO?" open":""}><summary><h3>${esc(r.label)}</h3>${isCur?'<span class="pill now">Now</span>':""}<span class="pill${left?"":" done"}">${left?left+" left of "+items.length:"Done"}</span></summary>`;
     if(isO){
-      h+=`<div class="rbar"><span class="note">${items.length} shows this round</span>${left?`<button data-round="${r.n}">Mark this round watched</button>`:""}</div><ul class="eps">`;
-      for(const[x,ep]of items){const w=isW(x,ep),nx=NEXT&&NEXT[0]===x&&NEXT[1]===ep;
-        h+=`<li${nx?' class="nx"':""}><label class="ep${w?" w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""}><span class="t">${esc(x.t)}${x.g==="other"?'<span class="tag">Library</span>':""}</span><span class="c">${epLabel(ep)}</span></label>${w?"":tvLink(x)+`<button class="nhb" data-nh="${esc(x.id)}" data-k="${ep.k}" aria-label="I don't have ${esc(x.t)} ${epLabel(ep)}">Don't have</button>`}</li>`}
+      h+=`<div class="rbar"><span class="note">${items.length} shows this round</span>${left&&isCur?`<button data-round="${r.n}">Mark this round watched</button>`:""}</div><ul class="eps">`;
+      for(const[x,ep,w]of items){const nx=NEXT&&NEXT[0]===x&&NEXT[1]===ep&&isCur,c=curOf(x),up=!w&&(isCur||(c&&c.r===r.key&&ST.order==="run"));
+        h+=`<li${nx?' class="nx"':""}><label class="ep${w?" w":""}"><input type="checkbox" data-turn="${esc(x.id)}" data-k="${ep.k}"${w?" checked":up?"":" disabled"}><span class="t">${esc(x.t)}${x.g==="other"?'<span class="tag">Library</span>':""}${!w&&isW(x,ep)?'<span class="tag">Seen before</span>':""}</span><span class="c">${epLabel(ep)}</span></label>${w?"":tvLink(x)+`<button class="nhb" data-nh="${esc(x.id)}" data-k="${ep.k}" aria-label="I don't have ${esc(x.t)} ${epLabel(ep)}">Don't have</button>`}</li>`}
       h+="</ul>";
     }
     h+="</details>";
   }
-  if(later.length>8&&!showAll.has("later"))h+=`<button class="more" data-more="later">Show ${later.length-8} more rounds</button>`;
+  if(rs.length>8&&!showAll.has("later"))h+=`<button class="more" data-more="later">Show ${rs.length-8} more rounds</button>`;
   if(!vis.length)h+=`<p class="note">No episodes match.</p>`;
   $("vRot").innerHTML=h;
 }
@@ -599,6 +676,7 @@ function showCard(x){
   let meta=`${G[x.g]} · ${x.s.length} season${x.s.length>1?"s":""} · ${p.done} of ${p.tot} watched`;
   if(soon.length)meta+=` · next episode out ${fmtDate(soon[0].out)}`;
   if(x.g==="other")meta+=" · In your library";
+  const c=curOf(x);if(c&&inc)meta=(c.wait?"Waiting for ":"On ")+epLabel(c.ep)+" · "+meta;
   let h=`<details class="sh" data-sh="${esc(x.id)}"${openShows.has(x.id)?" open":""}><summary><span class="nm">${esc(x.t)}</span><span class="pill${full?" done":""}">${!inc?"Not watching":full?"Finished":pct+"%"}</span><span class="meta">${esc(meta)}</span><span class="bar"><i style="width:${pct}%"></i></span></summary>`;
   if(openShows.has(x.id)){
     h+=`<div class="body"><div class="acts">`+tvLink(x);
@@ -607,11 +685,12 @@ function showCard(x){
     if(x.g!=="kids"&&!x.id.startsWith("outer-limits-"))h+=`<button data-skip="${esc(x.id)}">${skip().has(x.id)?"Put back in rotation":"Not watching this"}</button>`;
     if(x.custom)h+=`<button data-del="${esc(x.id)}">Remove this show</button>`;
     h+=`</div>`;
+    if(c)h+=`<div class="on"><label for="on-${esc(x.id)}">Currently on</label><select id="on-${esc(x.id)}" data-on="${esc(x.id)}">${c.wait?`<option value="" selected>Waiting for ${epLabel(c.ep)}, out ${fmtDate(c.ep.out)}</option>`:""}`+x.s.map((n,si)=>{const l=have(x).filter(ep=>ep.s===si+1&&released(ep));return l.length?`<optgroup label="Season ${si+1}">`+l.map(ep=>`<option value="${ep.k}"${ep===c.ep?" selected":""}>${epLabel(ep)}${isW(x,ep)?" (watched)":""}</option>`).join("")+"</optgroup>":""}).join("")+`</select></div>`;
     x.s.forEach((n,si)=>{if(!n)return;const eps=x.eps.filter(ep=>ep.s===si+1);const rel=eps.filter(released);const allw=rel.length&&rel.every(ep=>isW(x,ep));
       h+=`<div class="season"><div class="sh2"><span>Season ${si+1} · ${n} episodes</span>${rel.length?`<button data-season="${esc(x.id)}" data-sn="${si+1}" data-v="${allw?0:1}">${allw?"Untick season":"Tick season"}</button>`:""}</div><div class="grid">`;
       for(const ep of eps){const w=isW(x,ep),r=released(ep);
         if(r&&nh(x,ep)){h+=`<label class="nh" title="You don't have this one">${ep.e}<small>None</small></label>`;continue}
-        h+=r?`<label class="${w?"w":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""} aria-label="${esc(x.t)} season ${ep.s} episode ${ep.e}">${ep.e}</label>`:`<label class="soon" title="Out ${fmtDate(ep.out)}">${ep.e}<small>${fmtDate(ep.out)}</small></label>`}
+        h+=r?`<label class="${w?"w":""}${c&&ep===c.ep?" on":""}"><input type="checkbox" data-s="${esc(x.id)}" data-k="${ep.k}"${w?" checked":""} aria-label="${esc(x.t)} season ${ep.s} episode ${ep.e}">${ep.e}${c&&ep===c.ep?"<small>Now</small>":""}</label>`:`<label class="soon" title="Out ${fmtDate(ep.out)}">${ep.e}<small>${fmtDate(ep.out)}</small></label>`}
       h+=`</div></div>`});
     h+=`</div>`;
   }
@@ -622,8 +701,8 @@ function renderShows(){
   const going=[],done=[],off=[];
   for(const x of list){const p=progress(x);if(!included(x))off.push(x);else if(p.tot&&p.done===p.tot)done.push(x);else going.push(x)}
   let h="";
-  if(going.length)h+=`<h2>In rotation (${going.length})</h2>`+going.map(showCard).join("");
-  if(done.length)h+=`<h2>Finished (${done.length})</h2><p class="note">Includes the short series with four episodes or fewer.</p>`+done.map(showCard).join("");
+  if(going.length)h+=`<h2>Still watching (${going.length})</h2>`+going.map(showCard).join("");
+  if(done.length)h+=`<h2>Finished (${done.length})</h2><p class="note">Still in the rotation, from the episode each one is on. Open a show to change its episode. Includes the short series with four episodes or fewer.</p>`+done.map(showCard).join("");
   if(off.length)h+=`<h2>Not watching (${off.length})</h2>`+off.map(showCard).join("");
   if(!list.length)h=`<p class="note">No shows match.</p>`;
   $("vShows").innerHTML=h;
@@ -658,15 +737,16 @@ const wkey=()=>{try{return localStorage.getItem("wl_tok")}catch(e){return null}}
 const setRev=r=>{SREV=r;try{localStorage.setItem("wl_rev",String(r))}catch(e){}};
 const setDirty=v=>{SDIRTY=v;try{localStorage.setItem("wl_dirty",v?"1":"0")}catch(e){}};
 function snapAll(){const w={};for(const k in W)w[k]=[...W[k]];return {w,p:P,f:FULL,st:ST}}
-function applyAll(d){W={};for(const k in (d.w||{}))W[k]=new Set(d.w[k]);P=d.p||{};FULL=d.f||{};ST=Object.assign({order:"run",ol:"outer-limits-1995",kids:false,custom:[],skip:[],off:{},nh:{}},d.st||{});addCustoms()}
+function applyAll(d){W={};for(const k in (d.w||{}))W[k]=new Set(d.w[k]);P=d.p||{};FULL=d.f||{};ST=Object.assign({order:"run",ol:"outer-limits-1995",kids:false,custom:[],skip:[],off:{},nh:{},cur:{}},d.st||{});addCustoms()}
 function mergeAll(d){for(const k in (d.w||{})){if(!W[k])W[k]=new Set(d.w[k]);else for(const e of d.w[k])W[k].add(e)}
   for(const k in (d.f||{}))FULL[k]=true;for(const k in (d.p||{}))if(!(k in P))P[k]=d.p[k];
   const st=d.st||{},nh=Object.assign({},st.nh||{});for(const k in (ST.nh||{}))nh[k]=[...new Set([...(nh[k]||[]),...ST.nh[k]])];
-  ST=Object.assign({},ST,{off:Object.assign({},st.off||{},ST.off||{}),nh,skip:[...new Set([...(st.skip||[]),...(ST.skip||[])])]});addCustoms()}
+  const cur=Object.assign({},st.cur||{});for(const k in (ST.cur||{}))if(!cur[k]||(ST.cur[k].at||0)>(cur[k].at||0))cur[k]=ST.cur[k];
+  ST=Object.assign({},ST,{off:Object.assign({},st.off||{},ST.off||{}),nh,cur,skip:[...new Set([...(st.skip||[]),...(ST.skip||[])])]});addCustoms()}
 const okSync=()=>status("Saved and synced, so your iPad and iPhone match.");
 const offSync=()=>status("Offline. Saved on this device, and it syncs when you're back online.");
 const errSync=s=>{if(s===401){if(window.wlLock)window.wlLock("Please sign in again.");return}status("Couldn't sync right now. Saved on this device.")};
-async function wcall(p,b){const r=await fetch(WAPI+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}return [r.status,j]}
+async function wcall(p,b){const body=JSON.stringify(b);const r=await fetch(WAPI+p,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:p==="save"&&body.length<60000});let j={};try{j=await r.json()}catch(e){}return [r.status,j]}
 async function wpull(){const k=wkey();if(!k)return;try{const [s,j]=await wcall("get",{token:k});if(s!==200)return errSync(s);
   if(j.rev>SREV){if(SDIRTY)mergeAll(j.data||{});else if(j.data)applyAll(j.data);setRev(j.rev);localNow();render()}
   if(SDIRTY||!j.data)wpush();else okSync()}catch(e){offSync()}}
@@ -707,18 +787,23 @@ function setTab(t){tab=t;for(const[b,v]of[["tRot","rot"],["tShows","shows"],["tS
 $("tRot").onclick=()=>setTab("rot");$("tShows").onclick=()=>setTab("shows");$("tSet").onclick=()=>setTab("set");
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,150)});$("grp").onchange=render;
 function renderRoad(){const el=$("road");if(el.hidden)return;const out=[];
-  for(const r of R){if(CUR&&r.n<CUR.n)continue;for(const[x,ep]of r.items){if(isW(x,ep))continue;out.push([x,ep]);if(out.length>=24)break}if(out.length>=24)break}
+  for(const r of R){if(CUR&&r.n<CUR.n)continue;for(const[x,ep,done]of r.items){if(done)continue;out.push([x,ep]);if(out.length>=24)break}if(out.length>=24)break}
   el.innerHTML=`<div class="roadh"><h2>Road trip: your next ${out.length}</h2><button class="ghost" id="roadX">Close</button></div><p class="note">Download these in the TV app before you leave. They're in rotation order.</p><ol class="roadl">`+out.map(([x,ep],i)=>`<li><span class="n">${i+1}</span><span class="t">${esc(x.t)}</span><span class="c">${epLabel(ep)}</span>${tvLink(x)}</li>`).join("")+`</ol>`;
   $("roadX").onclick=()=>{el.hidden=true}}
 $("nxRoad").onclick=()=>{const el=$("road");el.hidden=!el.hidden;renderRoad();if(!el.hidden)el.scrollIntoView({block:"start"})};
 $("nxNo").onclick=()=>{if(!NEXT)return;setNh(NEXT[0],NEXT[1],true);render()};
-$("nxGo").onclick=()=>{if(!NEXT)return;setEp(NEXT[0],NEXT[1],true);render()};
+$("nxGo").onclick=()=>{if(!NEXT)return;advance(NEXT[0]);render()};
+// A real link, so the tap opens the TV app. Its address must not change until the tap has gone through, and the page may be
+// put to sleep right after, so the turn is saved at once and the screen is redrawn a moment later.
+let going=false;
+$("nxPlay").onclick=e=>{if(!NEXT||going){e.preventDefault();return}going=true;advance(NEXT[0]);localNow();clearTimeout(pt);wpush();setTimeout(()=>{going=false;render()},600)};
 $("nxOpen").onclick=()=>{if(!CUR)return;open.add(CUR.n);setTab("rot");requestAnimationFrame(()=>{const el=document.querySelector(`[data-r="${CUR.n}"] li.nx`)||document.querySelector(`[data-r="${CUR.n}"]`);el&&el.scrollIntoView({block:"center"})})};
 $("within").onchange=e=>{ST.within=e.target.value==="date"?"date":"random";saveST();render()};
 $("order").onchange=e=>{ST.order=e.target.value==="season"?"season":"run";open.clear();showAll.clear();saveST();render()};
-function lineUp(){const nk=[];const nx={};for(const x of SHOWS){if(!included(x))continue;const r=x.eps.filter(e=>released(e)&&!nh(x,e));const ep=r.find(e=>!isW(x,e));if(!ep)continue;const k=pos(x,ep)-((ST.off||{})[x.id]|0);nx[x.id]=[pos(x,ep),k];nk.push(k)}
-  if(!nk.length)return 0;nk.sort((a,b)=>a-b);const R0=Math.max(1,nk[Math.floor(nk.length/4)]);const off=Object.assign({},ST.off);let n=0;
-  for(const id in nx){const[a,k]=nx[id];if(k<R0||k>R0+1){off[id]=a-R0;n++}}ST.off=off;return n}
+function lineUp(){pin();const m=[...places()];if(!m.length)return 0;
+  const nk=m.map(([,c])=>c.r).sort((a,b)=>a-b),R0=Math.max(1,nk[Math.floor(nk.length/4)]);let n=0;
+  for(const[x,c]of m)if(c.r<R0||c.r>R0+1){putCur(x,{k:c.ep.k,r:R0});n++}
+  return n}
 $("lineUp").onclick=()=>{if(ST.order!=="run"){ST.order="run";$("order").value="run"}const n=lineUp();open.clear();showAll.clear();saveST();render();$("lineNote").textContent=n?n+" shows were moved so their next episode is in the current round.":"Every show is already in step."};
 $("ol").onchange=e=>{ST.ol=e.target.value;saveST();render()};
 $("kids").onchange=e=>{ST.kids=e.target.checked;syncSet();saveST();render()};
@@ -726,18 +811,20 @@ $("addGo").onclick=()=>{const t=$("addT").value.trim(),s=$("addS").value.split(/
   if(!t||!s.length){$("addNote").textContent="Add a name and at least one season's episode count.";return}
   const id="custom-"+slug(t)+"-"+Date.now().toString(36);ST.custom=(ST.custom||[]).concat([{id,t,s}]);if(CUR&&ST.order==="run")ST.off=Object.assign({},ST.off,{[id]:-(CUR.key-1)});addCustoms();saveST();
   $("addT").value="";$("addS").value="";$("addNote").textContent=t+" is in the rotation now.";render()};
-document.addEventListener("change",e=>{const c=e.target;if(c.matches("input[data-s]")){const x=BYID[c.dataset.s];const ep=x&&x.eps.find(p=>p.k===c.dataset.k);if(ep){setEp(x,ep,c.checked);render()}}});
+document.addEventListener("change",e=>{const c=e.target;if(c.matches("input[data-s]")){const x=BYID[c.dataset.s];const ep=x&&x.eps.find(p=>p.k===c.dataset.k);if(ep){tick(x,[ep],c.checked);render()}}
+  else if(c.matches("input[data-turn]")){const x=BYID[c.dataset.turn];const ep=x&&x.eps.find(p=>p.k===c.dataset.k);if(ep){c.checked?advance(x):undoTurn(x,ep);render()}}
+  else if(c.matches("select[data-on]")){const x=BYID[c.dataset.on];if(x&&c.value){flag(x,c.value);render()}}});
 document.addEventListener("toggle",e=>{const el=e.target;if(el.matches?.(".round")){const n=+el.dataset.r;if(el.open===open.has(n))return;el.open?open.add(n):open.delete(n);renderRot()}
   else if(el.matches?.(".sh")){const id=el.dataset.sh;if(el.open===openShows.has(id))return;el.open?openShows.add(id):openShows.delete(id);renderShows()}},true);
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.nh){const x=BYID[b.dataset.nh];const ep=x&&x.eps.find(p=>p.k===b.dataset.k);if(ep){setNh(x,ep,b.dataset.v!=="0");render()}return}
   if(b.dataset.more){showAll.add(b.dataset.more);renderRot();return}
-  if(b.dataset.round){const r=R.find(r=>r.n===+b.dataset.round);if(r){const items=(q()||grp())?r.items.filter(([x])=>match(x)):r.items;for(const[x,ep]of items)if(!isW(x,ep))setEp(x,ep,true);render()}return}
-  if(b.dataset.full){const x=BYID[b.dataset.full];P[x.id]=W[x.id]?[...W[x.id]]:null;FULL[x.id]=true;W[x.id]=new Set(x.eps.filter(released).map(ep=>ep.k));dirty(x.id);render();return}
-  if(b.dataset.undo){const x=BYID[b.dataset.undo];const p=P[x.id];if(p)W[x.id]=new Set(p);else delete W[x.id];if(!W[x.id])mat(x);delete FULL[x.id];P[x.id]=null;dirty(x.id);render();return}
-  if(b.dataset.skip){const id=b.dataset.skip,s=skip();s.has(id)?s.delete(id):s.add(id);ST.skip=[...s];saveST();render();return}
+  if(b.dataset.round){const r=R.find(r=>r.n===+b.dataset.round);if(r){const items=(q()||grp())?r.items.filter(([x])=>match(x)):r.items;for(const[x,,done]of items)if(!done)advance(x);render()}return}
+  if(b.dataset.full){const x=BYID[b.dataset.full];P[x.id]=W[x.id]?[...W[x.id]]:null;FULL[x.id]=true;tick(x,x.eps.filter(released),true);render();return}
+  if(b.dataset.undo){const x=BYID[b.dataset.undo];const p=P[x.id];if(p)W[x.id]=new Set(p);else delete W[x.id];if(!W[x.id])mat(x);delete FULL[x.id];P[x.id]=null;dirty(x.id);{const f=firstUnseen(x);if(f)putCur(x,{k:f.k,r:BASE})}render();return}
+  if(b.dataset.skip){const id=b.dataset.skip,s=skip();s.has(id)?s.delete(id):s.add(id);ST.skip=[...s];saveST();if(!s.has(id)){const x=BYID[id],c=curOf(x);if(c&&!c.wait&&!c.float&&c.r<BASE)putCur(x,{k:c.ep.k,r:BASE})}render();return}
   if(b.dataset.del){const id=b.dataset.del;ST.custom=(ST.custom||[]).filter(c=>c.id!==id);SHOWS=SHOWS.filter(x=>x.id!==id);delete BYID[id];openShows.delete(id);saveST();render();return}
-  if(b.dataset.season){const x=BYID[b.dataset.season],sn=+b.dataset.sn,v=b.dataset.v==="1";for(const ep of x.eps)if(ep.s===sn&&released(ep))setEp(x,ep,v);if(!v){delete FULL[x.id]}render();return}
+  if(b.dataset.season){const x=BYID[b.dataset.season],sn=+b.dataset.sn,v=b.dataset.v==="1";tick(x,x.eps.filter(ep=>ep.s===sn&&released(ep)),v);if(!v){delete FULL[x.id]}render();return}
 });
 addEventListener("claude:export",e=>e.detail.setRows("#vShows",SHOWS.filter(included).map(x=>{const p=progress(x);return {Show:x.t,Group:G[x.g],Seasons:x.s.join(", "),Watched:p.done+" of "+p.tot}})));
 render();
