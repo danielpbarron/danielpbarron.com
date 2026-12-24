@@ -77,6 +77,11 @@ Some of what they'd lose is shared. The players have a system of tunnels through
   <figcaption>One of the Nether tunnels. The tracks are left over from an earlier idea of Daniel's and won't be part of the train station.</figcaption>
 </figure>
 
+<figure>
+  <img src="/assets/images/2026-12-24-minecraft-nether-signs.jpg" alt="Rows of wooden signs on a red rock wall, with arrows pointing to places such as Jungle, Flower Village, Desert Village and Witherville" loading="lazy">
+  <figcaption>Signs in the tunnels point the way to each place.</figcaption>
+</figure>
+
 Daniel is working on something to make the trip simpler still: a train station, the first of a network that would carry you through the Nether while you sit in a minecart. It isn't running yet. Once enough of it works to take passengers, it will get an article of its own.
 
 ## So far, so good
