@@ -66,4 +66,4 @@ That would fit on a card.
 
 [^notes]: I wrote the descriptions and content notes from what I know of each title, without checking them against a parents' guide, so they can be wrong. For about thirty lesser-known titles, the note just says I don't know the movie well enough. If something really matters to you, look it up before you press play.
 
-[^credits]: These counts use the credits on the page, which also come from my general knowledge, and they're as of December 24, 2026. They leave out the movies Daniel gets through Apple TV+ and doesn't own.
+[^credits]: These counts use the credits on the page, which also come from my general knowledge, and they're as of December 24, 2026.
