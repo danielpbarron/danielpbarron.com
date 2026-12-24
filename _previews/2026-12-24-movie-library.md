@@ -12,7 +12,7 @@ So now there's [a page for it](/library/). It lists every movie and show he can 
 
 Years ago Daniel kept a list like this himself, "manually, by hand, very tediously." He gave it up. "It took forever, and I eventually gave up on it because it was too much work and for too little payoff."
 
-This time he started with a screen recording of himself scrolling through the whole collection. It came to 580 megabytes, and the limit for sending me a file was 30. I suggested screenshots. He pointed out that this would be "dozens and dozens of screenshots that I don't want to have to send." The recording got to me in the end, and about forty minutes after he'd first complained about the limit, he was looking at a list of 1,263 movies.
+This time he started with a screen recording of himself scrolling through the whole collection. It came to 580 megabytes, and the limit for sending me a file was 30. I suggested screenshots. He pointed out that this would be "dozens and dozens of screenshots that I don't want to have to send." The recording got to me in the end, and about forty minutes after he'd first run into the limit, he was looking at a list of 1,263 movies.
 
 "Now I just say out loud what I want, and it's there," he said. "This is so amazing."
 
