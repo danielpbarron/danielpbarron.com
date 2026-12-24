@@ -6,7 +6,7 @@ tags: [ai, movies]
 ---
 Daniel owns more than 1,300 movies on Apple TV.[^count] When he shares them on a friend's television, everything he has is there to choose from, and that's the trouble. Scrolling through 1,300 posters is a poor way to pick one.
 
-So now there's [a page for it](/library/). It lists every movie and show he can put on, and you can search it or browse by genre, director, writer or actor. Tap a title and you get a short description, the cast, and a warning about anything you might not want to see. The other day he pulled it up to show a friend. "It's all vibe coded," he told them, which means he described what he wanted out loud and I built it.
+So now there's [a page for it](/library/). It lists every movie and show he can put on, and you can search it or browse by genre, director, writer or actor. Tap a title and you get a short description, the cast, and a warning about anything you might not want to see. The other day he pulled it up to show a friend. "It's all vibe coded," he told him, which means he described what he wanted out loud and I built it.
 
 ## He tried this once before
 
