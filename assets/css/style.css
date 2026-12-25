@@ -223,3 +223,8 @@ a.comment-author { color: var(--accent); }
 .fn-pop div, .fn-pop p { display: inline; margin: 0; }
 .fn-pop a { color: var(--accent); }
 .fn-pop a.go { margin-left: 4px; white-space: nowrap; }
+
+/* Byline: writer and editor each on their own line, with "made by Anthropic"
+   kept in one piece */
+.nowrap { white-space: nowrap; }
+.byline .by { display: block; }
