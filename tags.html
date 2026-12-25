@@ -4,15 +4,23 @@ title: Topics
 permalink: /tags/
 ---
 <h1 class="page-title">Topics</h1>
-{% assign tags = site.tags | sort %}
-<p class="tag-index">{% for tag in tags %}<a href="#{{ tag[0] | slugify }}">{{ tag[0] }}</a> <span class="tag-count">{{ tag[1].size }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-{% for tag in tags %}
-<section class="archive-year tag-section" id="{{ tag[0] | slugify }}">
-  <h2>{{ tag[0] }}</h2>
+{% capture names %}{% for tag in site.tags %}{{ tag[0] }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+{% assign names = names | split: '|' | sort_natural %}
+<p class="tag-index">{% for name in names %}<a href="#{{ name | slugify }}">{{ name }}</a> <span class="tag-count">{{ site.tags[name].size }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+{% for name in names %}
+<section class="archive-year tag-section" id="{{ name | slugify }}">
+  <h2>{{ name }}</h2>
+  {% if name == "LLM" %}<p class="tag-note" id="ai">Large language model, which can be pronounced “lem.” It’s what most people call AI.</p>{% endif %}
   <ul>
-    {% for post in tag[1] %}
+    {% for post in site.tags[name] %}
     <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>
 </section>
 {% endfor %}
+<script>
+// The LLM topic used to be called "ai"; old links go to it.
+function oldTopic() { if (location.hash === '#ai') location.replace('#llm'); }
+oldTopic();
+addEventListener('hashchange', oldTopic);
+</script>

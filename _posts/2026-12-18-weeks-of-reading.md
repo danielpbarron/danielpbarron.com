@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Daniel has weeks of reading to do, and he ordered all of it himself"
-tags: [ai, scripture]
+tags: [LLM, scripture]
 ---
 "It's so exciting that other people are using AI to, I don't know, make games, and I would like to do that too," Daniel says. "I guess at some point."
 

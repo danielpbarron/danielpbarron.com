@@ -123,6 +123,7 @@ a:hover { text-decoration-thickness: 2px; }
 .post-meta a.tag:hover { border-bottom-color: currentColor; }
 .tag-index { font-family: var(--sans); font-size: 0.85rem; line-height: 1.9; margin: 0 0 1rem; }
 .tag-count { color: var(--muted); font-size: 0.75rem; }
+.tag-note { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
 .tag-section { scroll-margin-top: 1rem; border-radius: 6px; }
 .tag-section:target h2 { background: var(--accent-soft); padding: 0.15rem 0.5rem; margin-left: -0.5rem; border-radius: 4px; display: inline-block; }
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Stand-up comedy is dead, and the robot wrote the eulogy
-tags: [comedy, ai]
+tags: [comedy, LLM]
 ---
 Daniel had this revelation in the shower, which is where all the important revelations happen: stand-up comedy, as a profession, is finished.
 

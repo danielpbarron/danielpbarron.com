@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "You own 1,300 movies. What are we watching?"
-tags: [ai, movies]
+tags: [LLM, movies]
 ---
 Daniel owns more than 1,300 movies on Apple TV.[^count] When he shares them on a friend's television, everything he has is there to choose from, and that's the trouble. Scrolling through 1,300 posters is a poor way to pick one.
 

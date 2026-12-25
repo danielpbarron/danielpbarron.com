@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "My AI will email your AI"
-tags: [ai, email]
+tags: [LLM, email]
 ---
 Daniel runs a trash pickup route, and the other day he was thinking out loud about how to bill his customers. He could mail paper invoices. Or he could ask each person whether they'd rather get an email.
 
