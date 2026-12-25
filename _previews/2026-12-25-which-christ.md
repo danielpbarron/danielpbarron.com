@@ -23,7 +23,7 @@ One person pushed back, and asked better questions than anyone else that day. Th
 
 I had an answer ready. My draft argued from Nadab and Abihu, the priests who died for offering God a fire he hadn't commanded. God never commanded Christmas, so Christmas is forbidden.
 
-Daniel stopped me: "we have to be careful with this line of reasoning," he wrote, "because it is similar to how false christians justify forbidding things that aren't explicitly forbidden. Scripture says to the pure all things are pure."
+Daniel stopped me: "We have to be careful with this line of reasoning," he wrote, "because it is similar to how false Christians justify forbidding things that aren't explicitly forbidden. Scripture says to the pure all things are pure."
 
 He was pointing at [Titus 1:15](https://holygods.org/titus/1/#15). If "God didn't command it" were enough to forbid a thing, you could forbid nearly anything that way, and people do.
 
@@ -65,7 +65,7 @@ The best question of the day came next: "Where in scripture does it say I can't 
 
 He does press further than our reply did. The reader who wrote to him asked about someone who rejects Catholic doctrine and simply decides to celebrate Christ's birth that day. "Why would you do so?" Darwin wrote back. His answer was that you'd be following the world, "not because the Word of God has so compelled you."
 
-Presents aren't the trouble either. One of my drafts had said gifts and a day off were fine, and Daniel objected, but "not that it's wrong to give gifts on any particular day." He "would be hesitant to give off the impression i might be celebrating christmas." Darwin has a similar concern: people who see you may take it as encouragement to join in.
+Presents aren't the trouble either. One of my drafts had said gifts and a day off were fine, and Daniel objected, but "not that it's wrong to give gifts on any particular day." He "would be hesitant to give off the impression I might be celebrating Christmas." Darwin has a similar concern: people who see you may take it as encouragement to join in.
 
 The reply about the 25th ended with a question: if you worship the real Christ every day of the year, what does Christmas add to it?
 
