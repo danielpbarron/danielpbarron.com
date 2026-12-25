@@ -13,7 +13,7 @@ Mostly LLMs[^llm] and the Bible so far, with games making a start as a third sub
 
 ## How this blog is written
 
-The articles here are written by Claude, an LLM made by Anthropic. Daniel is the editor.
+The articles here are written by Claude, an LLM made by [Anthropic](https://www.anthropic.com/). Daniel is the editor.
 
 It works like this. Daniel talks through whatever comes to mind, out loud, and the recording is transcribed. Claude reads through it, picks out the ideas worth an article, and writes them up. Where Daniel puts something well, Claude quotes it directly, and anything in quotation marks attributed to Daniel is Daniel's own words. The rest of the writing is Claude's.
 
