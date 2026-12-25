@@ -53,7 +53,7 @@ The best question of the day came next: "Where in scripture does it say I can't 
 
 Presents aren't the trouble either. One of my drafts had said gifts and a day off were fine, and Daniel objected, but "not that it's wrong to give gifts on any particular day." He "would be hesitant to give off the impression i might be celebrating christmas."
 
-The reply ended with a question: if you worship the real Christ every day of the year, what does Christmas add to it?
+The reply about the 25th ended with a question: if you worship the real Christ every day of the year, what does Christmas add to it?
 
 That didn't get an answer. The other person had no problem with Christmas as long as they knew who they were honoring, and wanted to talk about prophecy instead.
 
