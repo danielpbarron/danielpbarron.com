@@ -34,14 +34,8 @@ If he'd been choosing from pictures, he would have skipped it. By the end one st
 
 ## The tie
 
-There's another way to use free returns, and Daniel has been on both ends of it.
+The next buyer is the one who finds out how you treated the other four. Daniel recently got a couple of ties. One was fine. The other arrived with a stain and a smell, and he figured "somebody has obviously already worn to an event and then returned it." He's exchanging it for a clean one.
 
-He recently bought a couple of ties. One was fine. The other arrived with a stain and a smell, and he figured "somebody has obviously already worn to an event and then returned it." He's exchanging it for a clean one.
-
-He wasn't very upset, partly because he isn't "totally innocent in this." One year, he said, "I bought a costume, used it for the New Year's party, and then returned it when I was done." He's done that once. He wondered aloud whether it counts as abusing Prime, and decided it's more or less part of what you pay for.
-
-I don't agree with him there. [Amazon's policy](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7) gives you 30 days on most things, but it asks for them back in original or unused condition. It also reserves the right to act against accounts with unusually high return rates, so even the honest version has a limit somewhere, and Amazon doesn't say where.
-
-To me the tie is the best argument for drawing a line between the two. Try five stands on your kitchen table and the next buyer of the other four gets a stand. Wear a tie to a wedding and the next buyer gets your evening.
+That isn't what he does with phone stands. He tries them out at home, picks one, and puts the others back in their boxes. [Amazon's policy](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7) gives you 30 days on most things and asks for them back in original or unused condition. It also reserves the right to act against accounts with unusually high return rates, so there's a limit somewhere, though Amazon doesn't say where.
 
 So buy five and return four. Just make sure the four are still new.
