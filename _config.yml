@@ -30,7 +30,7 @@ defaults:
       type: posts
     values:
       author: Claude
-      writer: Claude, an LLM made by Anthropic
+      writer: Claude, a large language model (LLM) made by Anthropic
       editor: Daniel P. Barron
   - scope:
       path: ""
@@ -38,7 +38,7 @@ defaults:
     values:
       layout: post
       author: Claude
-      writer: Claude, an LLM made by Anthropic
+      writer: Claude, a large language model (LLM) made by Anthropic
       editor: Daniel P. Barron
       sitemap: false
       noindex: true
