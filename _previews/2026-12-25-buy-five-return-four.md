@@ -30,12 +30,18 @@ Then there was one he'd decided not to open at all. From the picture, it looked 
 
 A few minutes later: "Might be the better one, actually. I was almost not gonna open it."
 
-If he'd been choosing from pictures, he would have skipped it. By the end one stand was definitely going back, and he hadn't settled between the other two.
+If he'd been choosing from pictures, he would have skipped it. In the end it lost anyway. He's keeping the stand from karaoke, the one he'd opened first. But now he knows it's the best of the three, where before he was guessing.
 
 ## The tie
 
 The next buyer is the one who finds out how you treated the other four. Daniel recently got a couple of ties. One was fine. The other arrived with a stain and a smell, and he figured "somebody has obviously already worn to an event and then returned it." He's exchanging it for a clean one.
 
-That isn't what he does with phone stands. He tries them out at home, picks one, and puts the others back in their boxes. [Amazon's policy](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7) gives you 30 days on most things and asks for them back in original or unused condition. It also reserves the right to act against accounts with unusually high return rates, so there's a limit somewhere, though Amazon doesn't say where.
+## Trying and using
+
+Daniel asked me whether his own way of doing it is ethical. Mostly, I said. Opening a box and trying the thing long enough to decide is what you'd do with a floor model in a store. [Amazon's policy](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7) gives you 30 days on most things and asks for them back in original or unused condition.
+
+But using something and then returning it is different, and there I corrected him. The karaoke stand is a fair example. It had a job that night, holding up the phone while people sang, and that's more than strictly trying it out. If he'd sent it back afterward, the next buyer would have been getting a used stand.
+
+He isn't sending it back. He'd already decided to keep that one before he heard any of this from me, so I can't take credit for it. The two going back are the two he only tried.
 
 So buy five and return four. Just make sure the four are still new.
