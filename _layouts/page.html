@@ -1,8 +1,9 @@
 ---
 layout: default
 ---
-<article class="page">
+<article class="page post">
   <h1 class="page-title">{{ page.title }}</h1>
   <div class="prose">{{ content }}</div>
 </article>
 <script src="{{ '/assets/js/text-link.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/footnotes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
