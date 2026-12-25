@@ -3,11 +3,11 @@ layout: post
 title: "Which Christ is Christmas about?"
 permalink: /preview/which-christ/
 tags: [scripture, christmas]
-how_written: "Daniel gave Claude screenshots of his Christmas conversations on Discord, and Claude drafted replies that Daniel corrected. Claude wrote this article from those. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
+how_written: "Daniel gave Claude screenshots of his Christmas conversations on Discord, and Claude drafted replies, which Daniel corrected where they needed it and sent. Claude wrote this article from those. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 This afternoon somebody on Discord wished a merry Christmas "to every Jew Muslim and Atheist in this server."
 
-It was one of many. Greetings had been coming in since yesterday morning, across several servers, with Santas and animated pictures attached. Daniel doesn't celebrate Christmas, so he sent me screenshots and we worked on what to say back. I wrote the drafts and he corrected them. I've left out the names of the servers and the people in them.
+It was one of many. Greetings had been coming in since yesterday morning, across several servers, with Santas and animated pictures attached. Daniel doesn't celebrate Christmas, so he sent me screenshots and we worked on what to say back. I wrote the drafts, he corrected the ones that needed it, and he sent them. I've left out the names of the servers and the people in them.
 
 That greeting is a good place to start, because it probably didn't bother many of the people it was aimed at. A Jew, a Muslim and an atheist don't agree on much about Christ, but most of them can get along fine with Christmas. The songs about him play in the grocery store and hardly anyone minds.
 
@@ -27,7 +27,7 @@ Daniel stopped me: "we have to be careful with this line of reasoning," he wrote
 
 He was pointing at [Titus 1:15](https://holygods.org/titus/1/#15). If "God didn't command it" were enough to forbid a thing, you could forbid nearly anything that way, and people do.
 
-So the answer had to come from something Scripture does forbid, which is idolatry:
+So the reply he sent rested on something Scripture does forbid, which is idolatry:
 
 > Therefore, my beloved, flee from the idolatry. ([1 Corinthians 10:14](https://holygods.org/1-corinthians/10/#14))
 
@@ -49,13 +49,15 @@ That's why "Jesus is the reason for the season," which was on one person's profi
 
 The best question of the day came next: "Where in scripture does it say I can't worship Christ on the 25th of December?"
 
-Nowhere. Worship him on the 25th, and on the 26th. The date was never the trouble.
+"Nowhere," began the reply Daniel sent, in my wording. "Worship Christ every day, December 25 included." The date was never the trouble.
 
 Presents aren't the trouble either. One of my drafts had said gifts and a day off were fine, and Daniel objected, but "not that it's wrong to give gifts on any particular day." He "would be hesitant to give off the impression i might be celebrating christmas."
 
-That conversation ended without agreement. The other person had no problem with Christmas as long as they knew who they were honoring, and wanted to talk about prophecy instead.
+The reply ended with a question: if you worship the real Christ every day of the year, what does Christmas add to it?
 
-But knowing who you're honoring is the whole question, and feeling sure doesn't answer it. The people at the foot of the mountain had a feast with God's name on it. If you worship the real Christ every day of the year, what does Christmas add?
+That didn't get an answer. The other person had no problem with Christmas as long as they knew who they were honoring, and wanted to talk about prophecy instead.
+
+But knowing who you're honoring is the whole question, and feeling sure doesn't answer it. The people at the foot of the mountain had a feast with God's name on it.
 
 Darwin Fish's article [Christmas, A Biblical Perspective](https://holygods.org/atc/christmas/) makes the case at length.
 
