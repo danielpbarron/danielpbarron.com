@@ -47,7 +47,7 @@ So Daniel's caution is right about most of life. Nobody should forbid a pine tre
 
 ## The name on the calf
 
-Israel could have said the same thing at Mount Sinai. When Aaron made the golden calf, he didn't announce a new religion. He built an altar in front of it and put God's name on the party:
+That still leaves the person who knew who they were worshiping. Israel could have said that too, at Mount Sinai. When Aaron made the golden calf, he didn't announce a new religion. He built an altar in front of it and put God's name on the party:
 
 > Tomorrow is a feast to Yehvah. ([Exodus 32:5](https://holygods.org/exodus/32/#5))
 
