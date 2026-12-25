@@ -6,7 +6,7 @@ layout: default
     {% if page.collection == "previews" %}<p class="preview-note">Unlisted preview: this post is not linked anywhere on the site yet.</p>{% endif %}
     <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}</p>
     <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.writer %}<p class="byline"><span class="by">Written by {{ page.writer | replace: "made by Anthropic", '<span class="nowrap">made by Anthropic</span>' }}</span> <span class="by nowrap">Edited by {{ page.editor }}</span></p>{% endif %}
+    {% if page.writer %}<p class="byline"><span class="by">Written by {{ page.writer }}</span> <span class="by nowrap">Edited by {{ page.editor }}</span></p>{% endif %}
     <button class="copy-link" type="button" data-url="{{ page.url | absolute_url }}" hidden>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
       <span class="copy-link-label">Copy link</span>
@@ -15,7 +15,7 @@ layout: default
   </header>
   <div class="prose">{{ content }}</div>
   {% if page.writer %}<aside class="how-written">
-    <p>How this was written: {% if page.how_written %}{{ page.how_written }}{% else %}Daniel talks through an idea out loud, and Claude writes the article from that recording. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published.{% endif %} <a href="{{ '/about/' | relative_url }}">More about how this blog works</a>.</p>
+    <p>How this was written: {% if page.how_written %}{{ page.how_written }}{% else %}Daniel talks through an idea out loud, and Claude writes the article from that recording. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published.{% endif %} Claude is made by Anthropic. <a href="{{ '/about/' | relative_url }}">More about how this blog works</a>.</p>
   </aside>{% endif %}
   {% if page.collection == "posts" %}<nav class="post-pager">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
