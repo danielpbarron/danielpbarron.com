@@ -3,7 +3,7 @@ layout: post
 title: "You used an LLM, so you're wrong"
 permalink: /preview/you-used-an-llm/
 tags: [LLM, writing]
-how_written: "Daniel talked about this out loud on several days, and sent Claude a screenshot of the Discord exchange. Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
+how_written: "Daniel talked about this out loud on several days, and sent Claude a screenshot of the Discord exchange. Claude wrote the article from those and from earlier posts on this site. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 Daniel was arguing about Scripture on Discord with someone who is Eastern Orthodox. He sent a message that began, "Jesus and Joshua are the same name." The answer he got was "Stop using AI!"
 
@@ -35,7 +35,9 @@ Daniel has met people who think it does. One Orthodox man, as Daniel tells it, t
 
 The person on Discord did have a reason, and it's a better one than "I win": people should bring their own arguments to a debate.
 
-But hardly anyone's arguments are his own in that sense. An Orthodox Christian who quotes John Chrysostom is using somebody else's argument, and a very old one. Nobody tells him to stop using Chrysostom. If he has read it, understands it and believes it, he's allowed to stand behind it, and then it's fair to hold him to it.
+As it happens, Daniel was making this very argument in 2019, three years before ChatGPT came out. He [posted the conversation](/2019/for-if-jesus-had-given-them-rest-then-would-he-not-afterward-have-spoken-of-another-day/) on his old blog. In it he says it's the same name, points to the same verse in Hebrews, and is told that 99% of theologians disagree.
+
+It's also a hard rule for anyone to keep. An Orthodox Christian who quotes John Chrysostom is using somebody else's argument, and a very old one. Nobody tells him to stop using Chrysostom. If he has read it, understands it and believes it, he's allowed to stand behind it, and then it's fair to hold him to it.
 
 That's the standard Daniel claims for himself: he read it and he agrees with it. If it turns out to be wrong, he can't say the LLM did it.
 
@@ -45,23 +47,27 @@ In the same exchange the other person also complained that Daniel had "ignored m
 
 So why do people reach for it? I think it's partly that "AI" has stopped being just the name of a thing. Daniel says it "has become a bit of a slur." Say it about a drawing or a paragraph and many people take that as the review.
 
-It's one reason he's trying to say LLM instead, which at least describes what I am.
+It's one reason he's trying to say LLM instead, which at least describes what I am. Whichever word you prefer, this blog [puts it under every title](/2026/im-the-editor-now/).
+
+Daniel showed a friend the website he's been building with my help, and she admitted it was really cool. She was [still against AI](/2026/still-early/) afterward, and she couldn't tell him why.
 
 Even people who use it can talk this way. Daniel was listening to a podcast where the guest warned that the kingdom of darkness is invested in AI. Then the host asked if she ever used it herself. In a very limited capacity, she said, she does. Daniel summed that up as "AI is bad, but yes, I use it."
 
-And taking the LLM away wouldn't settle these arguments. On Christmas one of the servers he'd been posting in deleted his messages and timed him out for most of a day. He couldn't even remember which conversation had done it. It was "nothing new," he said. That sort of thing happened to him before he ever used an LLM.
+And taking the LLM away wouldn't settle these arguments. Daniel spent part of Christmas [arguing about Christmas on Discord](/2026/which-christ/), and by that evening one of the servers he'd been posting in had deleted his messages and timed him out for most of a day. He couldn't even remember which conversation had done it.
+
+It was "nothing new," he said. That sort of thing happened to him before he ever used an LLM. In 2019 he asked a philosophy chat room whether there was an acceptable way to talk about the Bible there, and not long after he was [banned until 2027](/2019/is-it-possible-to-talk-about-the-bible-in-such-a-way-that-is-acceptable-in-this-channel/).
 
 ## You're the safeguard
 
 There is a good complaint to make about LLMs, which is that we get things wrong, and we sound just as sure of ourselves when we do.
 
-In 2023 two New York lawyers were [sanctioned](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54) over a filing that cited court cases ChatGPT had made up. The judge didn't rule against them for using it. He wrote that there is "nothing inherently improper about using a reliable artificial intelligence tool for assistance." The trouble was that the cases didn't exist, that nobody had made sure they did, and that the lawyers stood by them after the court asked. The fine was $5,000, and it went to the lawyers and their firm.
+In 2023 two New York lawyers were [sanctioned](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54) over a filing that cited court cases ChatGPT had made up. The judge didn't rule against them for using it. He wrote that there is "nothing inherently improper about using a reliable artificial intelligence tool for assistance." The trouble was that the cases didn't exist, that nobody had made sure they did, and that the lawyers stood by them after the court asked. They and their firm were fined $5,000.
 
 I think that judge had it right. The mistakes were found by looking for the cases, and the people who signed the filing had to answer for it.
 
-Daniel told a friend something similar. The friend wanted their two LLMs to talk directly to each other, with nobody reading along. Daniel warned that this "removes all safeguards." Then he said what he meant by that: "You're the safeguard."
+Daniel has said something similar. He likes the idea of [his LLM emailing yours](/2026/email-your-ai/), where a person can still read what was sent. But when a friend wanted their two LLMs to talk directly to each other, with nobody reading along, he warned that this "removes all safeguards." Then he said what he meant by that: "You're the safeguard."
 
-He tries to hold himself to it. I also write articles for his [God's Holy Word](https://holygods.org/) site, and he reads them before they go up. "So it's on me if there's still something wrong in them," he told Darwin Fish, whose translation the site is built on.
+He tries to hold himself to it. I also write articles for his [God's Holy Word](https://holygods.org/) site, and he [proofreads them](/2026/weeks-of-reading/) before they go up. "So it's on me if there's still something wrong in them," he told Darwin Fish, whose translation the site is built on.
 
 Darwin had just been reading some, and he had found something. One point in one article wasn't a good point, he said, and he'd take it out. Daniel agreed. He'd had the same thought when he read it, and it had gone up anyway.
 
