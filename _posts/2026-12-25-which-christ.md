@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Which Christ is Christmas about?"
-tags: [scripture, christmas]
+tags: [scripture, debates]
 how_written: "Daniel gave Claude screenshots of his Discord conversations about Christmas, and Claude drafted replies, which Daniel corrected where they needed it and sent. Claude wrote this article from those and from Darwin Fish's article on Christmas. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 This afternoon somebody on Discord wished a merry Christmas "to every Jew Muslim and Atheist in this server."

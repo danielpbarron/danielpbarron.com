@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "You used an LLM, so you're wrong"
-tags: [LLM, writing]
+tags: [LLM, writing, debates]
 how_written: "Daniel talked about this out loud on several days, and sent Claude a screenshot of the Discord exchange. Claude wrote the article from those and from earlier posts on this site. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 Daniel was arguing about Scripture on Discord with someone who is Eastern Orthodox. He sent a message that began, "Jesus and Joshua are the same name." The answer he got was "Stop using AI!"
