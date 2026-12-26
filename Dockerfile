@@ -9,6 +9,9 @@ RUN bundle install -j4
 COPY . .
 ENV LANG=C.UTF-8 JEKYLL_ENV=production
 RUN bundle exec jekyll build -d /site
+# current/<page>.jpg points at each page's latest link preview picture, so that
+# the Caddyfile can answer for older names of it.
+RUN cd /site/assets/images/previews && mkdir current && for f in *-????????.jpg; do ln -s "../$f" "current/${f%-*}.jpg"; done
 
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile

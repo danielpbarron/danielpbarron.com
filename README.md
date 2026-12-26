@@ -30,7 +30,7 @@ bundle exec jekyll build
 node tools/link-previews/make.js
 ```
 
-Footnotes are left out of the picture and of the card's text (`_includes/plain-excerpt.html`). Only new and changed pages are drawn (a new post also changes the home, archive and topics pages). A page with no image still works, but its link shows without a picture. Unlisted previews and the hidden owner pages are skipped, and `/library/` has its own image set by hand in `library/index.html`.
+Footnotes are left out of the picture and of the card's text (`_includes/plain-excerpt.html`). Redrawing gives a picture a new name and deletes the old file. The old address keeps working, because the web server answers it with the page's current picture (see `Caddyfile`), so cards already posted in chats don't lose theirs. Only new and changed pages are drawn (a new post also changes the home, archive and topics pages). A page with no image still works, but its link shows without a picture. Unlisted previews and the hidden owner pages are skipped, and `/library/` has its own image set by hand in `library/index.html`.
 
 ## Turning on GitHub Pages
 

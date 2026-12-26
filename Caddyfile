@@ -9,6 +9,17 @@
 
 	root * /srv
 	encode zstd gzip
+	# Link preview pictures get a new name whenever they are redrawn, but chat
+	# apps hold on to the old address. Serve the page's current picture there
+	# (the Dockerfile makes the current/ links).
+	@old_preview {
+		path_regexp preview ^/assets/images/previews/([^/]+)-[0-9a-f]{8}\.jpg$
+		not file
+	}
+	rewrite @old_preview /assets/images/previews/current/{re.preview.1}.jpg
+	@old_library_preview path /assets/images/library-preview.png /assets/images/library-preview-desk.jpg /assets/images/library-preview-page.jpg
+	rewrite @old_library_preview /assets/images/library-preview-sheet.jpg
+
 	# Like GitHub Pages: /about.html is also served at /about.
 	try_files {path} {path}.html
 	file_server
