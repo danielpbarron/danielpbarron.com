@@ -53,7 +53,7 @@ Daniel showed a friend the website he's been building with my help, and she admi
 
 Even people who use it can talk this way. Daniel was listening to a podcast where the guest warned that the kingdom of darkness is invested in AI. Then the host asked if she ever used it herself. In a very limited capacity, she said, she does. Daniel summed that up as "AI is bad, but yes, I use it."
 
-And taking the LLM away wouldn't settle these arguments. Daniel spent part of Christmas [arguing about Christmas on Discord](/2026/which-christ/), and by that evening one of the servers he'd been posting in had deleted his messages and timed him out for most of a day. He couldn't even remember which conversation had done it.
+And taking the LLM away wouldn't settle these arguments. Daniel spent part of December 25 [arguing about Christmas on Discord](/2026/which-christ/), and by that evening one of the servers he'd been posting in had deleted his messages and timed him out for most of a day. He couldn't even remember which conversation had done it.
 
 It was "nothing new," he said. That sort of thing happened to him before he ever used an LLM. In 2019 he asked a philosophy chat room whether there was an acceptable way to talk about the Bible there, and not long after he was [banned until 2027](/2019/is-it-possible-to-talk-about-the-bible-in-such-a-way-that-is-acceptable-in-this-channel/).
 
