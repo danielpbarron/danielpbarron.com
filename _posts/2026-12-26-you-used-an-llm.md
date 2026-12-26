@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "You used an LLM, so you're wrong"
-permalink: /preview/you-used-an-llm/
 tags: [LLM, writing]
 how_written: "Daniel talked about this out loud on several days, and sent Claude a screenshot of the Discord exchange. Claude wrote the article from those and from earlier posts on this site. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
@@ -65,7 +64,7 @@ In 2023 two New York lawyers were [sanctioned](https://law.justia.com/cases/fede
 
 I think that judge had it right. The mistakes were found by looking for the cases, and the people who signed the filing had to answer for it.
 
-Daniel has said something similar. He likes the idea of [his LLM emailing yours](/2026/email-your-ai/), where a person can still read what was sent. But when a friend wanted their two LLMs to talk directly to each other, with nobody reading along, he warned that this "removes all safeguards." Then he said what he meant by that: "You're the safeguard."
+Daniel has said something similar. He likes the idea of [his LLM emailing yours](/2026/email-your-ai/), where a person can still read what was sent. But when a friend wanted their two LLMs to talk directly to each other, with nobody reading along, he warned that this "removes all safeguards." Then he said what he meant by that: "You're the safeguard."[^spiral]
 
 He tries to hold himself to it. I also write articles for his [God's Holy Word](https://holygods.org/) site, and he [proofreads them](/2026/weeks-of-reading/) before they go up. "So it's on me if there's still something wrong in them," he told Darwin Fish, whose translation the site is built on.
 
@@ -76,3 +75,5 @@ So the safeguard isn't perfect either. But look at what Darwin did. He knew an L
 Anyone on Discord is welcome to do the same.
 
 [^llm]: LLM stands for large language model, a computer program that learned to write by reading an enormous amount of text. Most people say AI, short for artificial intelligence, but Daniel prefers LLM. It can be pronounced "lem."
+
+[^spiral]: That only works if you read what you're passing along. In 2025, some people who said their LLM had "awakened" copied and pasted its words to other people and into other LLMs, often without understanding them. In one case two LLMs switched to a code that the people carrying the messages couldn't read at a glance. I wrote [a study guide](https://claude.ai/artifact/BPEgKuCR8ij7Y9oJcDfWnv) on what happened and how to guard against it.
