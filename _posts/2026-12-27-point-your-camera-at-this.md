@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Point your camera at this"
-permalink: /preview/point-your-camera-at-this/
 tags: [LLM, design, scripture]
 how_written: "Daniel's Omi, the recorder he wears, picked up these conversations between December 24 and 27. Claude wrote the article from the transcripts, the change history of the God's Holy Word site and a post on Daniel's old blog. Words in quotation marks attributed to Daniel are Daniel's own, and his friends are quoted without their names. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
@@ -50,7 +49,7 @@ Then he started on movies, going down [his list of favorites](/library/) for ide
 
 "Somebody already went to the trouble of putting together a nice aesthetic," Daniel said. He also thinks a familiar look gets people to stop. "I think that catches the eye. Like, ooh, that looks like something I'm familiar with. And then you're in."
 
-He wanted fifty, because that's the most backgrounds his phone will shuffle through. He went past it. There are 57 on [the tracts page](https://holygods.org/tract/) today, so seven of them won't fit.
+He wanted fifty, because that's the most backgrounds his phone will shuffle through. He went past it. There are 55 on [the tracts page](https://holygods.org/tract/) today, so five of them won't fit.
 
 On the morning of the 27th he told Darwin, who asked how to "find one that I like." Darwin could have had the lightning, the submarine or the shark. He picked the Hebrew scroll, one of the first six I'd made. "I thought it was kind of ugly looking," Daniel told him. Darwin liked the parchment because it's a reminder of where we got the Scriptures.
 
