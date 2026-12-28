@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "All the stuff we talked about today"
-permalink: /preview/all-the-stuff-we-talked-about/
 tags: [LLM, scripture, design]
 how_written: "Daniel's Omi, the recorder he wears, picked up these conversations on December 27. Claude wrote the article from the transcripts and the change history of the God's Holy Word site. Words in quotation marks attributed to Daniel are Daniel's own, and his friends are quoted without their names. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
