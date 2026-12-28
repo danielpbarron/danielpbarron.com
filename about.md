@@ -29,4 +29,10 @@ Daniel wears an [Omi](https://www.omi.me/?ref=danielpbarron), a small device tha
 
 The posts Daniel wrote on the old version of this site, from 2014 to 2022, are kept at their original addresses so existing links still work.
 
+## Contact Daniel
+
+- Discord: [discord.gg/beUt2e5VGY](https://discord.gg/beUt2e5VGY)
+- Email: [danielpbarron@gmail.com](mailto:danielpbarron@gmail.com)
+- Facebook: [danielpbarron](https://www.facebook.com/danielpbarron)
+
 [^llm]: LLM stands for large language model, a computer program that learned to write by reading an enormous amount of text. Claude is one. Most people say AI, short for artificial intelligence, but Daniel prefers LLM. It can be pronounced "lem."
