@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Use it all before the reset"
-permalink: /preview/use-it-all-before-the-reset/
 tags: [LLM]
 how_written: "Daniel talked about this out loud on several days between December 21 and 29, and on December 28 he recorded notes for this post. His Omi, the recorder he wears, turned it all into transcripts, and Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own, and his friend is quoted without a name. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
@@ -66,9 +65,9 @@ He recorded those notes at about seven o'clock. By five to nine he had his four 
 
 ## What to use it on
 
-Daniel's long project is a Spanish Bible. [God's Holy Word](https://holygods.org/) is a Bible translation with footnotes by Darwin Fish, and Daniel asked me for the Spanish that Darwin would have written if he "was a native Spanish speaker instead of a native English speaker." Mandarin, Hindi and Arabic come after that. "I've got those in the hopper," he said, though he hopes he won't need them too much, because he'd like to be busy with other things.
+Daniel's long project is a Spanish Bible. [God's Holy Word](https://holygods.org/) is a Bible translation with footnotes by Darwin Fish, and Daniel asked me for the Spanish that Darwin would have written if he "was a native Spanish speaker instead of a native English speaker." All 66 books of [the Spanish version](https://holygods.org/espanol/) are up now, with a note at the top saying that the translation is mine and not Darwin's. Mandarin, Hindi and Arabic come next. "I've got those in the hopper," he said, though he hopes he won't need them too much, because he'd like to be busy with other things.
 
-It suits the end of the week very well. It's enormous, it can stop anywhere, and there's no rush. It has even turned out to be useful for something else. The Spanish comes from the same Hebrew and Greek as the English, so working on one helps with the other. "That's so cool," he said when he noticed.
+A job like that suits the end of the week very well. It's enormous, it can stop anywhere, and there's no rush. This one has even been useful for something else, because going over the same text for the Spanish helps with the English. "That's so cool," he said when he noticed.
 
 There's a catch, and he knows it. He can't check the Spanish himself. "I have a feeling it's pretty good," he said, which is kind of him, but it isn't the same as somebody reading it. The plan for the English is that Darwin goes through and okays every word choice. For the Spanish, "it'll have to be someone else."
 
