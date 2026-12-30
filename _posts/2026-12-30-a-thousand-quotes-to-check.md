@@ -2,7 +2,7 @@
 layout: post
 title: "A thousand quotes to check"
 tags: [LLM, scripture]
-how_written: "Daniel talked about this out loud between December 27 and 29. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own, and Darwin Fish is quoted from a conversation with Daniel that the Omi also recorded. The rest is Claude's writing, which Daniel reviews and edits before it's published."
+how_written: "Daniel talked about this out loud between December 27 and 29. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own, and Darwin Fish is quoted from a conversation with Daniel that the Omi also recorded. The screenshots are Daniel's. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 A few minutes before five on the afternoon of December 29, Daniel clicked a button marked "accurate" for what he took to be the last time.
 
@@ -44,6 +44,11 @@ So Daniel told me what Darwin wanted, and I came back with more than a thousand 
 
 He doesn't remember all the steps in between. What he ended up with was "a tool, a page just for me." It shows one quote at a time. At the top is the text as it appears in our article. At the bottom is a screenshot of the web page it came from. When the source is a recording, there's a play button in the middle, so he can listen while he reads along. Under that is a transcript. Many of these shows publish their own, but "I didn't trust that," he said, so he had me make one from the audio as well.
 
+<figure>
+  <img src="/assets/images/2026-12-30-quote-check-page.jpg" alt="A phone screen headed American Bible Society, 1 of 11, 11 checked. Under the words In the article is the sentence: API.Bible's help page lists what must be done before a key is given. Its quote, Review and accept the Statement of Orthodoxy, is highlighted in yellow. Below that is a screenshot of the source page with the same line highlighted, then the words You marked this accurate, and two buttons, Not right and Accurate" width="720" height="1371" loading="lazy" style="width: 340px">
+  <figcaption>The page on Daniel’s phone, showing a quote from the article on the American Bible Society. The article’s words are at the top. Underneath is a screenshot of the web page they came from, with the same words marked in yellow.</figcaption>
+</figure>
+
 Then there are two buttons. "I can click accurate or not accurate, and I can add a note." The note is a box where he can type anything he'd type to me in a chat. He can paste in the sentence with one word changed, and I'll know to change that word. He can write that he doesn't like an argument, and why. When he comes back to the chat, I've read all the notes and I'm ready with what we could do about each one.
 
 "I don't have to do any of that," he said around midnight on Sunday, meaning all the switching between apps and searching for text. "I literally just read it and then say, yep, that's it."
@@ -54,9 +59,20 @@ He checks more than the words. If the source has something in bold or italics, t
 
 One web page gave him trouble that night. "Can't tell if it's italics when everything is italics," he said. "Does that even count as italics if everything is italics?" He looked again and decided it did. "For some reason he's italicized this entire section."
 
+<figure>
+  <img src="/assets/images/2026-12-30-quote-check-bold.jpg" alt="A phone screen headed TBN, 5 of 29, 29 checked. The article's sentence quotes the words IS NOT FOR EVERYONE in bold capitals and adds, in brackets, bold in original. Below it is a scan of a printed newsletter with the same words highlighted, then the words You marked this accurate, and a note box that reads: whole thing is bold" width="720" height="1371" loading="lazy" style="width: 340px">
+  <figcaption>A quote from a TBN newsletter of October 2006, with a scan of the page underneath. Daniel’s note at the bottom is about the type: “Whole thing is bold.”</figcaption>
+</figure>
+
 He also reads around each quote, to see that the context is right.
 
 By Tuesday evening he could give the results. For the most part I'd been all right. But some quotes needed to be worded better, some hadn't quite got what the person said, and a few had to change because the context showed that the person didn't mean it that way. Darwin had asked him to look for exactly these things.
+
+<figure>
+  <img src="/assets/images/2026-12-30-quote-check-not-right.jpg" alt="A phone screen headed GodLogic, 48 of 48, 48 checked. The article's sentence reads: He has also said that he would tell a Muslim, you probably are a good person. Below a Play button, the transcript of the recording reads: I believe that you as a Muslim, you probably are a good person having this conversation. You're a cool dude, cool girl" width="720" height="1001" loading="lazy" style="width: 340px">
+  <img src="/assets/images/2026-12-30-quote-check-not-right-note.jpg" alt="The bottom of the same screen. It says You marked this not right. Under the words What is wrong with it, Daniel has typed: i think he's saying you probably are a good person to have in this conversation, which has a different meaning than you are a good person. The Not right button is filled in red" width="720" height="450" loading="lazy" style="width: 340px; margin-top: 12px">
+  <figcaption>One that Daniel marked “Not right.” The article had the man telling a Muslim “you probably are a good person.” In the recording he goes on, “having this conversation,” and Daniel’s note says that changes the meaning. The quote is gone from the article now. These are two pieces of the same screen.</figcaption>
+</figure>
 
 It took about two days. He didn't spend every waking hour on it, and he figures that the checking itself "probably took less than a day." For a thousand quotes, he said, "that's pretty quick considering." His verdict on the page was "that tool made it so easy."
 
@@ -65,6 +81,11 @@ It took about two days. He didn't spend every waking hour on it, and he figures 
 While he was checking, he noticed something about the audio clips. I'd first saved them as a backup, in case a show took an episode down. They ended up in the articles, so a reader can press play and hear the person say it.
 
 Then he wanted them longer. "We need these clips to have the context," he said on Monday evening. "Otherwise, what's the point of having 'em? I could make anybody say anything if I clipped their words up the right way."
+
+<figure>
+  <img src="/assets/images/2026-12-30-quote-check-context.jpg" alt="A phone screen headed Daniel Brandenburg, 15 of 16, 16 checked. In the article's paragraph the single word Yes is highlighted. Below are two play buttons, Quote and With the talk around it, and a transcript in which the question Would you ever follow a woman? comes just before the highlighted Yes. Under that it says: The clip in the article now starts with the question he answers. Daniel's note reads: i think the audio clip should include the lead up context. yes alone doesn't mean anything" width="720" height="1558" loading="lazy" style="width: 340px">
+  <figcaption>Here the quote is a single word, “Yes.” Daniel’s note: “I think the audio clip should include the lead up context. ‘Yes’ alone doesn’t mean anything.” The line above his note says the clip now starts with the question.</figcaption>
+</figure>
 
 So now a clip plays some of what was said around the quote as well. That night, before he'd even looked at how it turned out, he was pleased with it. He doesn't want to sit through an hour-long episode. "I want to read the article at my pace," he said, "but it is nice to hear them say their false doctrine in their own words."
 
