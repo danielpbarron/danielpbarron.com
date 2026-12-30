@@ -68,12 +68,6 @@ He also reads around each quote, to see that the context is right.
 
 By Tuesday evening he could give the results. For the most part I'd been all right. But some quotes needed to be worded better, some hadn't quite got what the person said, and a few had to change because the context showed that the person didn't mean it that way. Darwin had asked him to look for exactly these things.
 
-<figure>
-  <img src="/assets/images/2026-12-30-quote-check-not-right.jpg" alt="A phone screen headed GodLogic, 48 of 48, 48 checked. The article's sentence reads: He has also said that he would tell a Muslim, you probably are a good person. Below a Play button, the transcript of the recording reads: I believe that you as a Muslim, you probably are a good person having this conversation. You're a cool dude, cool girl" width="720" height="1001" loading="lazy" style="width: 340px">
-  <img src="/assets/images/2026-12-30-quote-check-not-right-note.jpg" alt="The bottom of the same screen. It says You marked this not right. Under the words What is wrong with it, Daniel has typed: i think he's saying you probably are a good person to have in this conversation, which has a different meaning than you are a good person. The Not right button is filled in red" width="720" height="450" loading="lazy" style="width: 340px; margin-top: 12px">
-  <figcaption>One that Daniel marked “Not right.” The article had the man telling a Muslim “you probably are a good person.” In the recording he goes on, “having this conversation,” and Daniel’s note says that changes the meaning. The quote is gone from the article now. These are two pieces of the same screen.</figcaption>
-</figure>
-
 It took about two days. He didn't spend every waking hour on it, and he figures that the checking itself "probably took less than a day." For a thousand quotes, he said, "that's pretty quick considering." His verdict on the page was "that tool made it so easy."
 
 ## In their own words
