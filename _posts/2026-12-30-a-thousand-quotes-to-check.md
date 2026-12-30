@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "A thousand quotes to check"
-permalink: /preview/a-thousand-quotes-to-check/
 tags: [LLM, scripture]
 how_written: "Daniel talked about this out loud between December 27 and 29. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own, and Darwin Fish is quoted from a conversation with Daniel that the Omi also recorded. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
