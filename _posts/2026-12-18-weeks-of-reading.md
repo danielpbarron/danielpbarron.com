@@ -35,7 +35,7 @@ So the games will wait, and so will the business, at least for a few weeks' wort
 
 "That would be fine," he finished. "Or I don't know." Then, presumably, he went back to proofreading.
 
-[^1]: These articles aren't public yet. Daniel is still reviewing them, and there will be a link here once that's done.
+[^1]: These articles weren't public when this post went up. They are now. They're on the God's Holy Word [articles page](https://holygods.org/atc/articles/), each one listed under the name of the person it's about and marked "by Claude."
 
 [^2]: Daniel had Claude transcribe about a hundred religion-related episodes of The Fallen State with Jesse Lee Peterson and log every statement that contradicts Scripture. From that it wrote one article on Peterson's own false doctrines and one on each guest's false teaching, in the manner of Darwin Fish's articles, with every quote linked to its moment in the audio and checked against the speaker's voice.
 
