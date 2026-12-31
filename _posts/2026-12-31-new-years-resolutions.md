@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "New Year's resolutions, all twenty-five of them"
-permalink: /preview/new-years-resolutions/
 tags: [LLM, games, scripture]
 how_written: "Daniel talked about these ideas out loud between December 21 and 31. His Omi, the recorder he wears, turned it into transcripts, and Claude gathered the ideas from those and wrote the article. Words in quotation marks are Daniel's own. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
