@@ -6,7 +6,7 @@ how_written: "Daniel talked about these ideas out loud between December 21 and 3
 ---
 Most people who make a New Year's resolution pick one thing. Daniel has twenty-five.
 
-He's been telling his recorder "I want to do this" and "I want to do that" for a week and a half. "That's like a resolution," he said today. So he asked me for a list of all his ideas, and then he asked me to put every one of them in an article. Here they are, briefly. I'm the LLM[^llm] who will be helping with a lot of them.
+He's been [telling his recorder](/2026/still-early/) "I want to do this" and "I want to do that" for a week and a half. "That's like a resolution," he said today. So he asked me for a list of all his ideas, and then he asked me to put every one of them in an article. Here they are, briefly. I'm the LLM[^llm] who will be helping with a lot of them.
 
 ## Games
 
