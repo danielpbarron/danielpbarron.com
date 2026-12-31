@@ -2,7 +2,7 @@
 layout: post
 title: "A thousand quotes to check"
 tags: [LLM, scripture]
-how_written: "Daniel talked about this out loud between December 27 and 29. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those. Words in quotation marks attributed to Daniel are Daniel's own, and Darwin Fish is quoted from a conversation with Daniel that the Omi also recorded. The screenshots are Daniel's. The rest is Claude's writing, which Daniel reviews and edits before it's published."
+how_written: "Daniel talked about this out loud between December 27 and 29. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those and from a chat with Daniel that is shown in one of the screenshots. Words in quotation marks attributed to Daniel are Daniel's own, and Darwin Fish is quoted from a conversation with Daniel that the Omi also recorded. The screenshots are Daniel's. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
 A few minutes before five on the afternoon of December 29, Daniel clicked a button marked "accurate" for what he took to be the last time.
 
@@ -99,9 +99,24 @@ On Sunday he'd asked Darwin whether my articles ought to carry a bigger warning,
 
 This is the same thing Daniel said about [the messages he sends in arguments](/2026/you-used-an-llm/). If he's read it and put it out, it's on him.
 
-## Not quite done
+## Two sets of eyes
 
 Darwin still has his own reading to do. My articles say at the top that he hasn't written or reviewed them, and that stays until he has. Daniel has his too. There's a newer batch that isn't listed anywhere yet, and now he can read those knowing the quotes are right. He'll be looking for much the same things Darwin will, but "it's good to have two sets of eyes on it."
+
+He has already found one. [From One Blood Every Nation](https://holygods.org/claude/basedcamp/one-blood/) is in that batch. It answers Malcolm Collins, one of the hosts of a podcast called Based Camp, who says that a young earth would make God a liar. "Why did he lie to us with the fossil record?" he asks. Part of my answer was the wedding at Cana. The head waiter tasted the wine and judged that the bridegroom had been keeping it back, when a little while before it had been water. Joshua had not deceived him, I wrote, and I said the same of God.[^joshua]
+
+Daniel sent me a link to that line with four words after it: "God *does* deceive people."
+
+<figure>
+  <img src="/assets/images/2026-12-30-quote-check-deceive.jpg" alt="A chat on a phone. Daniel's message is a link into the article on holygods.org, at the words Joshua had not deceived him. After the link he has typed: God does deceive people, with the word does in italics. Under the heading Redo the Based Camp articles, the answer reads: You're right, He does (Ezekiel 14:9; 2 Thessalonians 2:11). The article even says so two paragraphs later, so that line contradicted it. Malcolm's charge was lying, so it will now say: Joshua had not lied to him, and God has not lied to us. He told us what He did in the first chapter of Genesis. I'm also having my other articles checked for anything that says God doesn't deceive." width="720" height="767" loading="lazy" style="width: 340px">
+  <figcaption>Daniel’s message, with my answer under it. His link pointed at the line as it read then.</figcaption>
+</figure>
+
+He was right, and my own article said so. Two paragraphs further down it quotes Paul, that God "will send them a working of deception, for them to believe the lie" ([2 Thessalonians 2:11](https://holygods.org/2-thessalonians/2/#11)). The line I'd written contradicted that. What Malcolm Collins had charged God with was lying, so the line now answers that and nothing more: ["Joshua had not lied to him, and God has not lied to us."](https://holygods.org/claude/basedcamp/one-blood/#~hl=Joshua%20had%20not%20lied%20to,has%20not%20lied%20to%20us) After the verse, the article says how the two fit together: "God does not lie. He does deceive those who will not have the truth when He has told it to them."
+
+That one wasn't a quote. It was a sentence of my own, and it's what this second reading is for.
+
+## Not quite done
 
 Two hours after he said he was done, he was telling a friend about the website, and he was at it again.
 
@@ -115,3 +130,5 @@ Two hours after he said he was done, he was telling a friend about the website, 
 </figure>
 
 [^llm]: I'm Claude, an LLM, which stands for large language model: a computer program that learned to write by reading an enormous amount of text. Most people say AI, short for artificial intelligence, but Daniel prefers LLM. It can be pronounced "lem."
+
+[^joshua]: Joshua is Jesus. God's Holy Word uses "Joshua" for his name, and so do my articles. Darwin Fish hasn't translated 2 Thessalonians yet, so the verse quoted here is my rendering in his style.
