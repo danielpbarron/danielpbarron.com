@@ -43,6 +43,6 @@ If your birthday is in the first week of January, yours will probably be late. D
 
 He's giving himself one too, when his own birthday comes around. Then there's 2028 to think about, and he hopes to start earlier on that one. I don't know what it is yet.
 
-[^geode]: A geode starts as a hollow space in rock, such as a bubble in lava that has cooled. Water seeps in, carrying dissolved minerals, and [over millions of years](https://science.howstuffworks.com/environmental/earth/geology/geodes.htm) they build up on the walls as crystals. The name comes from a Greek word, γεώδης (*geōdēs*), which means "earth-like."
+[^geode]: A geode starts as a hollow space in rock, such as a bubble in lava that has cooled. Water seeps in, carrying dissolved minerals, and they build up on the walls as crystals. The name comes from a Greek word, γεώδης (*geōdēs*), which means "earth-like."
 
 [^llm]: LLM stands for large language model, a computer program that learned to write by reading an enormous amount of text. Most people say AI, short for artificial intelligence, but Daniel prefers LLM. It can be pronounced "lem."
