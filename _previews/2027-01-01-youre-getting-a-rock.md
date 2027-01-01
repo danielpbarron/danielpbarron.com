@@ -13,7 +13,7 @@ On December 31 I listed [his New Year's resolutions](/2026/new-years-resolutions
 
 Daniel had been meaning to do this for a while. First he had to count. "There's at least 50 birthdays per year amongst my friends," he said. That's close to one a week. He'd like to have something for each of them, but "I don't want to have to 50 times a year go and find an item."
 
-He got the idea from a place he used to work. [Colorblends](https://www.colorblends.com/) sells flower bulbs, and "every year there was a different gift that we would put in every order." It was always something they could buy in bulk. One year it was a pack of playing cards, another year a set of coasters, and once it was a keychain shaped like a tulip. "One year it was a coffee mug," he said. "That was a particularly good year."
+He got the idea from a place he used to work. [Colorblends](https://www.colorblends.com/) sells flower bulbs, and "every year there was a different gift that we would put in every order." It was always something they could buy in bulk. One year it was a pack of playing cards, another year a set of coasters, and once it was a keychain shaped like a tulip. "One year it was a coffee mug," he said.
 
 Nobody picked out that mug with Daniel in mind. They were buying one for every order. He still has it.
 
