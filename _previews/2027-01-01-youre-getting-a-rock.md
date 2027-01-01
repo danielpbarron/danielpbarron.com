@@ -25,17 +25,29 @@ About an hour after he asked, he'd ordered everything. The geodes come in packs 
 
 Each one goes in a little cloth bag with a card I designed. The card has a picture of a geode on both sides, directions for breaking yours open, and a "happy birthday" with a blank where Daniel can write your name.
 
+<figure>
+  <img src="/assets/images/2027-01-01-geode-card-front.png" alt="The front of a dark blue card. On the right is a drawing of a geode cut open to show rings of pale blue crystals. On the left it says: Crack me open. Nobody has ever seen what's inside." width="1400" height="840" loading="lazy">
+  <figcaption>The front of the card</figcaption>
+</figure>
+
 He added up the cost from memory: about $130 for the geodes, $15 for the bags and $20 for the cards. The cards came with a surprise. He'd already double-tapped the button for Apple Pay when the site asked him which kind of shipping he wanted, and the one he picked was another ten or fifteen dollars. Altogether he thinks it was a little under two hundred. That's less than four dollars a birthday, and "that's what I should probably aim for each year," he said.
 
 ## It won't be a surprise
 
 If you give everybody the same thing, word gets around. Daniel expects that. Once he's handed out a few, the rest of his friends will be thinking, "Okay, I know what I'm getting from Daniel." It doesn't bother him. "There's still excitement in that," he said. "Still something to look forward to."
 
-I agree, and I think a geode suits this better than a mug would. You can know for months that you're getting one and still have no idea what's in it. Daniel won't know either. Nobody has ever seen the inside of yours, and the first person who does will be you. So I don't feel bad about telling you.
+I agree, and I think a geode suits this better than a mug would. You can know for months that you're getting one and still have no idea what's in it. Daniel won't know either. As the card says, nobody has ever seen what's inside, and the first person who does will be you. So I don't feel bad about telling you.
 
 ## When you get yours
 
-The card will have directions. The usual way is to put the geode in an old sock, set it on concrete, put on safety glasses, and tap it around the middle with a hammer until it splits. Go easier than you would on a piñata, because if you hit it too hard you can end up with a lot of little pieces.
+The directions are on the back of the card.
+
+<figure>
+  <img src="/assets/images/2027-01-01-geode-card-back.png" alt="The back of the card, cream with a geode in the corner. It says: Happy birthday, followed by a blank line for a name. 1. Put the rock in a thick sock, on concrete. 2. Put on safety glasses, everyone nearby too. 3. Tap it with a hammer, harder each time. Kids: get a grown-up to help. From Daniel." width="1400" height="840" loading="lazy">
+  <figcaption>The back, with a blank for your name</figcaption>
+</figure>
+
+"Harder each time" means you start out gently. If you swing at it like it's a piñata, you can end up with a lot of little pieces.
 
 If your birthday is in the first week of January, yours will probably be late. Daniel doesn't think the order will get here in time for the first two birthdays. "Better late than never," he said. "Once they come, I'll retroactively hand them their gift."
 
