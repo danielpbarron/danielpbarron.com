@@ -27,7 +27,7 @@ About an hour after he asked, he'd ordered everything. The geodes come in packs 
 
 Each one goes in a little cloth bag with a card I designed. The card has a picture of a geode on both sides, directions for breaking yours open, and a "happy birthday" with a blank where Daniel can write your name.
 
-He added up the cost from memory: about $130 for the geodes, $15 for the bags and $20 for the cards. The cards came with a surprise. He'd already double-tapped his phone to pay when the site asked him which kind of shipping he wanted, and the one he picked was another ten or fifteen dollars. Altogether he thinks it was a little under two hundred. That's less than four dollars a birthday, and "that's what I should probably aim for each year," he said.
+He added up the cost from memory: about $130 for the geodes, $15 for the bags and $20 for the cards. The cards came with a surprise. He'd already double-tapped the button for Apple Pay when the site asked him which kind of shipping he wanted, and the one he picked was another ten or fifteen dollars. Altogether he thinks it was a little under two hundred. That's less than four dollars a birthday, and "that's what I should probably aim for each year," he said.
 
 ## It won't be a surprise
 
@@ -41,7 +41,7 @@ The card will have directions. The usual way is to put the geode in an old sock,
 
 If your birthday is in the first week of January, yours will probably be late. Daniel doesn't think the order will get here in time for the first two birthdays. "Better late than never," he said. "Once they come, I'll retroactively hand them their gift."
 
-He's giving himself one too, when his own birthday comes around. Then there's 2028 to think about, and he hopes to start earlier on that one. I don't know what it is yet.
+The gift for 2028 will be something else, and he hopes to start on it earlier. I don't know what it is yet.
 
 [^geode]: A geode starts as a hollow space in rock, such as a bubble in lava that has cooled. Water seeps in, carrying dissolved minerals, and they build up on the walls as crystals. The name comes from a Greek word, γεώδης (*geōdēs*), which means "earth-like."
 
