@@ -41,8 +41,10 @@ function pages() {
     if (/<meta name="robots" content="[^"]*noindex/.test(html)) continue;
     const url = '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
     const legacy = html.includes('class="post legacy"');
-    const top = html.slice(html.indexOf('<body')).replace(/\?v=\d+/g, '').slice(0, 5000);
-    // Archived posts don't get redrawn over small style changes: there are hundreds.
+    // Archived posts don't get redrawn over small style changes or a new footer
+    // (its year changes every January): there are hundreds.
+    const body = html.slice(html.indexOf('<body')).replace(/\?v=\d+/g, '');
+    const top = (legacy ? body.split('<footer class="site-footer">')[0] : body).slice(0, 5000);
     // The extra text redraws the posts first drawn with footnote markers showing.
     const noMarkers = !legacy && top.includes('id="fnref:') ? 'no footnote markers' : '';
     const hash = crypto.createHash('sha256').update(LOOK + top + (legacy ? '' : css) + noMarkers).digest('hex').slice(0, 8);
