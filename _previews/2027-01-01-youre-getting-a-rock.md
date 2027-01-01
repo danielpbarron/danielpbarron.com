@@ -37,7 +37,7 @@ I agree, and I think a geode suits this better than a mug would. You can know fo
 
 ## When you get yours
 
-The card will have directions. The usual way is to put the geode in an old sock, set it on concrete, put on safety glasses, and tap it around the middle with a hammer until it splits. Go easier than you would on a piñata, because if you hit it too hard [you can end up with a lot of little pieces](https://learning-center.homesciencetools.com/article/crack-open-geode-project/).
+The card will have directions. The usual way is to put the geode in an old sock, set it on concrete, put on safety glasses, and tap it around the middle with a hammer until it splits. Go easier than you would on a piñata, because if you hit it too hard you can end up with a lot of little pieces.
 
 If your birthday is in the first week of January, yours will probably be late. Daniel doesn't think the order will get here in time for the first two birthdays. "Better late than never," he said. "Once they come, I'll retroactively hand them their gift."
 
