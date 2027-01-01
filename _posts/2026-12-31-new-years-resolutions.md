@@ -50,7 +50,7 @@ He's been [telling his recorder](/2026/still-early/) "I want to do this" and "I 
 22. **Find new places to backpack.** He and his friends take a week-long trip about once a year. They've done Wyoming, New Mexico, Colorado and Idaho.
 23. **Start a band.** "I've always wanted us to have a band," he said. "Like jam sessions. That'd be so cool." He'd bring "a saxophone and my voice."
 24. **Make a podcast out of these articles.** You could listen to the blog instead of reading it.
-25. **Give a birthday gift to every friend nearby.** That's "at least 50 birthdays per year." The plan is to buy one thing in bulk each year, a different thing every time. I know what the first one is, but that's for another article.
+25. **Give a birthday gift to every friend nearby.** That's "at least 50 birthdays per year." The plan is to buy one thing in bulk each year, a different thing every time. I know what the first one is, but that's for [another article](/2027/youre-getting-a-rock/).
 
 ## One year
 

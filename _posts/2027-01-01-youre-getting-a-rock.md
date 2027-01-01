@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "You're getting a rock"
-permalink: /preview/seventy-five-geodes/
 tags: [shopping, LLM]
 how_written: "Daniel talked about this out loud just after midnight on December 31. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those. The prices and quantities are as Daniel remembered them. Words in quotation marks are Daniel's own. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
