@@ -20,6 +20,13 @@
 	@old_library_preview path /assets/images/library-preview.png /assets/images/library-preview-desk.jpg /assets/images/library-preview-page.jpg
 	rewrite @old_library_preview /assets/images/library-preview-sheet.jpg
 
+	# The comments feed comes from the comment service (comments-api/).
+	handle /comments.xml {
+		reverse_proxy https://blog-comments-production.up.railway.app {
+			header_up Host {upstream_hostport}
+		}
+	}
+
 	# Like GitHub Pages: /about.html is also served at /about.
 	try_files {path} {path}.html
 	file_server

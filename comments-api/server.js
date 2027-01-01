@@ -48,6 +48,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS watch_state (
 )`);
 const q = {
   list: db.prepare("SELECT id, kind, name, website, body, source_url, source_title, created_at FROM comments WHERE post = ? AND status = 'published' ORDER BY created_at, id"),
+  // Unlisted drafts (/preview/...) stay out of the public feed.
+  feed: db.prepare("SELECT id, post, kind, name, website, body, source_url, source_title, created_at FROM comments WHERE status = 'published' AND post NOT LIKE '/preview/%' ORDER BY created_at DESC, id DESC LIMIT 50"),
   insert: db.prepare("INSERT INTO comments (post, name, website, body, status, ip_hash) VALUES (?, ?, ?, ?, ?, ?)"),
   recentByIp: db.prepare("SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ? AND created_at > ?"),
   dupe: db.prepare("SELECT id FROM comments WHERE post = ? AND body = ? AND created_at > ?"),
@@ -373,6 +375,55 @@ async function trackback(req, res, url) {
   return r.ok ? reply(0) : reply(1, r.error);
 }
 
+// ---- Comments feed (Atom), served on the blog as /comments.xml ----
+// Comments only store the post's path, so its title is read from the page and kept for an hour.
+const titles = new Map();
+async function postTitle(post) {
+  const hit = titles.get(post);
+  if (hit && hit.until > Date.now()) return hit.title;
+  let title = hit ? hit.title : "", ttl = 5 * 60e3;
+  try {
+    const r = await fetch(SITE_URL + post, { signal: AbortSignal.timeout(4000) });
+    const t = r.ok ? meta(await r.text(), /<meta[^>]+property="og:title"[^>]*content="([^"]*)/i) : "";
+    if (t) { title = t; ttl = 3600e3; }
+  } catch (e) { console.error("title lookup failed", post, e.message); }
+  title = title || post;
+  titles.set(post, { title, until: Date.now() + ttl });
+  return title;
+}
+const xml = s => esc(String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, ""));
+async function commentsFeed(req, res) {
+  const rows = q.feed.all();
+  const posts = [...new Set(rows.map(c => c.post))];
+  const names = new Map(await Promise.all(posts.map(async p => [p, await postTitle(p)])));
+  const entries = rows.map(c => {
+    const who = c.name || (c.kind === "mention" ? c.source_title || c.source_url : "Anonymous");
+    const link = `${SITE_URL}${c.post}#comment-${c.id}`;
+    const paras = (c.body || "").split(/\n{2,}/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+    const html = (c.kind === "mention" ? `<p>Linked from <a href="${esc(c.source_url)}" rel="nofollow ugc">${esc(c.source_title || c.source_url)}</a></p>` : "") + paras;
+    return `  <entry>
+    <title>${xml(`${who} on “${names.get(c.post)}”`)}</title>
+    <link rel="alternate" type="text/html" href="${xml(link)}"/>
+    <id>tag:danielpbarron.com,2026:comment-${c.id}</id>
+    <published>${c.created_at}</published>
+    <updated>${c.created_at}</updated>
+    <author><name>${xml(who)}</name>${c.website ? `<uri>${xml(c.website)}</uri>` : ""}</author>
+    <content type="html">${xml(html)}</content>
+  </entry>
+`;
+  }).join("");
+  return send(res, 200, `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Comments on Daniel P. Barron</title>
+  <subtitle>Reader comments on danielpbarron.com</subtitle>
+  <link rel="self" type="application/atom+xml" href="${SITE_URL}/comments.xml"/>
+  <link rel="alternate" type="text/html" href="${SITE_URL}/"/>
+  <id>${SITE_URL}/comments.xml</id>
+  <updated>${rows.length ? rows[0].created_at : "2026-12-17T00:00:00Z"}</updated>
+${entries}</feed>
+`, { "Content-Type": "application/atom+xml; charset=utf-8", "Cache-Control": "public, max-age=300" });
+}
+
 // Owner sign-in for the watch list and the moderation page. The password is checked here, never in the page. Until Daniel picks his
 // own password, the old one is checked against WATCH_KEY_SHA256 (a Railway variable) so the
 // page he already uses keeps working; after that only an scrypt hash in this database is used.
@@ -474,6 +525,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/admin") return await admin(req, res);
     if (url.pathname === "/admin/session") return await adminSession(req, res);
     if (url.pathname === "/moderate") return await moderate(req, res, url);
+    if (url.pathname === "/comments.xml" && (req.method === "GET" || req.method === "HEAD")) return await commentsFeed(req, res);
     if (url.pathname === "/webmention" && req.method === "POST") return await webmention(req, res);
     if (url.pathname === "/xmlrpc" && req.method === "POST") return await pingback(req, res);
     if (url.pathname.startsWith("/trackback/") && req.method === "POST") return await trackback(req, res, url);

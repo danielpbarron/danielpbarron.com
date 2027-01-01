@@ -10,13 +10,14 @@ const pings = [];
 const other = http.createServer((req, res) => {
   if (req.url.startsWith("/ntfy")) { let b = ""; req.on("data", c => b += c); req.on("end", () => { pings.push({ h: req.headers, b }); res.end("{}"); }); return; }
   res.setHeader("Content-Type", "text/html");
+  if (req.url === "/2026/x/") return res.end(`<html><head><meta property="og:title" content="Cats &amp; dogs" /></head></html>`);
   if (req.url === "/links") return res.end(`<html><head><title>My reply &amp; thoughts</title><meta property="og:site_name" content="Other Blog"></head><body><p>Lots of words before. Daniel wrote <a href="https://danielpbarron.com/2026/x">a good post</a> about this and I agree.</p></body></html>`);
   res.end("<html><title>No link</title><body>nothing here</body></html>");
 }).listen(4001);
 // A throwaway password for the watch list; the real one never appears in this repo.
 const WATCH_TEST_PW = "pw" + crypto.randomBytes(8).toString("hex");
 const WATCH_TEST_KEY = crypto.createHash("sha256").update("watch-list-key|" + WATCH_TEST_PW).digest("hex");
-const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), WATCH_LOCK_MINUTES: "0.01", PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", PUBLIC_URL: B }, stdio: "inherit" });
+const srv = spawn(process.execPath, [path.join(__dirname, "server.js")], { env: { ...process.env, WATCH_KEY_SHA256: crypto.createHash("sha256").update(WATCH_TEST_KEY).digest("hex"), WATCH_LOCK_MINUTES: "0.01", PORT, DATA_DIR: dir, ADMIN_PASSWORD: "pw", ALLOW_PRIVATE_FETCH: "1", NTFY_SERVER: "http://127.0.0.1:4001", NTFY_TOPIC: "ntfy", SITE_URL: "http://127.0.0.1:4001", PUBLIC_URL: B }, stdio: "inherit" });
 const post = (body, origin = O, ip = "1.1.1.1") => fetch(B + "/api/comments", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
 const old = () => Date.now() - 10000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -79,6 +80,18 @@ const list = async p => (await (await fetch(B + "/api/comments?post=" + p)).json
   const men = l.find(c => c.kind === "mention");
   assert.equal(men.source_url, "http://127.0.0.1:4001/links"); assert.equal(men.source_title, "My reply & thoughts"); assert.equal(men.name, "Other Blog");
   assert.equal(l.filter(c => c.kind === "mention").length, 1, "pingback deduped");
+  // Comments feed: approved ones only, newest first, text escaped, drafts left out.
+  await post({ post: "/preview/draft/", body: "on a draft", started: old() }, O, "2.2.2.2");
+  await post({ post: "/2026/x/", body: "still waiting", started: old() }, O, "2.2.2.2");
+  const draft = pings.find(p => p.b.includes("on a draft")) || (await wait(300), pings.find(p => p.b.includes("on a draft")));
+  await fetch(/Approve, (\S+),/.exec(draft.h.actions)[1], { method: "POST" });
+  r = await fetch(B + "/comments.xml"); const feed = await r.text();
+  assert.match(r.headers.get("content-type"), /^application\/atom\+xml/);
+  assert.equal(feed.split("<entry>").length - 1, 3);
+  assert.ok(feed.includes("Bob on “Cats &amp; dogs”") && feed.includes("&lt;p&gt;Named &amp;lt;b&amp;gt;hi"), "title and escaped body");
+  assert.ok(feed.includes("Linked from") && feed.includes("/2026/x/#comment-1"));
+  assert.ok(!feed.includes("still waiting") && !feed.includes("on a draft") && !feed.includes("rate 0"), "nothing unapproved or unlisted");
+  if (process.env.FEED_OUT) fs.writeFileSync(process.env.FEED_OUT, feed);
   // Watch list: sign-in, lockout, password change, sync.
   const wp = (p, body, origin = O) => fetch(B + "/api/watch/" + p, { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
   assert.equal((await wp("login", { password: WATCH_TEST_PW }, "https://evil.example")).status, 403);

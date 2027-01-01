@@ -6,6 +6,8 @@ No dependencies: Node 22's built-in HTTP server and SQLite.
 
 - `GET  /api/comments?post=/2026/slug/` published comments for a post
 - `POST /api/comments` new comment (JSON: post, name?, website?, body, started, homepage=honeypot)
+- `GET  /comments.xml` Atom feed of the 50 newest approved comments, all posts
+  (the blog's Caddyfile serves it at https://danielpbarron.com/comments.xml)
 - `/admin` moderation page, password in the Railway variable `ADMIN_PASSWORD`
 - `/moderate?id&action&sig` signed one-tap Approve/Reject links (used in notifications)
 - `POST /webmention`, `POST /xmlrpc` (pingback), `POST /trackback/<post path>`:

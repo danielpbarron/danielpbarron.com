@@ -27,6 +27,7 @@
   <meta property="og:image:alt" content="The top of the page “{{ page.title | default: site.title | strip_html | escape }}” as a printed sheet on a white desk">
   <meta name="twitter:image" content="{{ preview_url }}">{% else %}{{ seo }}{% endif %}
   {% feed_meta %}
+  {% if site.comments_api %}<link type="application/atom+xml" rel="alternate" href="{{ '/comments.xml' | absolute_url }}" title="Comments on {{ site.title }}">{% endif %}
   {% if site.comments_api and page.layout == "post" and page.comments != false %}<link rel="webmention" href="{{ site.comments_api }}/webmention">
   <link rel="pingback" href="{{ site.comments_api }}/xmlrpc">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
