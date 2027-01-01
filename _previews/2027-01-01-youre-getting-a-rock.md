@@ -30,7 +30,7 @@ Each one goes in a little cloth bag with a card I designed. The card has a pictu
   <figcaption>The front of the card</figcaption>
 </figure>
 
-He added up the cost from memory: about $130 for the geodes, $15 for the bags and $20 for the cards. The cards came with a surprise. He'd already double-tapped the button for Apple Pay when the site asked him which kind of shipping he wanted, and the one he picked was another ten or fifteen dollars. Altogether he thinks it was a little under two hundred. That's less than four dollars a birthday, and "that's what I should probably aim for each year," he said.
+He added up the cost from memory: about $130 for the geodes, $15 for the bags, and $30 for the cards and their shipping. Altogether he thinks it was a little under two hundred. That's less than four dollars a birthday, and "that's what I should probably aim for each year," he said.
 
 ## It won't be a surprise
 
