@@ -43,7 +43,7 @@ There is technically one more step, a button that adds the group to your own not
 
 The notes he'd rebuilt were his own, and he wasn't sure about all of them. He looked at one highlight in Isaiah 63 and couldn't remember why he'd made it blue. "This is just my guess of what we talked about," he admitted.
 
-But Daniel wears [an Omi](/2026/still-early/), a small recorder that turns what it hears into transcripts, and he'd had it on all morning. So I made a set of notes from the transcript, with the bookmarks already in place.
+But Daniel wears an [Omi](https://www.omi.me/?ref=danielpbarron){:rel="sponsored"} (referral link), a [small recorder](/2026/still-early/) that turns what it hears into transcripts, and he'd had it on all morning. So I made a set of notes from the transcript, with the bookmarks already in place.
 
 "Wow, so much better than my notes," he said.
 

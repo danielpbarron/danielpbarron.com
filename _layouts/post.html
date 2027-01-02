@@ -14,8 +14,15 @@ layout: default
     <span class="copy-link-status" role="status"></span>
   </header>
   <div class="prose">{{ content }}</div>
-  {% if page.writer %}<aside class="how-written">
-    <p>How this was written: {% if page.how_written %}{{ page.how_written }}{% else %}Daniel talks through an idea out loud, and Claude writes the article from that recording. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published.{% endif %} Claude is made by <a href="https://www.anthropic.com/">Anthropic</a>. <a href="{{ '/about/' | relative_url }}">More about how this blog works</a>.</p>
+  {% if page.writer %}
+  {%- comment -%} The first "Omi" in the note links to Daniel's referral page, and the note says that's what the link is. {%- endcomment -%}
+  {%- assign note = page.how_written | default: "Daniel talks through an idea out loud, and Claude writes the article from that recording. Words in quotation marks attributed to Daniel are Daniel's own; the rest is Claude's writing, which Daniel reviews and edits before it's published." -%}
+  {%- unless note contains "omi.me" -%}
+  {%- assign omi = '<a href="https://www.omi.me/?ref=danielpbarron" rel="sponsored">Omi</a>' -%}
+  {%- assign note = note | replace_first: "Omi", omi -%}
+  {%- endunless -%}
+  <aside class="how-written">
+    <p>How this was written: {{ note }}{% if note contains "omi.me" %} The Omi link is a referral link, so Daniel may earn a commission if you buy through it.{% endif %} Claude is made by <a href="https://www.anthropic.com/">Anthropic</a>. <a href="{{ '/about/' | relative_url }}">More about how this blog works</a>.</p>
   </aside>{% endif %}
   {% if page.collection == "posts" %}<nav class="post-pager">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
