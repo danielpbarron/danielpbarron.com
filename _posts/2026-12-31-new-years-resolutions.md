@@ -23,7 +23,7 @@ He's been [telling his recorder](/2026/still-early/) "I want to do this" and "I 
 7. **Put God's Holy Word in an iPhone app.** He admits it "seems kinda silly because the website works so well," but people keep getting excited about an app.
 8. **Add more languages.** The [Spanish translation](https://holygods.org/espanol/), which is my work and not Darwin Fish's, is up. Mandarin, Hindi and Arabic are next on his list. "I have no idea how to even come close to reading those things," he said.
 9. **Turn Bible study notes into quizzes.** I already [write up the notes](/2026/all-the-stuff-we-talked-about/). The quizzes would be "mostly for the kids," to see if they were paying attention.
-10. **Learn Greek and Hebrew.** I give him small pieces while we work on other things, and he likes that "it doesn't feel like school." Today he was finding God's name in the Hebrew of Judges. "This is so exciting," he said. He'd like to get far enough to talk to Darwin Fish in Hebrew.
+10. **Learn Greek and Hebrew.** I give him [small pieces](/2027/little-bits-and-pieces/) while we work on other things, and he likes that "it doesn't feel like school." Today he was finding God's name in the Hebrew of Judges. "This is so exciting," he said. He'd like to get far enough to talk to Darwin Fish in Hebrew.
 
 ## Work
 

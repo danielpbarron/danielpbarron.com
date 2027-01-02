@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Little bits and pieces"
-permalink: /preview/little-bits-and-pieces/
 tags: [LLM, scripture]
 how_written: "Daniel talked about this out loud between December 29 and January 1. His Omi, the recorder he wears, turned it into transcripts, and Claude wrote the article from those and from notes on the Greek and Hebrew he has typed in chat. Words in quotation marks are Daniel's own, except for the Bible verses and the meanings of words. The rest is Claude's writing, which Daniel reviews and edits before it's published."
 ---
@@ -35,7 +34,7 @@ Daniel took it apart out loud. The first letter is a lamed, and it means "to." T
 
 He got out his notebook to copy it down. Reading the letters was one thing, but "if you asked me to write down a name, I wouldn't know how to draw the characters." He started at the wrong end. "It's supposed to go from right to left," he reminded himself. The one word took him three minutes.
 
-About half an hour later he was reading a list of places to check in the translation. One was [Judges 4:3](https://holygods.org/judges/4/#3), where a king has nine hundred iron chariots. The Hebrew for "he had" is *lo*, <span lang="he" dir="rtl">לוֹ</span>, which is "to him." It's the same lamed, with one more letter for "him."
+About half an hour later, in another message, the piece was from [Judges 4:3](https://holygods.org/judges/4/#3), where a king has nine hundred iron chariots. The Hebrew for "he had" is *lo*, <span lang="he" dir="rtl">לוֹ</span>, which is "to him." It's the same lamed, with one more letter for "him."
 
 "I'm learning Hebrew here," he said, and he wrote that one down too.
 
